@@ -151,5 +151,7 @@
   "ui.repost": "Újraposztolás",
   "ui.undoRepost": "Újraposztolás visszavonása",
   "ui.quote": "Idézés",
-  "ui.repostFailed": "Az X nem fogadta el az újraposztolást. Próbáld újra magáról a bejegyzésről."
+  "ui.repostFailed": "Az X nem fogadta el az újraposztolást. Próbáld újra magáról a bejegyzésről.",
+  "share.copyLong": "Hosszú link másolása (semmi sem kerül feltöltésre)",
+  "share.shortFailed": "A rövid linket nem sikerült létrehozni, ezért a hosszút másoltuk ki."
 }

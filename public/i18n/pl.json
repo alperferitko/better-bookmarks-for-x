@@ -151,5 +151,7 @@
   "ui.repost": "Przekaż dalej",
   "ui.undoRepost": "Cofnij przekazanie",
   "ui.quote": "Cytuj",
-  "ui.repostFailed": "X nie przyjął repostu. Spróbuj ponownie bezpośrednio z posta."
+  "ui.repostFailed": "X nie przyjął repostu. Spróbuj ponownie bezpośrednio z posta.",
+  "share.copyLong": "Kopiuj długi link (nic nie jest przesyłane)",
+  "share.shortFailed": "Nie udało się utworzyć krótkiego linku, więc skopiowano długi."
 }

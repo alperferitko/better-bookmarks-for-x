@@ -151,5 +151,7 @@
   "ui.repost": "리포스트",
   "ui.undoRepost": "리포스트 취소",
   "ui.quote": "인용",
-  "ui.repostFailed": "X가 리포스트를 받아들이지 않았어요. 게시물에서 직접 다시 시도해 주세요."
+  "ui.repostFailed": "X가 리포스트를 받아들이지 않았어요. 게시물에서 직접 다시 시도해 주세요.",
+  "share.copyLong": "긴 링크 복사 (아무것도 업로드되지 않음)",
+  "share.shortFailed": "짧은 링크를 만들지 못해 긴 링크를 복사했습니다."
 }

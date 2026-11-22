@@ -151,5 +151,7 @@
   "ui.repost": "Republicar",
   "ui.undoRepost": "Desfacer a republicación",
   "ui.quote": "Citar",
-  "ui.repostFailed": "X non aceptou a republicación. Téntao de novo desde a propia publicación."
+  "ui.repostFailed": "X non aceptou a republicación. Téntao de novo desde a propia publicación.",
+  "share.copyLong": "Copiar a ligazón longa (non se sube nada)",
+  "share.shortFailed": "Non se puido crear a ligazón curta, así que se copiou a longa."
 }

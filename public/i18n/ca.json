@@ -151,5 +151,7 @@
   "ui.repost": "Republica",
   "ui.undoRepost": "Desfés la republicació",
   "ui.quote": "Cita",
-  "ui.repostFailed": "X no ha acceptat la republicació. Torna-ho a provar des de la mateixa publicació."
+  "ui.repostFailed": "X no ha acceptat la republicació. Torna-ho a provar des de la mateixa publicació.",
+  "share.copyLong": "Copia l'enllaç llarg (no es puja res)",
+  "share.shortFailed": "No s'ha pogut crear l'enllaç curt, així que s'ha copiat el llarg."
 }

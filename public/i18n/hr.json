@@ -151,5 +151,7 @@
   "ui.repost": "Ponovno objavi",
   "ui.undoRepost": "Poništi ponovnu objavu",
   "ui.quote": "Citiraj",
-  "ui.repostFailed": "X nije prihvatio ponovnu objavu. Pokušaj ponovno izravno s objave."
+  "ui.repostFailed": "X nije prihvatio ponovnu objavu. Pokušaj ponovno izravno s objave.",
+  "share.copyLong": "Kopiraj dugu poveznicu (ništa se ne prenosi)",
+  "share.shortFailed": "Kratku poveznicu nije bilo moguće izraditi pa je kopirana duga."
 }

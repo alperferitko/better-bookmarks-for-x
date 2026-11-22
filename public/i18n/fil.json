@@ -151,5 +151,7 @@
   "ui.repost": "I-repost",
   "ui.undoRepost": "I-undo ang repost",
   "ui.quote": "I-quote",
-  "ui.repostFailed": "Hindi tinanggap ng X ang repost. Subukan ulit mula mismo sa post."
+  "ui.repostFailed": "Hindi tinanggap ng X ang repost. Subukan ulit mula mismo sa post.",
+  "share.copyLong": "Kopyahin ang mahabang link (walang ina-upload)",
+  "share.shortFailed": "Hindi nagawa ang maikling link, kaya ang mahaba ang nakopya."
 }

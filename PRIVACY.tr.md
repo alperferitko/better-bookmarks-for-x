@@ -8,9 +8,10 @@ verilerine ne olduğunu sade bir dille anlatır.
 
 ## Kısaca
 
-- **Her şey tarayıcında kalır.** Eklentinin sunucusu yoktur. Geliştiricisine
-  hiçbir veri ulaşmaz: yer işaretleri, hesap bilgileri, kullanım istatistikleri
-  ya da hata raporları dahil.
+- **Her şey tarayıcında kalır.** Yer işaretlerin için bir sunucu yoktur.
+  Geliştiriciye yer işaretlerin, hesap bilgilerin, kullanım istatistikleri ya
+  da hata raporları ulaşmaz. Tek istisna, kısa bağlantıyla paylaşmayı seçtiğin
+  kategoridir; aşağıda anlatılmıştır.
 - **Hiçbir giriş bilgisi istenmez.** Eklenti X parolanı istemez, okumaz,
   saklamaz; X oturumunu ya da erişim anahtarlarını hiçbir yere kopyalamaz.
 - **Hiçbir yapay zeka servisi arkadan kullanılmaz.** Otomatik kategorilendirme,
@@ -79,16 +80,30 @@ sonucudur:
    seçtiğin servis arasındaki bir konudur; bu eklentinin ve geliştiricisinin
    bunda bir payı yoktur ve bundan sorumlu tutulamaz.
 
-3. **Bir kategoriyi paylaşmak.** "Bu kategoriyi paylaş" düğmesine bastığında
-   panona bir bağlantı kopyalanır. Bağlantının kendisi kategorinin adını,
-   emojisini, X kullanıcı adını ve görünen adını, bir de içindeki gönderilerin
-   kimliklerini taşır. Hiçbir yere yüklenmez: yalnızca senin yapıştırdığın yere
-   gider ve bağlantıya sahip olan herkes o listeyi okuyabilir. Diğer
-   kategorilerin ve yer işaretlerin bağlantıda yer almaz.
+3. **Bir kategoriyi paylaşmak.** Paylaşılan bir kategori; adından, emojisinden,
+   X kullanıcı adından ve görünen adından, bir de o anda içinde bulunan
+   gönderilerin kimliklerinden oluşur. Diğer kategorilerin ve yer işaretlerin
+   hiçbir zaman buna dahil olmaz. İki tür bağlantı vardır, hangisini
+   kopyalayacağını sen seçersin:
+
+   - **Kısa bağlantı**, bu listeyi projenin küçük servisine (bir Cloudflare
+     Worker; kodu projenin `server` klasöründedir) kaydeder ve yalnızca bir
+     kimlik taşır. Senin oluşturduğun bir şeyin bir yere yüklendiği tek durum
+     budur. Bağlantıya sahip olan herkes listeyi okuyabilir. Liste,
+     paylaştığın andaki haliyle saklanır ve sonradan güncellenmez. Serviste
+     hesap, çerez ya da servisin kendi tuttuğu bir kayıt (log) yoktur;
+     Cloudflare, barındırıcı olarak isteği her web barındırıcısı gibi işler ve
+     verileri yurt dışında işleyebilir. Listeyi yeniden kaldırmaya yarayan
+     anahtar tarayıcında tutulur.
+   - **Uzun bağlantı**, listenin tamamını bağlantının kendisinde taşır ve
+     hiçbir yere yüklenmez: yalnızca senin yapıştırdığın yere gider. Kategori
+     menüsünden her zaman kullanılabilir.
+
 4. **Birinin paylaştığı kategoriyi açmak.** Gönderileri gösterebilmek için
    eklenti, X'in herkese açık "gömülü gönderi" servisinden
    (cdn.syndication.twimg.com) her gönderiyi kimliğiyle ister. Bu isteklerde
-   çerez ya da giriş bilgisi bulunmaz. Gönderiler sana gösterilir, yer
+   çerez ya da giriş bilgisi bulunmaz. Bağlantı kısa bir bağlantıysa liste
+   önce kimliğiyle projenin servisinden okunur. Gönderiler sana gösterilir, yer
    işaretlerine eklenmez; kategoriyi kaydetmek yalnızca bağlantısını listende
    tutar.
 
@@ -101,6 +116,8 @@ Eklentide analiz, izleme, reklam ya da uzaktan yüklenen kod yoktur.
 - **cdn.syndication.twimg.com erişimi**: X'in gömülü gönderiler için herkese
   açık servisi; yalnızca seninle paylaşılan bir kategorinin gönderilerini
   göstermek için kullanılır.
+- **Projenin kısa bağlantı servisi**: yalnızca kısa bir bağlantı
+  kopyaladığında ya da açtığında bağlanılır. Bunun için izin istenmez.
 - **Depolama**: yukarıda anlatılan arşivi ve ayarları cihazında tutmak için.
 - **Betik çalıştırma (scripting)**: arayüzü her sayfada değil, yalnızca yer
   işaretlerini açtığında yüklemek için.
@@ -109,8 +126,9 @@ Eklentide analiz, izleme, reklam ya da uzaktan yüklenen kod yoktur.
 
 6698 sayılı Kişisel Verilerin Korunması Kanunu bakımından:
 
-- **Veri sorumlusu:** Geliştirici, kişisel verilerini toplamaz, kendisine
-  aktarılmasını sağlamaz ve saklamaz. Eklentinin işlediği veriler yalnızca
+- **Veri sorumlusu:** Kısa bağlantıyla paylaşmayı seçtiğin kategori dışında
+  geliştirici, kişisel verilerini toplamaz, kendisine aktarılmasını sağlamaz
+  ve saklamaz. Eklentinin işlediği veriler yalnızca
   senin cihazında, senin denetiminde tutulur. Bu nedenle geliştirici,
   verilerin bakımından veri sorumlusu ya da veri işleyen sıfatı taşımaz.
 - **İşlenen veriler ve amaç:** Yukarıdaki tabloda sayılan veriler, yalnızca
@@ -120,7 +138,10 @@ Eklentide analiz, izleme, reklam ya da uzaktan yüklenen kod yoktur.
   2. maddede sayılan veriler senin talimatınla, senin seçtiğin servise,
   doğrudan tarayıcından gönderilir; bu servis yurt dışında bulunabilir.
   Bu özelliği açmak tamamen isteğe bağlıdır ve her zaman kapatılabilir.
-- **Hakların (KVKK m. 11):** Geliştiricide sana ait hiçbir veri bulunmadığından,
+- **Hakların (KVKK m. 11):** Kısa bağlantıyla paylaştığın kategori, kaldırılana
+  kadar projenin servisinde saklanır; kaldırılmasını istersen bağlantısıyla
+  birlikte geliştiriciye ulaşabilirsin. Bunun dışında geliştiricide sana ait
+  hiçbir veri bulunmadığından,
   geliştirici tarafından sağlanabilecek, düzeltilebilecek ya da silinebilecek
   bir kayıt yoktur. Verilerin cihazındadır: eklenti içinde görebilir, eklentiyi
   kaldırarak ya da verilerini temizleyerek silebilirsin. Bağladığın yapay zeka

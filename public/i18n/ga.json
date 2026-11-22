@@ -151,5 +151,7 @@
   "ui.repost": "Athphostáil",
   "ui.undoRepost": "Cealaigh an athphostáil",
   "ui.quote": "Luaigh",
-  "ui.repostFailed": "Níor ghlac X leis an athphostáil. Bain triail eile as ón bpost féin."
+  "ui.repostFailed": "Níor ghlac X leis an athphostáil. Bain triail eile as ón bpost féin.",
+  "share.copyLong": "Cóipeáil nasc fada (ní uaslódálfar aon rud)",
+  "share.shortFailed": "Níorthig leis an nasc gearr a chruthú, mar sin cóipeáladh an nasc fada."
 }

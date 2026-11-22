@@ -151,5 +151,7 @@
   "ui.repost": "Berrargitaratu",
   "ui.undoRepost": "Desegin berrargitalpena",
   "ui.quote": "Aipatu",
-  "ui.repostFailed": "X-k ez du berrargitalpena onartu. Saiatu berriro argitalpen beretik."
+  "ui.repostFailed": "X-k ez du berrargitalpena onartu. Saiatu berriro argitalpen beretik.",
+  "share.copyLong": "Kopiatu esteka luzea (ez da ezer igotzen)",
+  "share.shortFailed": "Ezin izan da esteka laburra sortu, beraz luzea kopiatu da."
 }

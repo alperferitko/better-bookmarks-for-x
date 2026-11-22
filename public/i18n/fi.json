@@ -151,5 +151,7 @@
   "ui.repost": "Julkaise uudelleen",
   "ui.undoRepost": "Peru uudelleenjulkaisu",
   "ui.quote": "Lainaa",
-  "ui.repostFailed": "X ei hyväksynyt uudelleenjulkaisua. Yritä uudelleen itse julkaisusta."
+  "ui.repostFailed": "X ei hyväksynyt uudelleenjulkaisua. Yritä uudelleen itse julkaisusta.",
+  "share.copyLong": "Kopioi pitkä linkki (mitään ei lähetetä)",
+  "share.shortFailed": "Lyhyttä linkkiä ei voitu luoda, joten pitkä linkki kopioitiin."
 }

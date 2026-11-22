@@ -151,5 +151,7 @@
   "ui.repost": "轉發",
   "ui.undoRepost": "取消轉發",
   "ui.quote": "引用",
-  "ui.repostFailed": "X 沒有接受這次轉發。請直接從貼文再試一次。"
+  "ui.repostFailed": "X 沒有接受這次轉發。請直接從貼文再試一次。",
+  "share.copyLong": "複製長連結（不會上傳任何內容）",
+  "share.shortFailed": "無法建立短連結，因此已複製長連結。"
 }

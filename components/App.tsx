@@ -4,7 +4,7 @@ import { call, onChanged, startTagging } from '@/lib/client';
 import { formatNumber, isRtl, t } from '@/lib/i18n';
 import type { Bookmark, Category } from '@/lib/types';
 import { distribute, type Theme, type View, viewFilter, viewTitleKey } from '@/lib/ui/model';
-import { decodeShare, encodeShare, MAX_SHARED, SHARE_VIEW, type SavedShare, shareId, shareLink, takeShare } from '@/lib/share';
+import { encodeShare, MAX_SHARED, SHARE_VIEW, type SavedShare, shareId, shareLink, takeShare } from '@/lib/share';
 import { likeOnX, repostOnX, unbookmarkOnX } from '@/lib/x/command';
 import { Card, type PostHandlers } from './Card';
 import { Coach, TOUR } from './Coach';
@@ -117,6 +117,9 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const [limit, setLimit] = useState(PAGE);
   const more = useRef<HTMLDivElement>(null);
   const request = useRef(0);
+  /** The address of the short-link service, when this build has one. */
+  const [service, setService] = useState<string | null>(null);
+  useEffect(() => void call('shortLinks').then(setService, () => {}), []);
 
   const load = useCallback(async () => {
     const mine = ++request.current;
@@ -165,10 +168,12 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
     const read = () => {
       const payload = takeShare(window.location.hash, window.sessionStorage);
       if (!payload) return;
-      void decodeShare(payload).then((category) => {
-        if (category) openShare({ id: shareId(payload), payload, category });
-        else setNotice(t('share.invalid'));
-      });
+      void call('readShare', payload)
+        .catch(() => null)
+        .then((category) => {
+          if (category) openShare({ id: shareId(payload), payload, category });
+          else setNotice(t('share.invalid'));
+        });
     };
     read();
     window.addEventListener('hashchange', read);
@@ -318,15 +323,19 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
 
   const mine = categories.find((c) => c.id === view);
   /** Copies a link that carries a category: its name, its emoji, who made it and its posts. */
-  const shareCategory = (category: Category) =>
+  const shareCategory = (category: Category, short = true) =>
     run(
       call('listBookmarks', { categoryId: category.id }).then(async (list) => {
         const ids = list.filter((b) => !b.incomplete).map((b) => b.id);
         if (ids.length === 0) return setNotice(t('share.empty'));
         const by = owner();
-        const payload = await encodeShare({ name: category.name, ...(category.icon && !category.icon.startsWith('data:') ? { icon: category.icon } : {}), ...(by ? { by } : {}), ids });
-        await navigator.clipboard.writeText(shareLink(payload));
-        setNotice(ids.length > MAX_SHARED ? t('share.tooMany', { n: formatNumber(MAX_SHARED) }) : t('share.copied'));
+        const shared = { name: category.name, ...(category.icon && !category.icon.startsWith('data:') ? { icon: category.icon } : {}), ...(by ? { by } : {}), ids };
+        // A short link stores this list on the project's service; the long one carries it and uploads nothing.
+        const made = short && service ? await call('makeShortLink', shared).catch(() => null) : null;
+        const payload = made ? '' : await encodeShare(shared);
+        const link = made ?? (service ? `${service}/c/#bbx=${payload}` : shareLink(payload));
+        await navigator.clipboard.writeText(link);
+        setNotice(short && service && !made ? t('share.shortFailed') : ids.length > MAX_SHARED ? t('share.tooMany', { n: formatNumber(MAX_SHARED) }) : t('share.copied'));
       }),
     );
 
@@ -461,6 +470,20 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
                       <LinkIcon />
                       <span class="item-label wrap">{t('share.copyLink')}</span>
                     </button>
+                    {service && (
+                      <button
+                        class="item"
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          close();
+                          shareCategory(category, false);
+                        }}
+                      >
+                        <ShareIcon />
+                        <span class="item-label wrap">{t('share.copyLong')}</span>
+                      </button>
+                    )}
                     <button
                       class="item danger"
                       type="button"

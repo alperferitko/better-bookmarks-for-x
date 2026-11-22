@@ -151,5 +151,7 @@
   "ui.repost": "Reposta",
   "ui.undoRepost": "Ångra repost",
   "ui.quote": "Citera",
-  "ui.repostFailed": "X godtog inte repostningen. Försök igen från själva inlägget."
+  "ui.repostFailed": "X godtog inte repostningen. Försök igen från själva inlägget.",
+  "share.copyLong": "Kopiera den långa länken (inget laddas upp)",
+  "share.shortFailed": "Den korta länken kunde inte skapas, så den långa kopierades."
 }

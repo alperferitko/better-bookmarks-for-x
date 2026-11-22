@@ -8,9 +8,10 @@ happens to your data.
 
 ## The short version
 
-- **Everything stays in your browser.** The extension has no server. Its
-  developer receives no data of any kind: no bookmarks, no account details, no
-  usage statistics, no error reports.
+- **Everything stays in your browser.** There is no server for your bookmarks.
+  The developer receives no bookmarks, no account details, no usage
+  statistics and no error reports. The single exception is a category you
+  choose to share with a short link, described below.
 - **No login details are ever asked for.** The extension never asks for, reads
   or stores your X password, and it does not copy your X session or access
   tokens anywhere.
@@ -77,15 +78,27 @@ Only the following can, and each only as the direct result of something you do:
    extension and its developer have no part in it and accept no responsibility
    for it.
 
-3. **Sharing a category.** When you press "Share this category", a link is
-   copied to your clipboard. The link itself contains the category's name, its
-   emoji, your X handle and display name, and the IDs of the posts in it. It is
-   not uploaded anywhere: it goes only where you paste it, and anyone who has
-   the link can read that list. Your other categories and bookmarks are not in
-   it.
+3. **Sharing a category.** A shared category consists of its name, its emoji,
+   your X handle and display name, and the IDs of the posts in it, as they are
+   at that moment. Your other categories and bookmarks are never part of it.
+   There are two kinds of link, and you choose which one to copy:
+
+   - **A short link** stores that list on the project's small service (a
+     Cloudflare Worker; its code is in the `server` folder of the project) and
+     carries only an ID. This is the one case in which something you made is
+     uploaded. Anyone who has the link can read the list. It is stored as it
+     was when you shared it and is not updated afterwards. The service keeps no
+     account, sets no cookie and keeps no logs of its own; Cloudflare, as its
+     host, processes the request like any web host does. A key to remove the
+     list again is kept in your browser.
+   - **A long link** contains the whole list in the link itself and is not
+     uploaded anywhere: it goes only where you paste it. It is always available
+     from the category's menu.
+
 4. **Opening a category someone shared.** To show its posts, the extension asks
    X's public "embedded post" service (cdn.syndication.twimg.com) for each
-   post by its ID. These requests carry no cookies and no login. The posts are
+   post by its ID. These requests carry no cookies and no login. If the link
+   is a short one, the list is first read from the project's service by its ID. The posts are
    shown to you and are not added to your bookmarks; saving the category keeps
    only its link in your list.
 
@@ -98,17 +111,23 @@ code.
   page and to read the bookmark pages X sends to your browser.
 - **Access to cdn.syndication.twimg.com**: X's public service for embedded
   posts, used only to show the posts of a category someone shared with you.
+- **The project's short-link service**: contacted only when you copy a short
+  link or open one. No permission is requested for it.
 - **Storage**: to keep the archive and settings described above on your device.
 - **Scripting**: to load the interface only when you open your bookmarks,
   instead of on every page.
 
 ## Your rights (GDPR, UK GDPR, KVKK, CCPA and similar laws)
 
-Because the developer never receives or holds any of your data, the developer
+Apart from a category you choose to share with a short link, the developer
+never receives or holds any of your data. For everything else the developer
 is not a controller or processor of your personal data and has nothing to
 provide, correct, export or delete on your behalf. The data is on your device,
 under your control: you can view it in the extension, and delete it by removing
 the extension or clearing its data.
+
+A category shared with a short link is stored on the project's service until
+it is removed. To have one removed, contact the developer with its link.
 
 If you connect an AI service, your rights regarding what that service receives
 are exercised with that service, under its own policy.

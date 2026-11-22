@@ -151,5 +151,7 @@
   "ui.repost": "Reposten",
   "ui.undoRepost": "Repost rückgängig machen",
   "ui.quote": "Zitieren",
-  "ui.repostFailed": "X hat den Repost nicht akzeptiert. Versuche es direkt am Post noch einmal."
+  "ui.repostFailed": "X hat den Repost nicht akzeptiert. Versuche es direkt am Post noch einmal.",
+  "share.copyLong": "Langen Link kopieren (nichts wird hochgeladen)",
+  "share.shortFailed": "Der Kurzlink konnte nicht erstellt werden, daher wurde der lange Link kopiert."
 }

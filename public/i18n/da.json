@@ -151,5 +151,7 @@
   "ui.repost": "Repost",
   "ui.undoRepost": "Fortryd repost",
   "ui.quote": "Citér",
-  "ui.repostFailed": "X accepterede ikke repostet. Prøv igen fra selve opslaget."
+  "ui.repostFailed": "X accepterede ikke repostet. Prøv igen fra selve opslaget.",
+  "share.copyLong": "Kopiér det lange link (intet uploades)",
+  "share.shortFailed": "Det korte link kunne ikke oprettes, så det lange blev kopieret."
 }

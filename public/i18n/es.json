@@ -151,5 +151,7 @@
   "ui.repost": "Repostear",
   "ui.undoRepost": "Deshacer repost",
   "ui.quote": "Citar",
-  "ui.repostFailed": "X no aceptó el repost. Inténtalo de nuevo desde la propia publicación."
+  "ui.repostFailed": "X no aceptó el repost. Inténtalo de nuevo desde la propia publicación.",
+  "share.copyLong": "Copiar enlace largo (no se sube nada)",
+  "share.shortFailed": "No se pudo crear el enlace corto, así que se copió el largo."
 }

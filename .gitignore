@@ -5,3 +5,6 @@ fixtures-raw/
 .superpowers/
 *.pem
 *.log
+.env
+.env.*
+.wrangler/

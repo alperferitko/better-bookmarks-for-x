@@ -1,0 +1,16 @@
+name = "bbx-share"
+main = "src/worker.js"
+compatibility_date = "2026-06-01"
+# The service is reachable at https://bbx-share.<your-subdomain>.workers.dev
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "SHARES"
+# Replace with the id printed by: npx wrangler kv namespace create SHARES
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+# Shown as the "Get the extension" button once the extension is in the store.
+STORE_URL = ""
+# Where the bare address of the service leads.
+REPO_URL = ""

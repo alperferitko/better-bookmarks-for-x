@@ -151,5 +151,7 @@
   "ui.repost": "Hantar semula",
   "ui.undoRepost": "Buat asal hantar semula",
   "ui.quote": "Petik",
-  "ui.repostFailed": "X tidak menerima hantar semula itu. Cuba lagi daripada siaran itu sendiri."
+  "ui.repostFailed": "X tidak menerima hantar semula itu. Cuba lagi daripada siaran itu sendiri.",
+  "share.copyLong": "Salin pautan panjang (tiada apa dimuat naik)",
+  "share.shortFailed": "Pautan pendek tidak dapat dibuat, jadi pautan panjang disalin."
 }

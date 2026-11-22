@@ -151,5 +151,7 @@
   "ui.repost": "Reposten",
   "ui.undoRepost": "Repost ongedaan maken",
   "ui.quote": "Citeren",
-  "ui.repostFailed": "X heeft de repost niet geaccepteerd. Probeer het opnieuw vanaf de post zelf."
+  "ui.repostFailed": "X heeft de repost niet geaccepteerd. Probeer het opnieuw vanaf de post zelf.",
+  "share.copyLong": "Lange link kopiëren (er wordt niets geüpload)",
+  "share.shortFailed": "De korte link kon niet worden gemaakt, dus de lange link is gekopieerd."
 }

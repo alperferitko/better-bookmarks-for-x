@@ -151,5 +151,7 @@
   "ui.repost": "Repostează",
   "ui.undoRepost": "Anulează repostarea",
   "ui.quote": "Citează",
-  "ui.repostFailed": "X nu a acceptat repostarea. Încearcă din nou chiar din postare."
+  "ui.repostFailed": "X nu a acceptat repostarea. Încearcă din nou chiar din postare.",
+  "share.copyLong": "Copiază linkul lung (nu se încarcă nimic)",
+  "share.shortFailed": "Linkul scurt nu a putut fi creat, așa că a fost copiat cel lung."
 }

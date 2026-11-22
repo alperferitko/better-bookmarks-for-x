@@ -151,5 +151,7 @@
   "ui.repost": "Posting ulang",
   "ui.undoRepost": "Batalkan posting ulang",
   "ui.quote": "Kutip",
-  "ui.repostFailed": "X tidak menerima posting ulang. Coba lagi dari postingannya langsung."
+  "ui.repostFailed": "X tidak menerima posting ulang. Coba lagi dari postingannya langsung.",
+  "share.copyLong": "Salin tautan panjang (tidak ada yang diunggah)",
+  "share.shortFailed": "Tautan pendek tidak dapat dibuat, jadi tautan panjang yang disalin."
 }

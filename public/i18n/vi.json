@@ -151,5 +151,7 @@
   "ui.repost": "Đăng lại",
   "ui.undoRepost": "Hoàn tác đăng lại",
   "ui.quote": "Trích dẫn",
-  "ui.repostFailed": "X không chấp nhận lượt đăng lại. Hãy thử lại từ chính bài đăng."
+  "ui.repostFailed": "X không chấp nhận lượt đăng lại. Hãy thử lại từ chính bài đăng.",
+  "share.copyLong": "Sao chép liên kết dài (không tải gì lên)",
+  "share.shortFailed": "Không thể tạo liên kết ngắn nên đã sao chép liên kết dài."
 }

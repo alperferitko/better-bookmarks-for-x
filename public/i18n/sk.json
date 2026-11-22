@@ -151,5 +151,7 @@
   "ui.repost": "Repostnúť",
   "ui.undoRepost": "Zrušiť repost",
   "ui.quote": "Citovať",
-  "ui.repostFailed": "X repost neprijal. Skúste to znova priamo z príspevku."
+  "ui.repostFailed": "X repost neprijal. Skúste to znova priamo z príspevku.",
+  "share.copyLong": "Kopírovať dlhý odkaz (nič sa nenahráva)",
+  "share.shortFailed": "Krátky odkaz sa nepodarilo vytvoriť, preto bol skopírovaný dlhý."
 }
