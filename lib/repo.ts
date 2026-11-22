@@ -1,0 +1,338 @@
+import { db } from './db';
+import type { Bookmark, Category, TableName, Tweet } from './types';
+
+// --- change notifications -------------------------------------------------
+
+type Listener = (tables: TableName[]) => void;
+const listeners = new Set<Listener>();
+
+export function subscribe(listener: Listener): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function changed(...tables: TableName[]): void {
+  for (const listener of listeners) listener(tables);
+}
+
+// --- helpers --------------------------------------------------------------
+
+/** Comparison form of a category name: case and spacing do not make a new category. */
+export function normalizeName(name: string): string {
+  return name
+    .normalize('NFC')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+    .replace(/̇/g, ''); // "İ".toLowerCase() leaves a combining dot behind
+}
+
+function displayName(name: string): string {
+  const clean = name.trim().replace(/\s+/g, ' ');
+  if (!clean) throw new Error('Category name is empty');
+  return clean;
+}
+
+export function normalizeTags(tags: string[]): string[] {
+  const seen = new Set<string>();
+  for (const raw of tags) {
+    const tag = raw.trim().replace(/^#+/, '').trim().toLowerCase();
+    if (tag) seen.add(tag);
+  }
+  return [...seen];
+}
+
+function midpoint(before: number | undefined, after: number | undefined): number {
+  if (before !== undefined && after !== undefined) return (before + after) / 2;
+  if (before !== undefined) return before + 1;
+  if (after !== undefined) return after - 1;
+  return 0;
+}
+
+/** Tracks the top and bottom `order` while a batch is written. */
+class OrderBook {
+  private min = 0;
+  private max = 0;
+  private empty = true;
+
+  constructor(bookmarks: Pick<Bookmark, 'order'>[]) {
+    for (const b of bookmarks) this.note(b.order);
+  }
+
+  private note(order: number): void {
+    if (this.empty) {
+      this.min = this.max = order;
+      this.empty = false;
+    } else {
+      this.min = Math.min(this.min, order);
+      this.max = Math.max(this.max, order);
+    }
+  }
+
+  top(): number {
+    const order = this.empty ? 0 : this.min - 1;
+    this.note(order);
+    return order;
+  }
+
+  bottom(): number {
+    const order = this.empty ? 0 : this.max + 1;
+    this.note(order);
+    return order;
+  }
+}
+
+async function orderBook(): Promise<OrderBook> {
+  return new OrderBook(await db.bookmarks.toArray());
+}
+
+// --- bookmarks ------------------------------------------------------------
+
+export async function upsertBookmarks(
+  tweets: Tweet[],
+  opts: { position: 'top' | 'bottom'; categoryId?: string; revive?: boolean },
+): Promise<{ added: string[] }> {
+  const added: string[] = [];
+  if (tweets.length === 0) return { added };
+
+  await db.transaction('rw', db.bookmarks, db.removed, async () => {
+    // Bookmarks the user deleted here stay deleted, unless they bookmark them again on X.
+    const ids = tweets.map((t) => t.id);
+    if (opts.revive) await db.removed.bulkDelete(ids);
+    const removed = new Set(opts.revive ? [] : (await db.removed.bulkGet(ids)).filter((r) => r !== undefined).map((r) => r.id));
+    const all = await db.bookmarks.toArray();
+    const existing = new Map(all.map((b) => [b.id, b]));
+    const orders = new OrderBook(all);
+    let newest = all.reduce((max, b) => Math.max(max, b.savedAt), 0);
+    let oldest = all.reduce((min, b) => Math.min(min, b.savedAt), Date.now() + 1);
+
+    // "top" batches are written last-to-first so the first tweet ends up on top.
+    const batch = opts.position === 'top' ? [...tweets].reverse() : tweets;
+    for (const tweet of batch) {
+      if (removed.has(tweet.id)) continue;
+      const current = existing.get(tweet.id);
+      if (current) {
+        const next: Bookmark = { ...current, ...tweet, incomplete: false, removedOnX: false };
+        if (opts.categoryId !== undefined) {
+          if (!current.categoryIds.includes(opts.categoryId)) {
+            next.categoryIds = [...current.categoryIds, opts.categoryId];
+            next.order = orders.top();
+          }
+          next.categorySource = 'manual';
+        }
+        existing.set(tweet.id, next);
+        await db.bookmarks.put(next);
+        continue;
+      }
+
+      const categoryIds = opts.categoryId === undefined ? [] : [opts.categoryId];
+      const savedAt = opts.position === 'top' ? Math.max(Date.now(), newest + 1) : oldest - 1;
+      newest = Math.max(newest, savedAt);
+      oldest = Math.min(oldest, savedAt);
+      const bookmark: Bookmark = {
+        ...tweet,
+        thread: [],
+        savedAt,
+        categoryIds,
+        categorySource: categoryIds.length === 0 ? null : 'manual',
+        tags: [],
+        manualTags: [],
+        pinned: false,
+        order: opts.position === 'top' ? orders.top() : orders.bottom(),
+        tagStatus: 'pending',
+        removedOnX: false,
+        incomplete: false,
+      };
+      existing.set(tweet.id, bookmark);
+      await db.bookmarks.put(bookmark);
+      added.push(tweet.id);
+    }
+  });
+
+  if (opts.position === 'top') added.reverse();
+  changed('bookmarks');
+  return { added };
+}
+
+/** Records a bookmark whose content has not been seen yet. */
+export async function addIncomplete(tweetId: string): Promise<void> {
+  if (await db.bookmarks.get(tweetId)) return;
+  const placeholder: Tweet = {
+    id: tweetId,
+    url: `https://x.com/i/status/${tweetId}`,
+    author: { id: '', name: '', handle: '', avatarUrl: '' },
+    text: '',
+    createdAt: 0,
+    media: [],
+    conversationId: tweetId,
+  };
+  await upsertBookmarks([placeholder], { position: 'top', revive: true });
+  await db.bookmarks.update(tweetId, { incomplete: true });
+  changed('bookmarks');
+}
+
+async function patch(id: string, changes: Partial<Bookmark>): Promise<void> {
+  if ((await db.bookmarks.update(id, changes)) > 0) changed('bookmarks');
+}
+
+export const setThread = (tweetId: string, thread: Tweet[]) => patch(tweetId, { thread });
+export const markRemovedOnX = (tweetId: string) => patch(tweetId, { removedOnX: true });
+export const setPinned = (id: string, pinned: boolean) => patch(id, { pinned });
+
+export async function listBookmarks(filter: { categoryId?: string | null; tag?: string } = {}): Promise<Bookmark[]> {
+  let bookmarks = await db.bookmarks.toArray();
+  const { categoryId, tag } = filter;
+  // `null` asks for the bookmarks that are in no category.
+  if (categoryId === null) bookmarks = bookmarks.filter((b) => b.categoryIds.length === 0);
+  else if (categoryId !== undefined) bookmarks = bookmarks.filter((b) => b.categoryIds.includes(categoryId));
+  if (tag !== undefined) bookmarks = bookmarks.filter((b) => b.tags.includes(tag));
+  // One category has a manual order; the combined view is newest first.
+  const byPosition =
+    categoryId !== undefined
+      ? (a: Bookmark, b: Bookmark) => a.order - b.order
+      : (a: Bookmark, b: Bookmark) => b.savedAt - a.savedAt;
+  return bookmarks.sort((a, b) => Number(b.pinned) - Number(a.pinned) || byPosition(a, b));
+}
+
+/** Files bookmarks under a category, keeping the categories they already have. */
+export async function addToCategory(ids: string[], categoryId: string, source: 'manual' | 'ai'): Promise<void> {
+  const orders = await orderBook();
+  let wrote = false;
+  for (const id of ids) {
+    const bookmark = await db.bookmarks.get(id);
+    if (!bookmark) continue;
+    // A bookmark that already sits in a category is never filed automatically.
+    if (source === 'ai' && bookmark.categoryIds.length > 0) continue;
+    if (bookmark.categoryIds.includes(categoryId)) {
+      if (source === 'manual' && bookmark.categorySource !== 'manual') {
+        await db.bookmarks.update(id, { categorySource: 'manual' });
+        wrote = true;
+      }
+      continue;
+    }
+    await db.bookmarks.update(id, {
+      categoryIds: [...bookmark.categoryIds, categoryId],
+      categorySource: source === 'manual' ? 'manual' : (bookmark.categorySource ?? 'ai'),
+      order: orders.top(),
+    });
+    wrote = true;
+  }
+  if (wrote) changed('bookmarks');
+}
+
+export async function removeFromCategory(ids: string[], categoryId: string): Promise<void> {
+  let wrote = false;
+  for (const id of ids) {
+    const bookmark = await db.bookmarks.get(id);
+    if (!bookmark?.categoryIds.includes(categoryId)) continue;
+    const categoryIds = bookmark.categoryIds.filter((c) => c !== categoryId);
+    await db.bookmarks.update(id, { categoryIds, ...(categoryIds.length === 0 ? { categorySource: null } : {}) });
+    wrote = true;
+  }
+  if (wrote) changed('bookmarks');
+}
+
+export async function reorder(id: string, beforeId: string | null, afterId: string | null): Promise<void> {
+  const before = beforeId ? await db.bookmarks.get(beforeId) : undefined;
+  const after = afterId ? await db.bookmarks.get(afterId) : undefined;
+  await patch(id, { order: midpoint(before?.order, after?.order) });
+}
+
+export async function setTags(id: string, tags: string[], by: 'manual' | 'ai'): Promise<void> {
+  const bookmark = await db.bookmarks.get(id);
+  if (!bookmark) return;
+  const clean = normalizeTags(tags);
+  if (by === 'manual') await patch(id, { tags: clean, manualTags: clean });
+  else await patch(id, { tags: normalizeTags([...bookmark.manualTags, ...clean]) });
+}
+
+/** Removes a bookmark from the archive and remembers that, so it does not reappear on the next capture. */
+export async function deleteBookmark(id: string): Promise<void> {
+  await db.transaction('rw', db.bookmarks, db.removed, async () => {
+    await db.bookmarks.delete(id);
+    await db.removed.put({ id });
+  });
+  changed('bookmarks');
+}
+
+// --- categories -----------------------------------------------------------
+
+export async function listCategories(): Promise<Category[]> {
+  return (await db.categories.toArray()).sort((a, b) => a.order - b.order);
+}
+
+/** Creates a category, or returns the existing one with the same name. */
+export async function createCategory(name: string, xFolderId?: string): Promise<Category> {
+  const clean = displayName(name);
+  const categories = await listCategories();
+  const existing = categories.find((c) => normalizeName(c.name) === normalizeName(clean));
+  if (existing) {
+    if (xFolderId === undefined || existing.xFolderId === xFolderId) return existing;
+    const merged = { ...existing, xFolderId };
+    await db.categories.put(merged);
+    changed('categories');
+    return merged;
+  }
+  const category: Category = {
+    id: crypto.randomUUID(),
+    name: clean,
+    order: categories.length ? categories[categories.length - 1]!.order + 1 : 0,
+    createdAt: Date.now(),
+    ...(xFolderId !== undefined ? { xFolderId } : {}),
+  };
+  await db.categories.put(category);
+  changed('categories');
+  return category;
+}
+
+export async function renameCategory(id: string, name: string): Promise<void> {
+  const clean = displayName(name);
+  const clash = (await listCategories()).find((c) => c.id !== id && normalizeName(c.name) === normalizeName(clean));
+  if (clash) throw new Error('A category with this name already exists');
+  if ((await db.categories.update(id, { name: clean })) > 0) changed('categories');
+}
+
+const MAX_ICON_LENGTH = 40_000;
+
+/** Sets a category's icon: an emoji or a small picture as a data URL. `null` clears it. */
+export async function setCategoryIcon(id: string, icon: string | null): Promise<void> {
+  const category = await db.categories.get(id);
+  if (!category) return;
+  const { icon: _old, ...rest } = category;
+  if (icon === null || icon === '') {
+    await db.categories.put(rest);
+  } else {
+    const picture = icon.startsWith('data:image/');
+    if (icon.length > MAX_ICON_LENGTH || (!picture && [...icon].length > 8)) throw new Error('Icon is not valid');
+    await db.categories.put({ ...rest, icon });
+  }
+  changed('categories');
+}
+
+export async function deleteCategory(id: string): Promise<void> {
+  await db.transaction('rw', db.bookmarks, db.categories, async () => {
+    const members = await db.bookmarks.where('categoryIds').equals(id).toArray();
+    for (const bookmark of members) {
+      const categoryIds = bookmark.categoryIds.filter((c) => c !== id);
+      await db.bookmarks.update(bookmark.id, { categoryIds, ...(categoryIds.length === 0 ? { categorySource: null } : {}) });
+    }
+    await db.categories.delete(id);
+  });
+  changed('bookmarks', 'categories');
+}
+
+export async function reorderCategory(id: string, beforeId: string | null, afterId: string | null): Promise<void> {
+  const before = beforeId ? await db.categories.get(beforeId) : undefined;
+  const after = afterId ? await db.categories.get(afterId) : undefined;
+  if ((await db.categories.update(id, { order: midpoint(before?.order, after?.order) })) > 0) changed('categories');
+}
+
+export async function counts(): Promise<{ all: number; inbox: number; byCategory: Record<string, number> }> {
+  const result = { all: 0, inbox: 0, byCategory: {} as Record<string, number> };
+  await db.bookmarks.each((b) => {
+    result.all += 1;
+    if (b.categoryIds.length === 0) result.inbox += 1;
+    for (const id of b.categoryIds) result.byCategory[id] = (result.byCategory[id] ?? 0) + 1;
+  });
+  return result;
+}

@@ -1,0 +1,52 @@
+import { accountFromCookie } from '@/lib/account-id';
+import { createBridge } from '@/lib/capture-bridge';
+import { CAPTURE_TYPE, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isBookmarksPath } from '@/lib/rpc';
+import { parseMutation } from '@/lib/x/parse';
+import type { InterceptorMessage } from '@/lib/x/interceptor';
+
+// Runs on every X page, so it stays small and passive: it listens for what
+// the interceptor copies and asks for the grid only on the bookmarks page.
+export default defineContentScript({
+  matches: ['*://x.com/*', '*://twitter.com/*'],
+  runAt: 'document_start',
+  main() {
+    const idle = (work: () => void) => {
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(() => work(), { timeout: 5000 });
+      else setTimeout(work, 1000);
+    };
+    const bridge = createBridge({
+      send: (event) => void browser.runtime.sendMessage({ type: CAPTURE_TYPE, event, account: accountFromCookie(document.cookie) }).catch(() => {}),
+      idle,
+    });
+
+    let uiRequested = false;
+    const maybeLoadUi = (path: string) => {
+      if (uiRequested || !isBookmarksPath(path)) return;
+      uiRequested = true;
+      void browser.runtime.sendMessage({ type: INJECT_UI_TYPE }).catch(() => {
+        uiRequested = false;
+      });
+    };
+
+    window.addEventListener('message', (event) => {
+      if (event.source !== window || event.origin !== window.location.origin) return;
+      const data = event.data as InterceptorMessage | undefined;
+      if (!data || data.source !== 'raf-interceptor') return;
+      if (data.kind === 'route') return maybeLoadUi(data.path);
+      if (data.kind !== 'capture') return;
+      bridge.handle(data);
+      // The user just bookmarked a post: offer its categories in a small window.
+      if (data.operation === 'CreateBookmark' && data.status === 200) {
+        const tweetId = parseMutation(data.requestBody)?.tweetId;
+        if (tweetId) {
+          void browser.runtime
+            .sendMessage({ type: INJECT_QUICK_TYPE })
+            .then(() => (globalThis as { __rafQuick?: (id: string) => void }).__rafQuick?.(tweetId))
+            .catch(() => {});
+        }
+      }
+    });
+
+    maybeLoadUi(window.location.pathname);
+  },
+});

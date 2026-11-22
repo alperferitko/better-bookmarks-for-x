@@ -1,0 +1,60 @@
+import { render } from 'preact';
+import { Quick } from '@/components/Quick';
+import { styles } from '@/components/styles';
+import { call } from '@/lib/client';
+import { setLocale } from '@/lib/i18n';
+import { themeFromBackground } from '@/lib/ui/model';
+
+const HOST_ID = 'raf-quick';
+
+// The small "add to a category" window. Loaded into a tab the first time the
+// user bookmarks a post there (see bridge.content.ts); it costs nothing before.
+export default defineContentScript({
+  matches: ['*://x.com/*', '*://twitter.com/*'],
+  registration: 'runtime',
+  main() {
+    const scope = globalThis as { __rafQuick?: (tweetId: string) => void };
+    if (scope.__rafQuick) return;
+
+    let host: HTMLElement | null = null;
+    /** Only the latest bookmark gets a window. */
+    let turn = 0;
+
+    const close = () => {
+      if (!host) return;
+      render(null, host.shadowRoot!);
+      host.remove();
+      host = null;
+    };
+
+    scope.__rafQuick = (tweetId: string) => {
+      const mine = ++turn;
+      close();
+      void call('quickState', tweetId)
+        .then((state) => {
+          if (mine !== turn || !state.enabled) return;
+          setLocale(document.documentElement.lang);
+          host = document.createElement('div');
+          host.id = HOST_ID;
+          // At the side of the window, clear of the post that was just bookmarked.
+          host.style.cssText = 'position:fixed;top:64px;right:24px;z-index:10000;';
+          const root = host.attachShadow({ mode: 'open' });
+          const style = document.createElement('style');
+          style.textContent = styles;
+          root.append(style);
+          document.body.append(host);
+          render(
+            <Quick
+              tweetId={tweetId}
+              theme={themeFromBackground(getComputedStyle(document.body).backgroundColor)}
+              categories={state.categories}
+              initial={state.categoryIds}
+              onClose={() => mine === turn && close()}
+            />,
+            root,
+          );
+        })
+        .catch(() => {});
+    };
+  },
+});

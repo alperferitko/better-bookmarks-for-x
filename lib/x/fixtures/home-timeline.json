@@ -1,0 +1,954 @@
+{
+ "data": {
+  "home": {
+   "home_timeline_urt": {
+    "instructions": [
+     {
+      "type": "TimelineAddEntries",
+      "entries": [
+       {
+        "entryId": "cursor-top-9000000000000000095",
+        "sortIndex": "9000000000000000095",
+        "content": {
+         "__typename": "TimelineTimelineCursor",
+         "entryType": "TimelineTimelineCursor",
+         "cursorType": "Top",
+         "value": "cursor-44"
+        }
+       },
+       {
+        "entryId": "tweet-9000000000000000096",
+        "sortIndex": "9000000000000000097",
+        "content": {
+         "__typename": "TimelineTimelineItem",
+         "entryType": "TimelineTimelineItem",
+         "itemContent": {
+          "__typename": "TimelineTweet",
+          "itemType": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "9000000000000000096",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "9000000098",
+               "core": {
+                "name": "User Name",
+                "screen_name": "user_19"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/9000000000000000099/file127_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "9000000000000000096",
+             "conversation_id_str": "9000000000000000096",
+             "created_at": "Sat Nov 21 18:01:56 +0000 2026",
+             "full_text": "xx'xx xxxxxxx xxxxxxxx xxxx xxxxxxx, xxxxx xxxxxx xxxxxxxxxxx xxxxxxxx xxxxxxx xxxx xxxx. \n\nxxxxx xx xxx xxxxxxxxx xxxxxxx, xxxx xxx xxxxx xxxxxxxxxx xxxx xxxxxx xxxxxxx.\n\nxxxxxx'xx xxxxxxxxx xxxxxxxx xxxxx xxxxxxx xxxxxx xxx xxxxxxxxxxxxxx xxxxx 00'xxx xxxxxxx. xxxxx xxxxxxxxx",
+             "display_text_range": [
+              0,
+              278
+             ],
+             "user_id_str": "9000000098",
+             "is_quote_status": false,
+             "lang": "tr",
+             "reply_count": 239,
+             "retweet_count": 240,
+             "quote_count": 241,
+             "favorite_count": 242,
+             "bookmark_count": 243,
+             "entities": {}
+            },
+            "views": {
+             "count": "10144",
+             "state": "EnabledWithCount"
+            },
+            "grok_translated_post_with_availability": {
+             "is_available": false
+            },
+            "note_tweet": {
+             "note_tweet_results": {
+              "result": {
+               "text": "xx'xx xxxxxxx xxxxxxxx xxxx xxxxxxx, xxxxx xxxxxx xxxxxxxxxxx xxxxxxxx xxxxxxx xxxx xxxx. \n\nxxxxx xx xxx xxxxxxxxx xxxxxxx, xxxx xxx xxxxx xxxxxxxxxx xxxx xxxxxx xxxxxxx.\n\nxxxxxx'xx xxxxxxxxx xxxxxxxx xxxxx xxxxxxx xxxxxx xxx xxxxxxxxxxxxxx xxxxx 00'xxx xxxxxxx. xxxxx xxxxxxxxx xxxxx 00.\nxxxx xxxxx xxxxx xxxxxx xxx xxxxxxxx. \n\n000'xxx xxxxx xxxxx xxx, xxxxxx 0.0 xxx xxxx. xxxxx xxx xxxxxxxx xxxx xxxxxx xxxxx'x xxxxxxx'xxx xxxxxx. xxxxx xxxx xxxxxx xxxxxxx xx xx xxxxx xxxx xxxxxx xxxxxx <xxxxxx> xxxxxxx.\n\nxxxxxxx: xxx xxxxxx-xxx-xxxxxxxx@xxxxxx xxxxxxx\n\nxxxxxx xxxxxxxx xxxx xxxxx'xx xxxxxxx.",
+               "entity_set": {
+                "urls": []
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "entryId": "promoted-tweet-9000000000000000100-7ff0950a208e632f",
+        "sortIndex": "9000000000000000101",
+        "content": {
+         "__typename": "TimelineTimelineItem",
+         "entryType": "TimelineTimelineItem",
+         "itemContent": {
+          "__typename": "TimelineTweet",
+          "itemType": "TimelineTweet",
+          "promotedMetadata": {},
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "9000000000000000100",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "9000000000000000102",
+               "core": {
+                "name": "User Name",
+                "screen_name": "user_20"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/9000000000000000103/file128_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "9000000000000000100",
+             "conversation_id_str": "9000000000000000100",
+             "created_at": "Thu Nov 19 09:52:13 +0000 2026",
+             "full_text": "xx xxx xxxx xxx xxxx xxx xxx xxxxxx xxxx xxxxxxx xx. xx x xxxxx xxxx:\n\nx xxxx xxxxxx xx xxxxxxx xxxx. xx xxxxx xxxxxxxxx xxxx xxxx xx xxxxxxx, xxxxx xxxx xx xxxx x xxxxxxxx xxxxx, xxx xxxxxx xx xxxx xxxxx.\n\n$00 xxxx 👇\n\nhttps://t.co/aaaaaaaa44",
+             "display_text_range": [
+              0,
+              242
+             ],
+             "user_id_str": "9000000000000000102",
+             "is_quote_status": false,
+             "lang": "en",
+             "reply_count": 245,
+             "retweet_count": 246,
+             "quote_count": 247,
+             "favorite_count": 248,
+             "bookmark_count": 249,
+             "entities": {
+              "urls": [
+               {
+                "url": "https://t.co/aaaaaaaa44",
+                "expanded_url": "https://example.com/page-45",
+                "display_url": "example.com/page-45",
+                "indices": [
+                 219,
+                 242
+                ]
+               }
+              ]
+             }
+            },
+            "views": {
+             "count": "10150",
+             "state": "EnabledWithCount"
+            },
+            "grok_translated_post_with_availability": {
+             "is_available": false
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "entryId": "tweet-9000000000000000104",
+        "sortIndex": "9000000000000000105",
+        "content": {
+         "__typename": "TimelineTimelineItem",
+         "entryType": "TimelineTimelineItem",
+         "itemContent": {
+          "__typename": "TimelineTweet",
+          "itemType": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "9000000000000000104",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "9000000000000000106",
+               "core": {
+                "name": "User Name",
+                "screen_name": "user_21"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/9000000000000000107/file129_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "9000000000000000104",
+             "conversation_id_str": "9000000000000000104",
+             "created_at": "Sat Nov 21 11:36:02 +0000 2026",
+             "full_text": "x'x x xxxxxxxx. x'xx xxxxx xxxxxxx xxxx xxxxxx.\n\nxxxxx xxx x'x xxxxxxxx xx xxx xxxxxxxxx xxxx xxxx:\n\n→ xxxxx\n→ xxxxxx xxxx\n→ xxxx.xx\n\nxxxxxx xxxx xx xx xxxx. xxxxxxxx xxxxx xxxx x'xx xxxx xxxxxx xx xxx xxxx xxxx xxxx xxxxx xxxx.\n\nxxxxxx xxxx. xxxxx xxxxxx, xxxxxx, xxxx xx xxxx https://t.co/aaaaaaaa45",
+             "display_text_range": [
+              0,
+              277
+             ],
+             "user_id_str": "9000000000000000106",
+             "is_quote_status": false,
+             "lang": "en",
+             "reply_count": 251,
+             "retweet_count": 252,
+             "quote_count": 253,
+             "favorite_count": 254,
+             "bookmark_count": 255,
+             "entities": {
+              "media": [
+               {
+                "url": "https://t.co/aaaaaaaa45",
+                "indices": [
+                 278,
+                 301
+                ]
+               }
+              ]
+             },
+             "extended_entities": {
+              "media": [
+               {
+                "type": "video",
+                "url": "https://t.co/aaaaaaaa45",
+                "indices": [
+                 278,
+                 301
+                ],
+                "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/9000000000000000108/img/file130.jpg",
+                "original_info": {
+                 "width": 2836,
+                 "height": 1896
+                },
+                "video_info": {
+                 "duration_millis": 9008,
+                 "aspect_ratio": [
+                  709,
+                  474
+                 ],
+                 "variants": [
+                  {
+                   "content_type": "application/x-mpegURL",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000108/pl/file131.m3u8"
+                  },
+                  {
+                   "bitrate": 256000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000108/vid/avc1/402x270/file132.mp4"
+                  },
+                  {
+                   "bitrate": 832000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000108/vid/avc1/538x360/file133.mp4"
+                  },
+                  {
+                   "bitrate": 2176000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000108/vid/avc1/1076x720/file134.mp4"
+                  },
+                  {
+                   "bitrate": 10368000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000108/vid/avc1/1614x1080/file135.mp4"
+                  },
+                  {
+                   "bitrate": 25128000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000108/vid/avc1/2836x1896/file136.mp4"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            "views": {
+             "count": "10156",
+             "state": "EnabledWithCount"
+            },
+            "grok_translated_post_with_availability": {
+             "is_available": false
+            },
+            "note_tweet": {
+             "note_tweet_results": {
+              "result": {
+               "text": "x'x x xxxxxxxx. x'xx xxxxx xxxxxxx xxxx xxxxxx.\n\nxxxxx xxx x'x xxxxxxxx xx xxx xxxxxxxxx xxxx xxxx:\n\n→ xxxxx\n→ xxxxxx xxxx\n→ xxxx.xx\n\nxxxxxx xxxx xx xx xxxx. xxxxxxxx xxxxx xxxx x'xx xxxx xxxxxx xx xxx xxxx xxxx xxxx xxxxx xxxx.\n\nxxxxxx xxxx. xxxxx xxxxxx, xxxxxx, xxxx xx xxxx xxxx.",
+               "entity_set": {
+                "urls": []
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "entryId": "tweet-9000000000000000109",
+        "sortIndex": "9000000000000000110",
+        "content": {
+         "__typename": "TimelineTimelineItem",
+         "entryType": "TimelineTimelineItem",
+         "itemContent": {
+          "__typename": "TimelineTweet",
+          "itemType": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "9000000000000000109",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "9000000000000000111",
+               "core": {
+                "name": "User Name",
+                "screen_name": "user_22"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/9000000000000000112/file137_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "9000000000000000109",
+             "conversation_id_str": "9000000000000000109",
+             "created_at": "Sat Nov 21 13:22:39 +0000 2026",
+             "full_text": "x xxxxx xxxxxx 0 xxxx xx xxxx xxx xxxxxxxxx xxxxx xx xxx xxx xxxxx xxx xxxx xxx xxxxxxx xxx.\n\nxxxx xx xxxx xxxx. xx xxxxxxxx xxxxxxxxx, xxxxxx xx xxx xxxx.\n\nxxxx xx xx xxxxxxxxxx xx xxxxx xxxx xxxx xx xxxxxx xx xxxx xxxxx, xxxxx, xxxxx xxx xxxxx. https://t.co/aaaaaaaa46",
+             "display_text_range": [
+              0,
+              246
+             ],
+             "user_id_str": "9000000000000000111",
+             "is_quote_status": false,
+             "lang": "en",
+             "reply_count": 257,
+             "retweet_count": 258,
+             "quote_count": 259,
+             "favorite_count": 260,
+             "bookmark_count": 261,
+             "entities": {
+              "media": [
+               {
+                "url": "https://t.co/aaaaaaaa46",
+                "indices": [
+                 247,
+                 270
+                ]
+               }
+              ]
+             },
+             "extended_entities": {
+              "media": [
+               {
+                "type": "video",
+                "url": "https://t.co/aaaaaaaa46",
+                "indices": [
+                 247,
+                 270
+                ],
+                "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/9000000000000000113/img/file138.jpg",
+                "original_info": {
+                 "width": 3024,
+                 "height": 1718
+                },
+                "video_info": {
+                 "duration_millis": 107278,
+                 "aspect_ratio": [
+                  1512,
+                  859
+                 ],
+                 "variants": [
+                  {
+                   "content_type": "application/x-mpegURL",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000113/pl/file139.m3u8"
+                  },
+                  {
+                   "bitrate": 256000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000113/vid/avc1/474x270/file140.mp4"
+                  },
+                  {
+                   "bitrate": 832000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000113/vid/avc1/632x360/file141.mp4"
+                  },
+                  {
+                   "bitrate": 2176000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000113/vid/avc1/1266x720/file142.mp4"
+                  },
+                  {
+                   "bitrate": 10368000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000113/vid/avc1/1900x1080/file143.mp4"
+                  },
+                  {
+                   "bitrate": 25128000,
+                   "content_type": "video/mp4",
+                   "url": "https://video.twimg.com/amplify_video/9000000000000000113/vid/avc1/3024x1718/file144.mp4"
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            "views": {
+             "count": "10162",
+             "state": "EnabledWithCount"
+            },
+            "grok_translated_post_with_availability": {
+             "is_available": false
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "entryId": "tweet-9000000000000000114",
+        "sortIndex": "9000000000000000115",
+        "content": {
+         "__typename": "TimelineTimelineItem",
+         "entryType": "TimelineTimelineItem",
+         "itemContent": {
+          "__typename": "TimelineTweet",
+          "itemType": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "9000000000000000114",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "9000000116",
+               "core": {
+                "name": "User Name",
+                "screen_name": "user_23"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/9000000000000000117/file145_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "9000000000000000114",
+             "conversation_id_str": "9000000000000000114",
+             "created_at": "Sat Nov 21 08:59:01 +0000 2026",
+             "full_text": "xxxxxxx xx xx xx xxxxx:\n\n0. xxxxxx xxxx - xxxxxx xxx xxxxx xxx xxxxxxxx xx xxxxxxx xxx\n0. xxxxx - xxxxxx xxxxxx'x xxxx xxx xxxx xxxxxx xxxxxxxx xxxxx\n0. xxxx - xxxx xxxxxx xxxx xxx xxxxx xxxx xx xxxx, xxxx xx xxx xxx xxxx xx xxx xxxx\n0. xxxxxx - xxxxx xx xxxxxx xxxxxxx xx x https://t.co/aaaaaaaa47",
+             "display_text_range": [
+              0,
+              274
+             ],
+             "user_id_str": "9000000116",
+             "is_quote_status": false,
+             "lang": "en",
+             "reply_count": 263,
+             "retweet_count": 264,
+             "quote_count": 265,
+             "favorite_count": 266,
+             "bookmark_count": 267,
+             "entities": {
+              "media": [
+               {
+                "url": "https://t.co/aaaaaaaa47",
+                "indices": [
+                 275,
+                 298
+                ]
+               }
+              ]
+             },
+             "extended_entities": {
+              "media": [
+               {
+                "type": "photo",
+                "url": "https://t.co/aaaaaaaa47",
+                "indices": [
+                 275,
+                 298
+                ],
+                "media_url_https": "https://pbs.twimg.com/media/file146.jpg",
+                "original_info": {
+                 "width": 2220,
+                 "height": 300
+                }
+               }
+              ]
+             }
+            },
+            "views": {
+             "count": "10168",
+             "state": "EnabledWithCount"
+            },
+            "grok_translated_post_with_availability": {
+             "is_available": false
+            },
+            "note_tweet": {
+             "note_tweet_results": {
+              "result": {
+               "text": "xxxxxxx xx xx xx xxxxx:\n\n0. xxxxxx xxxx - xxxxxx xxx xxxxx xxx xxxxxxxx xx xxxxxxx xxx\n0. xxxxx - xxxxxx xxxxxx'x xxxx xxx xxxx xxxxxx xxxxxxxx xxxxx\n0. xxxx - xxxx xxxxxx xxxx xxx xxxxx xxxx xx xxxx, xxxx xx xxx xxx xxxx xx xxx xxxx\n0. xxxxxx - xxxxx xx xxxxxx xxxxxxx xx x xxxxxxxxx\n0. xxxx xxx - xxxx xxxxxxxxx xxxx xxxxx xx xxxxxx xx xxxxxx\n0. xxxxxxxx - xxx xxxxx xxxxxxxx xxxxxxx xxxx xx xxx xxxxxx xxxxx xxx xxxxx xxxx\n0. xxxx - xxxxx xxxx x xxxx xx xxxx xxxxx xx xx xxxxx\n0. xxxxxx - xxxxx xxxxxx xxx xx xxxxx xxxxx, xx xxxx xxxxx\n0. xxxxx xxxx - xxxxxxxxxx xx xxxxxxxx xxxx xxxxx\n00. xxx-xxxxx-0 - xxxxx xxx xx xxxxxx xxx xxxxxx xxxxxxxxx\n00. xxxxxxx - xxxxxxx xxx xx xxxxxxxx xxx xxxxxxx",
+               "entity_set": {
+                "urls": []
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "entryId": "promoted-tweet-9000000000000000118-7ff07ccfdfa1dc90",
+        "sortIndex": "9000000000000000119",
+        "content": {
+         "__typename": "TimelineTimelineItem",
+         "entryType": "TimelineTimelineItem",
+         "itemContent": {
+          "__typename": "TimelineTweet",
+          "itemType": "TimelineTweet",
+          "promotedMetadata": {},
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "9000000000000000118",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "9000000000000000120",
+               "core": {
+                "name": "User Name",
+                "screen_name": "user_24"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/9000000000000000121/file147_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "9000000000000000118",
+             "conversation_id_str": "9000000000000000118",
+             "created_at": "Sat Nov 21 18:08:59 +0000 2026",
+             "full_text": "xxxx xxxxxxxx xxxxxxxxxx, xxxxxxx… ❤x💙\n\nxx xxxx xxxxxx xxxxxxxxx xxxxxxx, xxxxxxx xxxxxx xxx xxxx xxxxxxxxxxx!\n\nxxxxx xxxxxxxx xxxxxxxxxx xxxxxx 00 xxxxxxxx xxxxx, xxxx xxx xxxxx xxxxxxxx xxxxxx.\n\nxxxxx xxxxxxx! xxxxxxx xxx, xxxxxx xx, xxxxxxxxxx xxxxxx xx!\n\nxxxxx xxxxxxxxxxx, https://t.co/aaaaaaaa48",
+             "display_text_range": [
+              0,
+              277
+             ],
+             "user_id_str": "9000000000000000120",
+             "is_quote_status": false,
+             "lang": "tr",
+             "reply_count": 269,
+             "retweet_count": 270,
+             "quote_count": 271,
+             "favorite_count": 272,
+             "bookmark_count": 273,
+             "entities": {
+              "media": [
+               {
+                "url": "https://t.co/aaaaaaaa48",
+                "indices": [
+                 278,
+                 301
+                ]
+               }
+              ]
+             },
+             "extended_entities": {
+              "media": [
+               {
+                "type": "photo",
+                "url": "https://t.co/aaaaaaaa48",
+                "indices": [
+                 278,
+                 301
+                ],
+                "media_url_https": "https://pbs.twimg.com/media/file148.jpg",
+                "original_info": {
+                 "width": 1199,
+                 "height": 1312
+                }
+               }
+              ]
+             }
+            },
+            "views": {
+             "count": "10174",
+             "state": "EnabledWithCount"
+            },
+            "grok_translated_post_with_availability": {
+             "is_available": false
+            },
+            "note_tweet": {
+             "note_tweet_results": {
+              "result": {
+               "text": "xxxx xxxxxxxx xxxxxxxxxx, xxxxxxx… ❤x💙\n\nxx xxxx xxxxxx xxxxxxxxx xxxxxxx, xxxxxxx xxxxxx xxx xxxx xxxxxxxxxxx!\n\nxxxxx xxxxxxxx xxxxxxxxxx xxxxxx 00 xxxxxxxx xxxxx, xxxx xxx xxxxx xxxxxxxx xxxxxx.\n\nxxxxx xxxxxxx! xxxxxxx xxx, xxxxxx xx, xxxxxxxxxx xxxxxx xx!\n\nxxxxx xxxxxxxxxxx, xxxxxxxxxxxxx xxx xxxxxxxx! 🏟x\n\n#xxxxxxxxxxx #xxxxxx",
+               "entity_set": {
+                "urls": []
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "entryId": "promoted-tweet-9000000000000000122-7ff06f85928f2ad5",
+        "sortIndex": "9000000000000000123",
+        "content": {
+         "__typename": "TimelineTimelineItem",
+         "entryType": "TimelineTimelineItem",
+         "itemContent": {
+          "__typename": "TimelineTweet",
+          "itemType": "TimelineTweet",
+          "promotedMetadata": {},
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "9000000000000000122",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "9000000000000000124",
+               "core": {
+                "name": "User Name",
+                "screen_name": "user_25"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/9000000000000000125/file149_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "9000000000000000122",
+             "conversation_id_str": "9000000000000000122",
+             "created_at": "Thu Nov 19 08:02:27 +0000 2026",
+             "full_text": "💥 xxxxxxxx xxxxxxx xxxxxx xxxxx; xxxx xxxx, xxx xxxx xx xxxxxx xxxxxxxxx xxxxxx xxxxxxxxxxxxx xxxxxxxx. \n\n🤔 xxxxx xxxxxxxx, xx xxxxxxxxx xxxxxxx xxxxxx? https://t.co/aaaaaaaa49",
+             "display_text_range": [
+              0,
+              152
+             ],
+             "user_id_str": "9000000000000000124",
+             "is_quote_status": false,
+             "lang": "tr",
+             "reply_count": 275,
+             "retweet_count": 276,
+             "quote_count": 277,
+             "favorite_count": 278,
+             "bookmark_count": 279,
+             "entities": {
+              "media": [
+               {
+                "url": "https://t.co/aaaaaaaa49",
+                "indices": [
+                 153,
+                 176
+                ]
+               }
+              ]
+             },
+             "extended_entities": {
+              "media": [
+               {
+                "type": "photo",
+                "url": "https://t.co/aaaaaaaa49",
+                "indices": [
+                 153,
+                 176
+                ],
+                "media_url_https": "https://pbs.twimg.com/media/file150.jpg",
+                "original_info": {
+                 "width": 1080,
+                 "height": 1350
+                }
+               }
+              ]
+             }
+            },
+            "views": {
+             "count": "10180",
+             "state": "EnabledWithCount"
+            },
+            "grok_translated_post_with_availability": {
+             "is_available": false
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "entryId": "tweet-9000000000000000126",
+        "sortIndex": "9000000000000000127",
+        "content": {
+         "__typename": "TimelineTimelineItem",
+         "entryType": "TimelineTimelineItem",
+         "itemContent": {
+          "__typename": "TimelineTweet",
+          "itemType": "TimelineTweet",
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "9000000000000000126",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "9000000000000000017",
+               "core": {
+                "name": "User Name",
+                "screen_name": "user_4"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/9000000000000000018/file151_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "9000000000000000126",
+             "conversation_id_str": "9000000000000000126",
+             "created_at": "Thu Nov 19 22:20:09 +0000 2026",
+             "full_text": "xx @xxxxxxxxxxxxx: x xxx xxxx xx xxxxx xxxx xxxxxxx. xx xxx xx xxxxx\n\nxx xxxxxxxxx. xx xx xxxx. xxxx xxxxxx\nxxxxxx xxxxx, x'xx xxxxx xxx…",
+             "display_text_range": [
+              0,
+              137
+             ],
+             "user_id_str": "9000000000000000017",
+             "is_quote_status": false,
+             "lang": "en",
+             "reply_count": 281,
+             "retweet_count": 282,
+             "quote_count": 283,
+             "favorite_count": 284,
+             "bookmark_count": 285,
+             "entities": {},
+             "retweeted_status_result": {
+              "result": {
+               "__typename": "Tweet",
+               "rest_id": "9000000000000000128",
+               "core": {
+                "user_results": {
+                 "result": {
+                  "__typename": "User",
+                  "rest_id": "9000000000000000129",
+                  "core": {
+                   "name": "User Name",
+                   "screen_name": "user_26"
+                  },
+                  "avatar": {
+                   "image_url": "https://pbs.twimg.com/profile_images/9000000000000000130/file152_normal.jpg"
+                  }
+                 }
+                }
+               },
+               "legacy": {
+                "id_str": "9000000000000000128",
+                "conversation_id_str": "9000000000000000128",
+                "created_at": "Thu Nov 19 22:13:11 +0000 2026",
+                "full_text": "x xxx xxxx xx xxxxx xxxx xxxxxxx. xx xxx xx xxxxx\n\nxx xxxxxxxxx. xx xx xxxx. xxxx xxxxxx\nxxxxxx xxxxx, x'xx xxxxx xxx \n\nxxxxx xxx xx xxx xxxx xxxx? https://t.co/aaaaaaaa50",
+                "display_text_range": [
+                 0,
+                 147
+                ],
+                "user_id_str": "9000000000000000129",
+                "is_quote_status": false,
+                "lang": "en",
+                "reply_count": 286,
+                "retweet_count": 287,
+                "quote_count": 288,
+                "favorite_count": 289,
+                "bookmark_count": 290,
+                "entities": {
+                 "media": [
+                  {
+                   "url": "https://t.co/aaaaaaaa50",
+                   "indices": [
+                    148,
+                    171
+                   ]
+                  },
+                  {
+                   "url": "https://t.co/aaaaaaaa50",
+                   "indices": [
+                    148,
+                    171
+                   ]
+                  }
+                 ]
+                },
+                "extended_entities": {
+                 "media": [
+                  {
+                   "type": "photo",
+                   "url": "https://t.co/aaaaaaaa50",
+                   "indices": [
+                    148,
+                    171
+                   ],
+                   "media_url_https": "https://pbs.twimg.com/media/file153.jpg",
+                   "original_info": {
+                    "width": 4096,
+                    "height": 2560
+                   }
+                  },
+                  {
+                   "type": "photo",
+                   "url": "https://t.co/aaaaaaaa50",
+                   "indices": [
+                    148,
+                    171
+                   ],
+                   "media_url_https": "https://pbs.twimg.com/media/file154.jpg",
+                   "original_info": {
+                    "width": 4096,
+                    "height": 2560
+                   }
+                  }
+                 ]
+                }
+               },
+               "views": {
+                "count": "10191",
+                "state": "EnabledWithCount"
+               },
+               "grok_translated_post_with_availability": {
+                "is_available": false
+               }
+              }
+             }
+            },
+            "views": {
+             "count": "10192",
+             "state": "EnabledWithCount"
+            },
+            "grok_translated_post_with_availability": {
+             "is_available": false
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "entryId": "promoted-tweet-9000000000000000131-7ff00505bbc49e46",
+        "sortIndex": "9000000000000000132",
+        "content": {
+         "__typename": "TimelineTimelineItem",
+         "entryType": "TimelineTimelineItem",
+         "itemContent": {
+          "__typename": "TimelineTweet",
+          "itemType": "TimelineTweet",
+          "promotedMetadata": {},
+          "tweet_results": {
+           "result": {
+            "__typename": "Tweet",
+            "rest_id": "9000000000000000131",
+            "core": {
+             "user_results": {
+              "result": {
+               "__typename": "User",
+               "rest_id": "9000000000000000133",
+               "core": {
+                "name": "User Name",
+                "screen_name": "user_27"
+               },
+               "avatar": {
+                "image_url": "https://pbs.twimg.com/profile_images/9000000000000000134/file155_normal.jpg"
+               }
+              }
+             }
+            },
+            "legacy": {
+             "id_str": "9000000000000000131",
+             "conversation_id_str": "9000000000000000131",
+             "created_at": "Mon Oct 26 15:54:21 +0000 2026",
+             "full_text": "x xxxxx xxxxx’xxx xxx xx xxxxxxxxxx xxxx xxxxxx xxxxxxxxxxxx xxx xxxxx!\n\nxx xxxxxxxxxxxxxxxx xxxxx xxxxxxxx xx 0/00 xxxxxxxxxxxxxxxxxxxxxxx. https://t.co/aaaaaaaa51",
+             "display_text_range": [
+              0,
+              140
+             ],
+             "user_id_str": "9000000000000000133",
+             "is_quote_status": false,
+             "lang": "tr",
+             "reply_count": 293,
+             "retweet_count": 294,
+             "quote_count": 295,
+             "favorite_count": 296,
+             "bookmark_count": 297,
+             "entities": {
+              "media": [
+               {
+                "url": "https://t.co/aaaaaaaa51",
+                "indices": [
+                 141,
+                 164
+                ]
+               }
+              ]
+             },
+             "extended_entities": {
+              "media": [
+               {
+                "type": "photo",
+                "url": "https://t.co/aaaaaaaa51",
+                "indices": [
+                 141,
+                 164
+                ],
+                "media_url_https": "https://pbs.twimg.com/media/file156.jpg",
+                "original_info": {
+                 "width": 1080,
+                 "height": 1080
+                }
+               }
+              ]
+             }
+            },
+            "views": {
+             "count": "10198",
+             "state": "EnabledWithCount"
+            },
+            "grok_translated_post_with_availability": {
+             "is_available": false
+            }
+           }
+          }
+         }
+        }
+       },
+       {
+        "entryId": "cursor-bottom-9000000000000000135",
+        "sortIndex": "9000000000000000135",
+        "content": {
+         "__typename": "TimelineTimelineCursor",
+         "entryType": "TimelineTimelineCursor",
+         "cursorType": "Bottom",
+         "value": "cursor-46"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

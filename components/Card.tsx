@@ -1,0 +1,240 @@
+import { useState } from 'preact/hooks';
+import { getLocale, languageName, t } from '@/lib/i18n';
+import type { Bookmark, Category, Tweet } from '@/lib/types';
+import { cardMedia, formatCount, formatDate, segments } from '@/lib/ui/model';
+import { BookmarkIcon, FolderIcon, LikeIcon, PinIcon, ReplyIcon, RepostIcon, TrashIcon, ViewsIcon } from './icons';
+import { MediaStrip } from './Media';
+import { CategoryIcon, CategoryMenu, Popover } from './Popover';
+
+/** What the buttons under a post can do. */
+export type PostHandlers = {
+  onPin: (id: string, pinned: boolean) => void;
+  /** Files the bookmark under a category, or takes it out of one. */
+  onCategory: (id: string, categoryId: string, on: boolean) => void;
+  /** Creates a category and files this bookmark under it. */
+  onCreateCategory: (id: string, name: string) => void;
+  /** Removes the bookmark from the archive altogether. */
+  onRemove: (id: string) => void;
+};
+
+type ActionsProps = PostHandlers & {
+  bookmark: Bookmark;
+  categories: Category[];
+  /** X's own page already has a bookmark button, so ours is left out there. */
+  withRemove?: boolean;
+};
+
+/** The buttons this extension adds under a post: categories, pin and remove. */
+export function PostActions({ bookmark, categories, withRemove = true, onPin, onCategory, onCreateCategory, onRemove }: ActionsProps) {
+  const mine = categories.filter((c) => bookmark.categoryIds.includes(c.id));
+  const pinLabel = bookmark.pinned ? t('ui.unpin') : t('ui.pin');
+  return (
+    <div class="actions">
+      <Popover label={t('ui.category')} align="up" tip="categorize" triggerClass={mine.length > 0 ? 'icon active' : 'icon'} trigger={<FolderIcon />}>
+        {() => (
+          <CategoryMenu
+            categories={categories}
+            current={bookmark.categoryIds}
+            onToggle={(categoryId, on) => onCategory(bookmark.id, categoryId, on)}
+            onCreate={(name) => onCreateCategory(bookmark.id, name)}
+          />
+        )}
+      </Popover>
+      <button class={bookmark.pinned ? 'icon active' : 'icon'} type="button" aria-pressed={bookmark.pinned} aria-label={pinLabel} title={pinLabel} data-tip="pin" onClick={() => onPin(bookmark.id, !bookmark.pinned)}>
+        <PinIcon filled={bookmark.pinned} />
+      </button>
+      {withRemove && (
+        <Popover label={t('ui.remove')} align="up" tip="remove" triggerClass="icon active" trigger={<BookmarkIcon filled />}>
+          {(close) => (
+            <>
+              {mine.map((category) => (
+                <button
+                  key={category.id}
+                  class="item"
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    close();
+                    onCategory(bookmark.id, category.id, false);
+                  }}
+                >
+                  <CategoryIcon icon={category.icon} />
+                  <span class="item-label">{t('ui.removeFrom', { name: category.name })}</span>
+                </button>
+              ))}
+              <button
+                class="item danger"
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  close();
+                  onRemove(bookmark.id);
+                }}
+              >
+                <TrashIcon />
+                <span class="item-label">
+                  {t('ui.removeEverywhere')}
+                  <small>{t('ui.removeEverywhereNote')}</small>
+                </span>
+              </button>
+            </>
+          )}
+        </Popover>
+      )}
+    </div>
+  );
+}
+
+type Props = PostHandlers & {
+  bookmark: Bookmark;
+  categories: Category[];
+  onTag: (tag: string) => void;
+  /** Shows the given category. */
+  onSelectCategory: (categoryId: string) => void;
+  /** Opens a post on X without leaving the page. */
+  onOpen: (url: string) => void;
+};
+
+const LONG_TEXT = 280;
+/** Clicks on these do their own thing and must not open the post. */
+const INTERACTIVE = 'a, button, input, video, .media, .pop, .foot';
+
+/** Post text with links, mentions and hashtags made clickable. Always rendered as text, never as markup. */
+function RichText({ text }: { text: string }) {
+  return (
+    <>
+      {segments(text).map((part, i) =>
+        part.kind === 'link' ? (
+          <a key={i} href={part.href} target="_blank" rel="noopener noreferrer">
+            {part.text}
+          </a>
+        ) : (
+          part.text
+        ),
+      )}
+    </>
+  );
+}
+
+function Stat({ icon, count, label }: { icon: preact.ComponentChildren; count: number | null; label: string }) {
+  if (count === null) return null;
+  return (
+    <span class="stat" title={label} aria-label={`${label}: ${count}`}>
+      {icon}
+      <span>{formatCount(count, getLocale())}</span>
+    </span>
+  );
+}
+
+function Quoted({ tweet, onOpen }: { tweet: Tweet; onOpen: (url: string) => void }) {
+  return (
+    <a
+      class="quoted"
+      href={tweet.url}
+      onClick={(event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        onOpen(tweet.url);
+      }}
+    >
+      <div class="who small">
+        {tweet.author.avatarUrl && <img src={tweet.author.avatarUrl} alt="" loading="lazy" decoding="async" />}
+        <b>{tweet.author.name}</b>
+        <span>@{tweet.author.handle}</span>
+      </div>
+      {tweet.text && <p class="text clamp3">{tweet.text}</p>}
+    </a>
+  );
+}
+
+export function Card({ bookmark, categories, onTag, onSelectCategory, onOpen, ...handlers }: Props) {
+  const [expanded, setExpanded] = useState(false);
+  const [original, setOriginal] = useState(false);
+
+  const media = cardMedia(bookmark);
+  const translation = bookmark.translation;
+  const text = translation && !original ? translation.text : bookmark.text;
+  const long = text.length > LONG_TEXT || text.split('\n').length > 8;
+  const mine = categories.filter((c) => bookmark.categoryIds.includes(c.id));
+  const stats = bookmark.stats;
+
+  const open = (event: MouseEvent) => {
+    const target = event.target as Element | null;
+    if (target?.closest(INTERACTIVE)) return;
+    // Selecting text is not a click on the post.
+    const selection = (event.currentTarget as Element).getRootNode() as ShadowRoot | Document;
+    if ('getSelection' in selection && String(selection.getSelection?.() ?? '') !== '') return;
+    onOpen(bookmark.url);
+  };
+
+  return (
+    <article class="card" onClick={open}>
+      {bookmark.incomplete ? (
+        <p class="note">{t('ui.incomplete')}</p>
+      ) : (
+        <>
+          <header class="who" data-tip="open">
+            {bookmark.author.avatarUrl && <img src={bookmark.author.avatarUrl} alt="" loading="lazy" decoding="async" />}
+            <div class="names">
+              <b>{bookmark.author.name}</b>
+              <span>
+                @{bookmark.author.handle}
+                {bookmark.createdAt > 0 && ` · ${formatDate(bookmark.createdAt, getLocale())}`}
+              </span>
+            </div>
+          </header>
+          {translation && (
+            <p class="note">
+              {original ? '' : `${t('ui.translatedFrom', { lang: languageName(translation.from) })} · `}
+              <button class="link" type="button" onClick={() => setOriginal(!original)}>
+                {original ? t('ui.showTranslation') : t('ui.showOriginal')}
+              </button>
+            </p>
+          )}
+          {text && (
+            <p class={long && !expanded ? 'text clamp' : 'text'}>
+              <RichText text={text} />
+            </p>
+          )}
+          {long && (
+            <button class="link" type="button" onClick={() => setExpanded(!expanded)}>
+              {expanded ? t('ui.showLess') : t('ui.showMore')}
+            </button>
+          )}
+        </>
+      )}
+
+      <MediaStrip media={media} />
+      {bookmark.quoted && <Quoted tweet={bookmark.quoted} onOpen={onOpen} />}
+      {bookmark.removedOnX && <p class="note">{t('ui.removedOnX')}</p>}
+
+      {(mine.length > 0 || bookmark.tags.length > 0) && (
+        <div class="tags">
+          {mine.map((category) => (
+            <button key={category.id} class="label" type="button" onClick={() => onSelectCategory(category.id)}>
+              <CategoryIcon icon={category.icon} />
+              <span>{category.name}</span>
+            </button>
+          ))}
+          {bookmark.tags.map((tag) => (
+            <button key={tag} class="tag" type="button" onClick={() => onTag(tag)}>
+              #{tag}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <footer class="foot">
+        {stats && (
+          <div class="stats">
+            <Stat icon={<ReplyIcon />} count={stats.replies} label={t('ui.replies')} />
+            <Stat icon={<RepostIcon />} count={stats.reposts} label={t('ui.reposts')} />
+            <Stat icon={<LikeIcon />} count={stats.likes} label={t('ui.likes')} />
+            <Stat icon={<ViewsIcon />} count={stats.views} label={t('ui.views')} />
+          </div>
+        )}
+        <PostActions bookmark={bookmark} categories={categories} {...handlers} />
+      </footer>
+    </article>
+  );
+}

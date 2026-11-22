@@ -1,0 +1,209 @@
+import { describe, expect, it } from 'vitest';
+import { createBridge } from './capture-bridge';
+import type { CaptureEvent } from './types';
+import type { XOperation } from './x/endpoints';
+import bookmarks from './x/fixtures/bookmarks.json';
+import foldersSlice from './x/fixtures/folders-slice.json';
+import home from './x/fixtures/home-timeline.json';
+import type { InterceptorMessage } from './x/interceptor';
+
+const gql = (name: string, variables?: object) =>
+  `https://x.com/i/api/graphql/h/${name}` + (variables ? `?variables=${encodeURIComponent(JSON.stringify(variables))}` : '');
+
+function capture(operation: XOperation, over: Partial<Extract<InterceptorMessage, { kind: 'capture' }>> = {}): InterceptorMessage {
+  return { source: 'raf-interceptor', kind: 'capture', operation, status: 200, url: gql(operation), requestBody: null, responseText: '{}', ...over };
+}
+
+function setup() {
+  const sent: CaptureEvent[] = [];
+  const idleQueue: (() => void)[] = [];
+  const bridge = createBridge({ send: (e) => sent.push(e), idle: (cb) => idleQueue.push(cb) });
+  const runIdle = () => idleQueue.splice(0).forEach((cb) => cb());
+  const of = <K extends CaptureEvent['kind']>(kind: K) => sent.filter((e): e is Extract<CaptureEvent, { kind: K }> => e.kind === kind);
+  return { sent, bridge, runIdle, idleQueue, of };
+}
+
+const mutation = (tweetId: string, extra: object = {}) => JSON.stringify({ variables: { tweet_id: tweetId, ...extra } });
+
+describe('bookmark lists', () => {
+  it('forwards the tweets of the bookmark list', () => {
+    const { bridge, of } = setup();
+    bridge.handle(capture('Bookmarks', { responseText: JSON.stringify(bookmarks) }));
+    const [event] = of('bookmarks');
+    expect(event!.tweets).toHaveLength(20);
+    expect(event!.folderId).toBeUndefined();
+    expect(of('health')).toEqual([{ kind: 'health', operation: 'Bookmarks', ok: true, status: 200 }]);
+  });
+
+  it('says which folder a folder list belongs to', () => {
+    const { bridge, of } = setup();
+    bridge.handle(
+      capture('BookmarkFolderTimeline', {
+        url: gql('BookmarkFolderTimeline', { bookmark_collection_id: '77' }),
+        responseText: JSON.stringify(bookmarks),
+      }),
+    );
+    expect(of('bookmarks')[0]!.folderId).toBe('77');
+  });
+
+  it('reports a failed request as unhealthy and forwards nothing', () => {
+    const { bridge, sent } = setup();
+    bridge.handle(capture('Bookmarks', { status: 429, responseText: '{"errors":[]}' }));
+    expect(sent).toEqual([{ kind: 'health', operation: 'Bookmarks', ok: false, status: 429 }]);
+  });
+
+  it('reports a response it cannot read as unhealthy', () => {
+    const { bridge, sent } = setup();
+    bridge.handle(capture('Bookmarks', { responseText: '<html>' }));
+    expect(sent).toEqual([{ kind: 'health', operation: 'Bookmarks', ok: false, status: 200 }]);
+  });
+
+  it('reports a list that mentions tweets but yields none as unhealthy', () => {
+    const { bridge, sent } = setup();
+    bridge.handle(capture('Bookmarks', { responseText: '{"data":{"x":{"tweet_results":{"result":{"__typename":"NewShape"}}}}}' }));
+    expect(sent).toEqual([{ kind: 'health', operation: 'Bookmarks', ok: false, status: 200 }]);
+  });
+
+  it('treats an empty bookmark list as healthy', () => {
+    const { bridge, sent } = setup();
+    bridge.handle(capture('Bookmarks', { responseText: '{"data":{"bookmark_timeline_v2":{"timeline":{"instructions":[]}}}}' }));
+    expect(sent).toEqual([{ kind: 'health', operation: 'Bookmarks', ok: true, status: 200 }]);
+  });
+
+  it('forwards the user’s folders', () => {
+    const { bridge, of } = setup();
+    const doc = JSON.parse(JSON.stringify(foldersSlice));
+    doc.data.viewer.user_results.result.bookmark_collections_slice.items = [{ id: '77', name: 'Design' }];
+    bridge.handle(capture('BookmarkFoldersSlice', { responseText: JSON.stringify(doc) }));
+    expect(of('folders')).toEqual([{ kind: 'folders', folders: [{ id: '77', name: 'Design' }] }]);
+  });
+});
+
+describe('browsing', () => {
+  it('does no work for a timeline until the browser is idle', () => {
+    const { bridge, sent, idleQueue } = setup();
+    bridge.handle(capture('Timeline', { url: gql('HomeTimeline'), responseText: JSON.stringify(home) }));
+    expect(sent).toEqual([]);
+    expect(idleQueue).toHaveLength(1);
+  });
+
+  it('never forwards timeline tweets on its own', () => {
+    const { bridge, sent, runIdle } = setup();
+    bridge.handle(capture('Timeline', { url: gql('HomeTimeline'), responseText: JSON.stringify(home) }));
+    runIdle();
+    expect(sent).toEqual([]);
+  });
+});
+
+describe('bookmarking a tweet', () => {
+  it('attaches the tweet when it was seen in a timeline', () => {
+    const { bridge, of, runIdle } = setup();
+    bridge.handle(capture('Timeline', { url: gql('HomeTimeline'), responseText: JSON.stringify(home) }));
+    runIdle();
+    bridge.handle(capture('CreateBookmark', { requestBody: mutation('9000000000000000104') }));
+    const [event] = of('created');
+    expect(event!.tweetId).toBe('9000000000000000104');
+    expect(event!.tweet?.id).toBe('9000000000000000104');
+  });
+
+  it('finds the tweet even before the idle pass has run', () => {
+    const { bridge, of } = setup();
+    bridge.handle(capture('Timeline', { url: gql('HomeTimeline'), responseText: JSON.stringify(home) }));
+    bridge.handle(capture('CreateBookmark', { requestBody: mutation('9000000000000000104') }));
+    expect(of('created')[0]!.tweet?.id).toBe('9000000000000000104');
+  });
+
+  it('finds the original tweet behind a retweet', () => {
+    const { bridge, of, runIdle } = setup();
+    bridge.handle(capture('Timeline', { url: gql('HomeTimeline'), responseText: JSON.stringify(home) }));
+    runIdle();
+    bridge.handle(capture('CreateBookmark', { requestBody: mutation('9000000000000000128') }));
+    expect(of('created')[0]!.tweet?.id).toBe('9000000000000000128');
+  });
+
+  it('finds a tweet that was seen in the bookmark list itself', () => {
+    const { bridge, of } = setup();
+    bridge.handle(capture('Bookmarks', { responseText: JSON.stringify(bookmarks) }));
+    bridge.handle(capture('CreateBookmark', { requestBody: mutation('9000000000000000010') }));
+    expect(of('created')[0]!.tweet?.id).toBe('9000000000000000010');
+  });
+
+  it('sends the id alone when the tweet was never seen', () => {
+    const { bridge, of } = setup();
+    bridge.handle(capture('CreateBookmark', { requestBody: mutation('42') }));
+    expect(of('created')).toEqual([{ kind: 'created', tweetId: '42', tweet: null }]);
+  });
+
+  it('passes the folder along when a tweet is added to one', () => {
+    const { bridge, of } = setup();
+    bridge.handle(capture('BookmarkToFolder', { requestBody: mutation('42', { bookmark_collection_id: '77' }) }));
+    expect(of('created')).toEqual([{ kind: 'created', tweetId: '42', tweet: null, folderId: '77' }]);
+  });
+
+  it('reports a removed bookmark', () => {
+    const { bridge, sent } = setup();
+    bridge.handle(capture('DeleteBookmark', { requestBody: mutation('42') }));
+    expect(sent).toEqual([{ kind: 'deleted', tweetId: '42' }]);
+  });
+
+  it('ignores a bookmark request that X rejected', () => {
+    const { bridge, sent } = setup();
+    bridge.handle(capture('CreateBookmark', { status: 500, requestBody: mutation('42') }));
+    bridge.handle(capture('DeleteBookmark', { status: 403, requestBody: mutation('42') }));
+    expect(sent).toEqual([]);
+  });
+});
+
+describe('threads', () => {
+  it('forwards the author’s follow-up tweets of an opened tweet', () => {
+    const doc = JSON.parse(JSON.stringify(bookmarks));
+    const results = doc.data.bookmark_timeline_v2.timeline.instructions[0].entries.map((e: any) => e.content.itemContent?.tweet_results?.result);
+    const root = results[7];
+    results[11].legacy.conversation_id_str = root.rest_id;
+    const { bridge, of, runIdle } = setup();
+
+    bridge.handle(capture('Timeline', { url: gql('TweetDetail', { focalTweetId: root.rest_id }), responseText: JSON.stringify(doc) }));
+    runIdle();
+
+    expect(of('thread')).toHaveLength(1);
+    expect(of('thread')[0]!.tweetId).toBe(root.rest_id);
+    expect(of('thread')[0]!.thread.map((t) => t.id)).toEqual([results[11].rest_id]);
+  });
+
+  it('sends nothing for a tweet without follow-ups', () => {
+    const { bridge, sent, runIdle } = setup();
+    bridge.handle(capture('Timeline', { url: gql('TweetDetail', { focalTweetId: '9000000000000000001' }), responseText: JSON.stringify(bookmarks) }));
+    runIdle();
+    expect(sent).toEqual([]);
+  });
+});
+
+describe('robustness', () => {
+  it('ignores route messages', () => {
+    const { bridge, sent } = setup();
+    bridge.handle({ source: 'raf-interceptor', kind: 'route', path: '/home' });
+    expect(sent).toEqual([]);
+  });
+
+  it('keeps only a bounded number of seen tweets', () => {
+    const { bridge, of, runIdle } = setup();
+    bridge.handle(capture('Timeline', { url: gql('HomeTimeline'), responseText: JSON.stringify(home) }));
+    runIdle();
+    const filler = (n: number) =>
+      JSON.stringify({
+        data: {
+          list: Array.from({ length: 100 }, (_, i) => {
+            const base = JSON.parse(JSON.stringify(bookmarks.data.bookmark_timeline_v2.timeline.instructions[0]!.entries[0]!.content.itemContent!.tweet_results));
+            base.result.rest_id = `7${n}${String(i).padStart(4, '0')}`;
+            return { tweet_results: base };
+          }),
+        },
+      });
+    for (let n = 0; n < 8; n++) {
+      bridge.handle(capture('Timeline', { url: gql('HomeTimeline'), responseText: filler(n) }));
+      runIdle();
+    }
+    bridge.handle(capture('CreateBookmark', { requestBody: mutation('9000000000000000104') }));
+    expect(of('created')[0]!.tweet).toBeNull();
+  });
+});

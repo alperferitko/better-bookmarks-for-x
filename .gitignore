@@ -1,0 +1,7 @@
+node_modules/
+.output/
+.wxt/
+fixtures-raw/
+.superpowers/
+*.pem
+*.log

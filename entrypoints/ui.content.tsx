@@ -1,0 +1,198 @@
+import { render } from 'preact';
+import { App, type Mode } from '@/components/App';
+import { createNativeButtons } from '@/components/native';
+import { styles } from '@/components/styles';
+import { setLocale } from '@/lib/i18n';
+import { isBookmarksPath } from '@/lib/rpc';
+import { bookmarksTabSelected, isPostPath, themeFromBackground } from '@/lib/ui/model';
+import type { InterceptorMessage } from '@/lib/x/interceptor';
+
+const HOST_ID = 'raf-host';
+const LOCK_ID = 'raf-scroll-lock';
+const ANCHOR = '[data-testid="primaryColumn"]';
+const SIDEBAR = '[data-testid="sidebarColumn"]';
+const WAIT_FOR_PAGE_MS = 15_000;
+const PANEL_WIDTH = 350;
+
+// The bookmark view. Loaded into a tab only when the user opens their bookmarks
+// on X (see bridge.content.ts), then shown and hidden as they move around.
+export default defineContentScript({
+  matches: ['*://x.com/*', '*://twitter.com/*'],
+  registration: 'runtime',
+  main() {
+    const flagged = window as unknown as { __rafUi?: boolean };
+    if (flagged.__rafUi) return;
+    flagged.__rafUi = true;
+
+    let path = window.location.pathname;
+    let host: HTMLElement | null = null;
+    let mode: Mode = 'full';
+    /** The user opened a post from here; the view waits, untouched, for them to come back. */
+    let hidden = false;
+    let waiting: MutationObserver | null = null;
+    let resize: ResizeObserver | null = null;
+    const native = createNativeButtons(styles);
+
+    /** While the view covers the page it has its own scrollbar, so the page's is taken away. */
+    const lockPageScroll = (on: boolean) => {
+      const existing = document.getElementById(LOCK_ID);
+      if (on === Boolean(existing)) return;
+      if (!on) return existing?.remove();
+      const style = document.createElement('style');
+      style.id = LOCK_ID;
+      style.textContent = 'html{overflow-y:hidden!important}';
+      document.head.append(style);
+    };
+
+    const place = () => {
+      if (!host) return;
+      lockPageScroll(mode === 'full' && !hidden);
+      host.style.visibility = hidden ? 'hidden' : 'visible';
+      host.style.pointerEvents = hidden ? 'none' : 'auto';
+      // While hidden the size is left alone, so the view keeps its scroll position.
+      if (hidden) return;
+      const column = document.querySelector(ANCHOR)?.getBoundingClientRect();
+      if (!column) return;
+      const set = (css: string) => {
+        host!.style.cssText = `position:fixed;${css}`;
+      };
+      if (mode === 'full') {
+        // Cover X's list and right column, from the list's left edge to the window's.
+        set(`top:0;bottom:0;right:0;left:${Math.round(column.left)}px;z-index:2;`);
+      } else if (mode === 'panel') {
+        // X's own list stays; only its right column is replaced by our panel.
+        const sidebar = document.querySelector(SIDEBAR)?.getBoundingClientRect();
+        const left = sidebar && sidebar.width > 0 ? Math.round(sidebar.left) : Math.max(Math.round(column.right), window.innerWidth - PANEL_WIDTH);
+        set(`top:0;bottom:0;right:0;left:${left}px;z-index:2;`);
+      } else {
+        // Classic view: one small button in the page header, beside X's own header buttons.
+        set(`top:8px;right:${Math.round(window.innerWidth - column.right) + 60}px;width:36px;height:36px;z-index:4;`);
+      }
+    };
+
+    const setHidden = (next: boolean) => {
+      if (hidden === next) return;
+      hidden = next;
+      if (next) for (const video of host?.shadowRoot?.querySelectorAll('video') ?? []) video.pause();
+      place();
+    };
+
+    const unmount = () => {
+      waiting?.disconnect();
+      waiting = null;
+      resize?.disconnect();
+      resize = null;
+      native.stop();
+      lockPageScroll(false);
+      hidden = false;
+      if (host) {
+        render(null, host.shadowRoot!);
+        host.remove();
+        host = null;
+      }
+    };
+
+    /**
+     * Opens a post the way X's own links do, without reloading the page, so
+     * that X's back button brings the user straight back to this view.
+     */
+    const openPost = (url: string) => {
+      let target: string;
+      try {
+        target = new URL(url, window.location.origin).pathname;
+      } catch {
+        return;
+      }
+      window.history.pushState({}, '', target);
+      window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+      path = target;
+      sync();
+    };
+
+    const mount = (column: Element) => {
+      // Inside X's own <main>, so X's dialogs and menus still open above the view.
+      const parent = column.closest('main') ?? document.body;
+      host = document.createElement('div');
+      host.id = HOST_ID;
+      // Speak the language X itself is set to.
+      setLocale(document.documentElement.lang);
+      const root = host.attachShadow({ mode: 'open' });
+      const style = document.createElement('style');
+      style.textContent = styles;
+      root.append(style);
+      parent.append(host);
+      place();
+      resize = new ResizeObserver(place);
+      resize.observe(document.documentElement);
+      render(
+        <App
+          theme={themeFromBackground(getComputedStyle(document.body).backgroundColor)}
+          onMode={(next) => {
+            mode = next;
+            place();
+          }}
+          onOpen={openPost}
+          onNative={native.update}
+        />,
+        root,
+      );
+    };
+
+    const sync = () => {
+      if (host && !host.isConnected) unmount(); // X replaced the part of the page we were in
+      if (!isBookmarksPath(path)) {
+        // A post opened from the bookmarks: keep the view as it is until the user comes back.
+        if (host && isPostPath(path)) return setHidden(true);
+        return unmount();
+      }
+      const column = document.querySelector(ANCHOR);
+      // On the History page the view belongs to the Bookmarks tab, not to Likes.
+      if (column && !bookmarksTabSelected(column)) return unmount();
+      if (host) {
+        setHidden(false);
+        // X may still be drawing the page it returned to.
+        if (!column) setTimeout(place, 300);
+        return place();
+      }
+      if (waiting) return;
+      if (column) return mount(column);
+      // X has not drawn the page yet. Wait for it, but not forever: if X's
+      // layout changed and the column never appears, leave the page alone.
+      waiting = new MutationObserver(() => {
+        const found = document.querySelector(ANCHOR);
+        if (!found) return;
+        waiting?.disconnect();
+        waiting = null;
+        if (isBookmarksPath(path)) mount(found);
+      });
+      waiting.observe(document.documentElement, { childList: true, subtree: true });
+      const observer = waiting;
+      setTimeout(() => {
+        if (waiting === observer) {
+          observer.disconnect();
+          waiting = null;
+        }
+      }, WAIT_FOR_PAGE_MS);
+    };
+
+    window.addEventListener('message', (event) => {
+      if (event.source !== window || event.origin !== window.location.origin) return;
+      const data = event.data as InterceptorMessage | undefined;
+      if (!data || data.source !== 'raf-interceptor' || data.kind !== 'route') return;
+      path = data.path;
+      sync();
+    });
+
+    // Switching tabs on the History page does not always change the address,
+    // so a click there is a reason to look again once X has updated the tabs.
+    document.addEventListener(
+      'click',
+      () => {
+        if (isBookmarksPath(path)) setTimeout(sync, 200);
+      },
+      { capture: true, passive: true },
+    );
+
+    sync();
+  },
+});
