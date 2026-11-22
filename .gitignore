@@ -8,3 +8,4 @@ fixtures-raw/
 .env
 .env.*
 .wrangler/
+CLAUDE.local.md
