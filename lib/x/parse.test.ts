@@ -43,10 +43,10 @@ describe('parseTweets', () => {
     expect(tweets[4]!.media).toHaveLength(5);
   });
 
-  it('picks the highest-bitrate mp4 of a video', () => {
+  it('picks the best mp4 of a video that is at most 720p', () => {
     const raw = result(bookmarks, 1).legacy.extended_entities.media[0];
     const best = raw.video_info.variants
-      .filter((v: any) => v.content_type === 'video/mp4')
+      .filter((v: any) => v.content_type === 'video/mp4' && Math.min(...(/(\d+)x(\d+)/.exec(v.url) ?? [0, 0, 0]).slice(1).map(Number)) <= 720)
       .sort((a: any, b: any) => b.bitrate - a.bitrate)[0];
     const media = tweets[1]!.media[0]!;
     expect(media.type).toBe('video');

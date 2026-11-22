@@ -1,3 +1,4 @@
+import { pickVideo } from './video';
 import type { Media, Tweet, XFolder } from '../types';
 
 /**
@@ -74,10 +75,8 @@ function toMedia(raw: unknown): Media | null {
   };
   if (media.type !== 'photo') {
     const variants: Json[] = Array.isArray(raw.video_info?.variants) ? raw.video_info.variants.filter(isObject) : [];
-    const best = variants
-      .filter((v) => v.content_type === 'video/mp4' && typeof v.url === 'string')
-      .sort((a, b) => (Number(b.bitrate) || 0) - (Number(a.bitrate) || 0))[0];
-    if (best) media.videoUrl = best.url;
+    const url = pickVideo(variants);
+    if (url) media.videoUrl = url;
     const duration = Number(raw.video_info?.duration_millis);
     if (duration > 0) media.durationMs = duration;
   }

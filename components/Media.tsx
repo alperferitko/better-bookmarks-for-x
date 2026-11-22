@@ -36,6 +36,30 @@ function useAudio(): Audio {
   return audio;
 }
 
+/**
+ * True once the element has been on screen. A video that has been seen is
+ * buffered ahead (preload), so pressing play starts it at once; one that was
+ * never scrolled to downloads nothing.
+ */
+function useSeen(ref: { current: Element | null }): boolean {
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || seen || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        setSeen(true);
+        observer.disconnect();
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [seen]);
+  return seen;
+}
+
 /** Only one video plays at a time, like on X. */
 function pauseOthers(current: HTMLVideoElement) {
   const root = current.getRootNode() as ParentNode;
@@ -54,6 +78,7 @@ export function VideoPlayer({ media }: { media: Media }) {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState((media.durationMs ?? 0) / 1000);
+  const seen = useSeen(ref);
 
   const silent = mode !== 'engaged' || sound.muted;
   useEffect(() => {
@@ -106,7 +131,7 @@ export function VideoPlayer({ media }: { media: Media }) {
         ref={ref}
         src={media.videoUrl}
         poster={media.previewUrl}
-        preload="none"
+        preload={seen ? 'auto' : 'none'}
         playsInline
         muted={silent}
         onClick={engage}

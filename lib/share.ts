@@ -1,3 +1,4 @@
+import { pickVideo } from './x/video';
 import type { Media, Tweet } from './types';
 
 /**
@@ -175,11 +176,9 @@ function sharedMedia(raw: unknown): Media | null {
   };
   if (type !== 'photo') {
     const variants: Raw[] = Array.isArray(raw.video_info?.variants) ? raw.video_info.variants.filter(isObject) : [];
-    const best = variants
-      .filter((v) => v.content_type === 'video/mp4' && typeof v.url === 'string' && /^https:\/\/video\.twimg\.com\//.test(v.url))
-      .sort((x, y) => (Number(y.bitrate) || 0) - (Number(x.bitrate) || 0))[0];
-    if (!best) return { ...media, type: 'photo' };
-    media.videoUrl = best.url;
+    const url = pickVideo(variants, (u) => /^https:\/\/video\.twimg\.com\//.test(u));
+    if (!url) return { ...media, type: 'photo' };
+    media.videoUrl = url;
     const duration = Number(raw.video_info?.duration_millis);
     if (duration > 0) media.durationMs = duration;
   }
