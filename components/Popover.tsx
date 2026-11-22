@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { t } from '@/lib/i18n';
 import type { Category } from '@/lib/types';
 import { CheckIcon, FolderIcon } from './icons';
@@ -45,15 +45,29 @@ type PopoverProps = {
 /** A button that opens a small menu styled like X's own menus. */
 export function Popover({ label, trigger, triggerClass = 'icon', align = 'down', tip, on, children }: PopoverProps) {
   const [open, setOpen] = useState(false);
+  /** Where the menu actually opens: the other way when there is no room on the side asked for. */
+  const [side, setSide] = useState(align);
   const close = () => setOpen(false);
   const ref = useDismiss(open, close);
+  const menu = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!open) return setSide(align);
+    const box = menu.current?.getBoundingClientRect();
+    const button = ref.current?.getBoundingClientRect();
+    if (!box || !button) return;
+    const below = window.innerHeight - button.bottom;
+    const above = button.top;
+    // Measured as it first opens; turned over only when the other side has more room.
+    if (side === 'down' && box.bottom > window.innerHeight - 8 && above > below) setSide('up');
+    else if (side === 'up' && box.top < 8 && below > above) setSide('down');
+  }, [open]);
   return (
     <div class="pop" ref={ref}>
       <button class={triggerClass} type="button" aria-label={label} title={label} aria-haspopup="menu" aria-expanded={open} data-tip={tip} data-on={on} onClick={() => setOpen(!open)}>
         {trigger}
       </button>
       {open && (
-        <div class="menu" data-align={align} role="menu">
+        <div class="menu" data-align={side} role="menu" ref={menu}>
           {children(close)}
         </div>
       )}

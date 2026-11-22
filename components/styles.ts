@@ -41,7 +41,8 @@ svg { flex: none; }
 .side::-webkit-scrollbar, .shell.panel-only::-webkit-scrollbar { display: none; }
 .feed { flex: 1; min-width: 0; min-height: 100%; height: max-content; border-right: 1px solid var(--line); }
 .shell[data-cols="1"] .feed { flex: 0 0 600px; }
-.side { flex: 0 0 350px; padding: 12px 24px 24px; position: sticky; top: 0; align-self: flex-start; max-height: 100%; overflow-y: auto; }
+/* The bottom padding lets the last categories scroll clear of X's own floating Grok and Chat buttons. */
+.side { flex: 0 0 350px; padding: 12px 24px 150px; position: sticky; top: 0; align-self: flex-start; max-height: 100%; overflow-y: auto; }
 @media (max-width: 1280px) { .side { flex-basis: 290px; padding-inline: 16px; } }
 /* List layout: X shows its own page; only this panel is ours. */
 .shell.panel-only .side { flex: 1; padding-left: 0; }
