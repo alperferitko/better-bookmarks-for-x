@@ -168,12 +168,14 @@ describe('ordering and pinning', () => {
 });
 
 describe('addToCategory', () => {
-  it('puts a moved bookmark at the top of the target category', async () => {
-    const cat = await createCategory('Design');
-    await upsertBookmarks([tweet('a'), tweet('b')], { position: 'bottom' });
-    await addToCategory(['a'], cat.id, 'manual');
-    await addToCategory(['b'], cat.id, 'manual');
-    expect(await ids({ categoryId: cat.id })).toEqual(['b', 'a']);
+  it('files a bookmark without moving it, in this category or any other', async () => {
+    const design = await createCategory('Design');
+    const video = await createCategory('Video');
+    await upsertBookmarks([tweet('a'), tweet('b'), tweet('c')], { position: 'bottom' });
+    await addToCategory(['a', 'b', 'c'], design.id, 'manual');
+    await addToCategory(['c'], video.id, 'manual');
+    expect(await ids({ categoryId: design.id })).toEqual(['a', 'b', 'c']);
+    expect(await ids()).toEqual(['a', 'b', 'c']);
     expect(await ids({ categoryId: null })).toEqual([]);
   });
 

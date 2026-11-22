@@ -85,10 +85,6 @@ class OrderBook {
   }
 }
 
-async function orderBook(): Promise<OrderBook> {
-  return new OrderBook(await db.bookmarks.toArray());
-}
-
 // --- bookmarks ------------------------------------------------------------
 
 export async function upsertBookmarks(
@@ -226,9 +222,12 @@ export async function listBookmarks(filter: { categoryId?: string | null; tag?: 
   return bookmarks.sort((a, b) => Number(b.pinned) - Number(a.pinned) || byPosition(a, b));
 }
 
-/** Files bookmarks under a category, keeping the categories they already have. */
+/**
+ * Files bookmarks under a category, keeping the categories they already have.
+ * Their place is left alone: the order is shared by every view, so moving a post
+ * up for the new category would move it in the one it is being looked at in too.
+ */
 export async function addToCategory(ids: string[], categoryId: string, source: 'manual' | 'ai'): Promise<void> {
-  const orders = await orderBook();
   let wrote = false;
   for (const id of ids) {
     const bookmark = await db.bookmarks.get(id);
@@ -245,7 +244,6 @@ export async function addToCategory(ids: string[], categoryId: string, source: '
     await db.bookmarks.update(id, {
       categoryIds: [...bookmark.categoryIds, categoryId],
       categorySource: source === 'manual' ? 'manual' : (bookmark.categorySource ?? 'ai'),
-      order: orders.top(),
     });
     wrote = true;
   }
