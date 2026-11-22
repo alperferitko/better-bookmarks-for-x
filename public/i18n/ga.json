@@ -155,7 +155,18 @@
   "share.copyLong": "Cóipeáil nasc fada (ní uaslódálfar aon rud)",
   "share.shortFailed": "Níorthig leis an nasc gearr a chruthú, mar sin cóipeáladh an nasc fada.",
   "share.mine": "Naisc ghearra a chruthaigh tú",
-  "share.mineNote": "Má bhaineann tú nasc, scriostar a liosta den tseirbhís. Coinníonn daoine a shábháil an chatagóir cheana a gcóip féin.",
+  "share.mineNote": "Nuair a roinneann tú catagóir arís tar éis í a athrú, leanann an nasc roimhe seo ag obair agus scriostar é mura bhfuil sé oscailte ag aon duine ar feadh 14 lá.",
   "share.unshare": "Bain an nasc",
-  "share.unshareFailed": "Níorbh fhéidir an nasc a bhaint. Triail arís i gceann tamaill."
+  "share.unshareFailed": "Níorbh fhéidir an nasc a bhaint. Triail arís i gceann tamaill.",
+  "share.busy": "Tá an tseirbhís nasc gnóthach faoi láthair, mar sin d'fhéadfadh sé tamall a thógáil. Cuirfear in iúl duit nuair a bheidh an nasc gearr réidh.",
+  "share.ready": "Tá an nasc gearr réidh.",
+  "share.copyNow": "Cóipeáil",
+  "share.stillBusy": "Tá an tseirbhís gnóthach fós. Bain triail eile as níos déanaí, nó cóipeáil an nasc fada ón roghchlár.",
+  "share.removed": "Baineadh an nasc: {name}",
+  "ui.undo": "Cealaigh",
+  "share.trash": "Naisc bainte",
+  "share.trashNote": "Stopann nasc bainte ag obair láithreach agus is féidir é a athchóiriú ar feadh 14 lá. Ina dhiaidh sin, scriostar a liosta go buan.",
+  "share.restore": "Athchóirigh",
+  "share.oldVersion": "Leagan roimhe seo",
+  "share.daysLeft": "Lá go dtí scriosadh buan: {n}"
 }

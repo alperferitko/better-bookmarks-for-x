@@ -155,7 +155,18 @@
   "share.copyLong": "Kopírovat dlouhý odkaz (nic se nenahrává)",
   "share.shortFailed": "Krátký odkaz se nepodařilo vytvořit, proto byl zkopírován dlouhý.",
   "share.mine": "Krátké odkazy, které jste vytvořili",
-  "share.mineNote": "Odstraněním odkazu se jeho seznam smaže ze služby. Lidé, kteří kategorii už uložili, si ponechají svou kopii.",
+  "share.mineNote": "Když kategorii po úpravě sdílíte znovu, dřívější odkaz dál funguje a smaže se, pokud ho nikdo 14 dní neotevře.",
   "share.unshare": "Odstranit odkaz",
-  "share.unshareFailed": "Odkaz se nepodařilo odstranit. Zkuste to za chvíli znovu."
+  "share.unshareFailed": "Odkaz se nepodařilo odstranit. Zkuste to za chvíli znovu.",
+  "share.busy": "Služba odkazů je teď vytížená, takže to může chvíli trvat. Řekneme vám, až bude krátký odkaz hotový.",
+  "share.ready": "Krátký odkaz je hotový.",
+  "share.copyNow": "Kopírovat",
+  "share.stillBusy": "Služba je stále vytížená. Zkuste to později nebo zkopírujte dlouhý odkaz z nabídky.",
+  "share.removed": "Odkaz odstraněn: {name}",
+  "ui.undo": "Vrátit zpět",
+  "share.trash": "Odstraněné odkazy",
+  "share.trashNote": "Odstraněný odkaz přestane okamžitě fungovat a 14 dní ho lze obnovit. Poté se jeho seznam trvale smaže.",
+  "share.restore": "Obnovit",
+  "share.oldVersion": "Dřívější verze",
+  "share.daysLeft": "Dní do trvalého smazání: {n}"
 }

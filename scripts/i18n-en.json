@@ -155,7 +155,18 @@
   "share.copyLong": "Copy long link (nothing is uploaded)",
   "share.shortFailed": "The short link could not be made, so the long one was copied.",
   "share.mine": "Short links you made",
-  "share.mineNote": "Removing a link deletes its list from the service. People who already saved the category keep their copy.",
+  "share.mineNote": "When you share a category again after changing it, the earlier link keeps working and is deleted once nobody has opened it for 14 days.",
   "share.unshare": "Remove link",
-  "share.unshareFailed": "The link could not be removed. Try again in a moment."
+  "share.unshareFailed": "The link could not be removed. Try again in a moment.",
+  "share.busy": "The link service is busy right now, so this may take a little while. You will be told when the short link is ready.",
+  "share.ready": "The short link is ready.",
+  "share.copyNow": "Copy",
+  "share.stillBusy": "The service is still busy. Try again later, or copy the long link from the menu.",
+  "share.removed": "Link removed: {name}",
+  "ui.undo": "Undo",
+  "share.trash": "Removed links",
+  "share.trashNote": "A removed link stops working at once and can be restored for 14 days. After that its list is deleted for good.",
+  "share.restore": "Restore",
+  "share.oldVersion": "Earlier version",
+  "share.daysLeft": "Deleted for good in {n} days"
 }

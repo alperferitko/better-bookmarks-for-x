@@ -91,8 +91,11 @@ Only the following can, and each only as the direct result of something you do:
      account, sets no cookie and keeps no logs of its own; Cloudflare, as its
      host, processes the request like any web host does. A key to remove the
      list again is kept in your browser: the extension's settings list the
-     short links you made, each with a button that deletes its list from the
-     service.
+     short links you made, each with a button that removes it. A removed link
+     stops working at once; its list is kept aside for 14 days, in which you
+     can restore it from the settings, and is then deleted for good. When you
+     share a category again after changing it, the earlier link keeps working
+     and its list is deleted once nobody has opened it for 14 days.
    - **A long link** contains the whole list in the link itself and is not
      uploaded anywhere: it goes only where you paste it. It is always available
      from the category's menu.
@@ -129,7 +132,9 @@ under your control: you can view it in the extension, and delete it by removing
 the extension or clearing its data.
 
 A category shared with a short link is stored on the project's service until
-it is removed. You can remove it yourself from the extension's settings; if
+it is removed (deleted for good 14 days later), or, for an earlier version of
+a category you shared again, until nobody has opened it for 14 days. You can
+remove it yourself from the extension's settings; if
 you no longer have the browser it was made in, contact the developer with its
 link.
 

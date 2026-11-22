@@ -155,7 +155,18 @@
   "share.copyLong": "Kopier den lange lenken (ingenting lastes opp)",
   "share.shortFailed": "Den korte lenken kunne ikke lages, så den lange ble kopiert.",
   "share.mine": "Korte lenker du har laget",
-  "share.mineNote": "Når du fjerner en lenke, slettes listen den peker til fra tjenesten. Folk som allerede har lagret kategorien, beholder sin egen kopi.",
+  "share.mineNote": "Hvis du deler en kategori på nytt etter å ha endret den, fungerer den forrige lenken fortsatt og slettes når ingen har åpnet den på 14 dager.",
   "share.unshare": "Fjern lenken",
-  "share.unshareFailed": "Lenken kunne ikke fjernes. Prøv igjen om litt."
+  "share.unshareFailed": "Lenken kunne ikke fjernes. Prøv igjen om litt.",
+  "share.busy": "Lenketjenesten er opptatt akkurat nå, så det kan ta litt tid. Du får beskjed når den korte lenken er klar.",
+  "share.ready": "Den korte lenken er klar.",
+  "share.copyNow": "Kopier",
+  "share.stillBusy": "Tjenesten er fortsatt opptatt. Prøv igjen senere, eller kopier den lange lenken fra menyen.",
+  "share.removed": "Lenken er fjernet: {name}",
+  "ui.undo": "Angre",
+  "share.trash": "Fjernede lenker",
+  "share.trashNote": "En fjernet lenke slutter å fungere med en gang og kan gjenopprettes i 14 dager. Etter det slettes listen for godt.",
+  "share.restore": "Gjenopprett",
+  "share.oldVersion": "Tidligere versjon",
+  "share.daysLeft": "Dager til endelig sletting: {n}"
 }

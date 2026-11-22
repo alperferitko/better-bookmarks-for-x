@@ -3,9 +3,18 @@ import worker, { clean, idOf } from './src/worker.js';
 
 function env(vars = {}) {
   const kept = new Map();
+  const ttls = new Map();
   return {
     kept,
-    SHARES: { get: async (k) => kept.get(k) ?? null, put: async (k, v) => void kept.set(k, v), delete: async (k) => void kept.delete(k) },
+    ttls,
+    SHARES: {
+      get: async (k) => kept.get(k) ?? null,
+      put: async (k, v, options) => {
+        kept.set(k, v);
+        ttls.set(k, options?.expirationTtl ?? null);
+      },
+      delete: async (k) => void kept.delete(k),
+    },
     ...vars,
   };
 }
@@ -69,14 +78,79 @@ describe('too many at once', () => {
   });
 });
 
+const auth = (token) => ({ authorization: 'Bearer ' + token });
+const FORTNIGHT = 14 * 86_400;
+
 describe('removing one', () => {
   it('needs the key that was given when it was saved', async () => {
     const e = env();
     const { id, token } = await (await post(e, category)).json();
     expect((await call(e, '/api/c/' + id, { method: 'DELETE' })).status).toBe(403);
-    expect((await call(e, '/api/c/' + id, { method: 'DELETE', headers: { authorization: 'Bearer ' + '0'.repeat(48) } })).status).toBe(403);
-    expect((await call(e, '/api/c/' + id, { method: 'DELETE', headers: { authorization: 'Bearer ' + token } })).status).toBe(200);
+    expect((await call(e, '/api/c/' + id, { method: 'DELETE', headers: auth('0'.repeat(48)) })).status).toBe(403);
+    expect((await call(e, '/api/c/' + id, { method: 'DELETE', headers: auth(token) })).status).toBe(200);
     expect((await call(e, '/api/c/' + id)).status).toBe(404);
+  });
+
+  it('puts it aside for 14 days, from where its owner can bring it back', async () => {
+    const e = env();
+    const { id, token } = await (await post(e, category)).json();
+    const gone = await (await call(e, '/api/c/' + id, { method: 'DELETE', headers: auth(token) })).json();
+    expect(gone.until).toBeGreaterThan(Date.now());
+    expect(e.ttls.get('c:' + id)).toBe(FORTNIGHT);
+    expect((await call(e, '/api/c/' + id + '/restore', { method: 'POST' })).status).toBe(403);
+    expect((await call(e, '/api/c/' + id + '/restore', { method: 'POST', headers: auth(token) })).status).toBe(200);
+    expect(await (await call(e, '/api/c/' + id)).json()).toEqual(category);
+    expect(e.ttls.get('c:' + id)).toBeNull();
+  });
+
+  it('sharing the same list again after removing it starts afresh, with a new key', async () => {
+    const e = env();
+    const first = await (await post(e, category)).json();
+    await call(e, '/api/c/' + first.id, { method: 'DELETE', headers: auth(first.token) });
+    const again = await (await post(e, category)).json();
+    expect(again.id).toBe(first.id);
+    expect(again.token).toMatch(/^[0-9a-f]{48}$/);
+    expect(again.token).not.toBe(first.token);
+    expect((await call(e, '/api/c/' + first.id)).status).toBe(200);
+  });
+});
+
+describe('an earlier version of a category', () => {
+  const newer = { ...category, p: category.p + ',30' };
+
+  it('keeps working, and is given 14 days once its owner shares a newer one', async () => {
+    const e = env();
+    const old = await (await post(e, category)).json();
+    expect(e.ttls.get('c:' + old.id)).toBeNull();
+    const next = await (await post(e, { ...newer, r: { id: old.id, k: old.token } })).json();
+    expect(next.id).not.toBe(old.id);
+    expect(e.ttls.get('c:' + old.id)).toBe(FORTNIGHT);
+    expect(e.ttls.get('c:' + next.id)).toBeNull();
+    expect(await (await call(e, '/api/c/' + old.id)).json()).toEqual(category);
+    expect((await (await call(e, '/api/c/' + next.id)).json()).r).toBeUndefined();
+  });
+
+  it('is not touched by someone who does not hold its key', async () => {
+    const e = env();
+    const old = await (await post(e, category)).json();
+    await post(e, { ...newer, r: { id: old.id, k: 'f'.repeat(48) } });
+    expect(e.ttls.get('c:' + old.id)).toBeNull();
+  });
+
+  it('gets a fresh 14 days when someone opens it after a day or more', async () => {
+    const e = env();
+    const old = await (await post(e, category)).json();
+    await post(e, { ...newer, r: { id: old.id, k: old.token } });
+    const key = 'c:' + old.id;
+    const before = e.kept.get(key);
+    await call(e, '/api/c/' + old.id);
+    expect(e.kept.get(key)).toBe(before); // opened the same day: nothing is written
+    const aged = JSON.parse(before);
+    aged.x -= 2 * 86_400_000;
+    e.kept.set(key, JSON.stringify(aged));
+    await call(e, '/api/c/' + old.id);
+    expect(JSON.parse(e.kept.get(key)).x).toBeGreaterThan(aged.x);
+    expect(e.ttls.get(key)).toBe(FORTNIGHT);
   });
 });
 
@@ -89,6 +163,7 @@ describe('the page', () => {
     expect(response.headers.get('content-security-policy')).toContain("default-src 'none'");
     expect(body).toContain('https://chromewebstore.google.com/detail/x/abc');
     expect((await call(e, '/c/')).status).toBe(200);
+    expect((await call(e, '/' + (await idOf('anything')))).status).toBe(200);
   });
 
   it('shows no store button for an address that is not the store', async () => {

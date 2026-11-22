@@ -95,8 +95,12 @@ sonucudur:
      Cloudflare, barındırıcı olarak isteği her web barındırıcısı gibi işler ve
      verileri yurt dışında işleyebilir. Listeyi yeniden kaldırmaya yarayan
      anahtar tarayıcında tutulur: eklentinin ayarlarında oluşturduğun kısa
-     bağlantılar listelenir ve her birinin yanındaki düğme listesini servisten
-     siler.
+     bağlantılar listelenir ve her birinin yanındaki düğme onu kaldırır.
+     Kaldırılan bağlantı hemen çalışmaz olur; listesi 14 gün boyunca bir
+     kenarda tutulur, bu sürede ayarlardan geri getirebilirsin, sonra kalıcı
+     olarak silinir. Bir kategoriyi değiştirdikten sonra yeniden paylaşırsan
+     önceki bağlantı çalışmaya devam eder ve listesi, 14 gün boyunca kimse
+     açmazsa silinir.
    - **Uzun bağlantı**, listenin tamamını bağlantının kendisinde taşır ve
      hiçbir yere yüklenmez: yalnızca senin yapıştırdığın yere gider. Kategori
      menüsünden her zaman kullanılabilir.
@@ -141,6 +145,8 @@ Eklentide analiz, izleme, reklam ya da uzaktan yüklenen kod yoktur.
   doğrudan tarayıcından gönderilir; bu servis yurt dışında bulunabilir.
   Bu özelliği açmak tamamen isteğe bağlıdır ve her zaman kapatılabilir.
 - **Hakların (KVKK m. 11):** Kısa bağlantıyla paylaştığın kategori, kaldırılana
+  kadar (kaldırıldıktan 14 gün sonra kalıcı olarak silinir) ya da yeniden
+  paylaştığın bir kategorinin önceki sürümüyse 14 gün boyunca kimse açmayana
   kadar projenin servisinde saklanır; eklentinin ayarlarından kendin
   kaldırabilirsin, oluşturduğun tarayıcıya artık erişemiyorsan bağlantısıyla
   birlikte geliştiriciye ulaşabilirsin. Bunun dışında geliştiricide sana ait

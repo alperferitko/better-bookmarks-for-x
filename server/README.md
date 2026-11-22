@@ -8,8 +8,13 @@ A Cloudflare Worker that lets a shared category have a short link.
   changed, so a link shows the category as it was when it was shared.
 - `GET /api/c/<id>` gives the list back.
 - `DELETE /api/c/<id>` removes it, with the key that was returned when it was
-  first stored (the extension keeps that key in the sharer's browser).
-- `GET /c/<id>` and `GET /c/#bbx=…` show a page for people who open the link
+  first stored (the extension keeps that key in the sharer's browser). The
+  list is no longer served, and is deleted for good 14 days later.
+- `POST /api/c/<id>/restore`, with the same key, brings it back in that time.
+- A `POST /api/c` may name the list it replaces (`r: {id, k}`, the earlier
+  version of the same category and its key). That earlier list keeps working
+  and is deleted once nobody has opened it for 14 days.
+- `GET /<id>` and `GET /c/#bbx=…` show a page for people who open the link
   in a browser: the category, a button to open it on X, and a button to get
   the extension.
 
@@ -35,7 +40,8 @@ you deploy this Worker and build with its address:
 
 Cloudflare's free plan is enough for this. `wrangler.toml` limits one address
 to ten new lists a minute; the limit is approximate, as Cloudflare counts it
-per location.
+per location. Past it the service answers 429 and the extension tells the
+person it may take a little while, then tries again.
 
 The code that runs is the code in this folder, but nobody outside can verify
 that for a deployed service. If that matters to you, use long links: they are

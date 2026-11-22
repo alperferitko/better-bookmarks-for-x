@@ -155,7 +155,18 @@
   "share.copyLong": "Kopyahin ang mahabang link (walang ina-upload)",
   "share.shortFailed": "Hindi nagawa ang maikling link, kaya ang mahaba ang nakopya.",
   "share.mine": "Mga maikling link na ginawa mo",
-  "share.mineNote": "Kapag inalis ang isang link, made-delete ang listahan nito sa serbisyo. Ang mga nakapag-save na ng kategorya ay mananatili ang kanilang kopya.",
+  "share.mineNote": "Kapag ibinahagi mo ulit ang isang kategorya matapos itong baguhin, patuloy na gagana ang naunang link at made-delete ito kapag walang nagbukas nito sa loob ng 14 na araw.",
   "share.unshare": "Alisin ang link",
-  "share.unshareFailed": "Hindi naalis ang link. Subukan muli sa ilang sandali."
+  "share.unshareFailed": "Hindi naalis ang link. Subukan muli sa ilang sandali.",
+  "share.busy": "Abala ang link service ngayon, kaya maaaring medyo matagalan. Aabisuhan ka kapag handa na ang maikling link.",
+  "share.ready": "Handa na ang maikling link.",
+  "share.copyNow": "Kopyahin",
+  "share.stillBusy": "Abala pa rin ang service. Subukan ulit mamaya, o kopyahin ang mahabang link mula sa menu.",
+  "share.removed": "Naalis ang link: {name}",
+  "ui.undo": "I-undo",
+  "share.trash": "Mga naalis na link",
+  "share.trashNote": "Agad titigil sa paggana ang naalis na link at maibabalik ito sa loob ng 14 na araw. Pagkatapos nito, permanenteng made-delete ang listahan nito.",
+  "share.restore": "Ibalik",
+  "share.oldVersion": "Naunang bersyon",
+  "share.daysLeft": "Araw bago tuluyang ma-delete: {n}"
 }

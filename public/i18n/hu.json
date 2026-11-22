@@ -155,7 +155,18 @@
   "share.copyLong": "Hosszú link másolása (semmi sem kerül feltöltésre)",
   "share.shortFailed": "A rövid linket nem sikerült létrehozni, ezért a hosszút másoltuk ki.",
   "share.mine": "Általad létrehozott rövid linkek",
-  "share.mineNote": "A link eltávolításakor a listája törlődik a szolgáltatásból. Akik már mentették a kategóriát, megtartják a saját másolatukat.",
+  "share.mineNote": "Ha módosítás után újra megosztasz egy kategóriát, a korábbi link tovább működik, és törlődik, ha 14 napig senki sem nyitja meg.",
   "share.unshare": "Link eltávolítása",
-  "share.unshareFailed": "A linket nem sikerült eltávolítani. Próbáld újra egy pillanat múlva."
+  "share.unshareFailed": "A linket nem sikerült eltávolítani. Próbáld újra egy pillanat múlva.",
+  "share.busy": "A linkszolgáltatás most foglalt, ezért eltarthat egy ideig. Szólunk, ha a rövid link elkészült.",
+  "share.ready": "A rövid link elkészült.",
+  "share.copyNow": "Másolás",
+  "share.stillBusy": "A szolgáltatás még mindig foglalt. Próbáld újra később, vagy másold ki a hosszú linket a menüből.",
+  "share.removed": "Link eltávolítva: {name}",
+  "ui.undo": "Visszavonás",
+  "share.trash": "Eltávolított linkek",
+  "share.trashNote": "Az eltávolított link azonnal megszűnik működni, és 14 napig visszaállítható. Ezután a listája véglegesen törlődik.",
+  "share.restore": "Visszaállítás",
+  "share.oldVersion": "Korábbi változat",
+  "share.daysLeft": "Végleges törlésig hátralévő napok: {n}"
 }

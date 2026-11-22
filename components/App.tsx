@@ -108,6 +108,12 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const [data, setData] = useState<Data | null>(null);
   const [failed, setFailed] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  /** A button a notice may carry, such as "Undo". It belongs to that one notice. */
+  const [noticeAction, setNoticeAction] = useState<{ for: string; label: string; run: () => void } | null>(null);
+  const tell = useCallback((text: string, action?: { label: string; run: () => void }) => {
+    setNoticeAction(action ? { for: text, ...action } : null);
+    setNotice(text);
+  }, []);
   const [adding, setAdding] = useState('');
   const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
   const [setup, setSetup] = useState<{ step: SetupStep; first: boolean } | null>(null);
@@ -197,6 +203,26 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
     return () => observer.disconnect();
   }, [limit, total, data === null]);
 
+  const restoreLink = (id: string) =>
+    void call('restoreMyLink', id)
+      .catch(() => false)
+      .then((back) => {
+        if (!back) setNotice(t('share.unshareFailed'));
+        loadLinks();
+      });
+
+  /** Asks again a few times while the service is busy, then hands the link over with a button (copying needs a click). */
+  const retryShort = (shared: Parameters<RafApi['makeShortLink']>[0], categoryId: string, attempt: number) =>
+    void setTimeout(() => {
+      void call('makeShortLink', shared, categoryId)
+        .catch(() => null)
+        .then((made) => {
+          if (made === 'busy' && attempt < 3) return retryShort(shared, categoryId, attempt + 1);
+          if (typeof made !== 'string' || made === 'busy') return setNotice(t('share.stillBusy'));
+          tell(t('share.ready'), { label: t('share.copyNow'), run: () => void navigator.clipboard.writeText(made).then(() => setNotice(t('share.copied')), () => {}) });
+        });
+    }, 20_000);
+
   const run = useCallback((action: Promise<unknown>) => void action.catch(() => setFailed(true)), []);
 
   const handlers = useMemo<PostHandlers>(
@@ -235,7 +261,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
 
   useEffect(() => {
     if (notice === null) return;
-    const timer = setTimeout(() => setNotice(null), 8000);
+    const timer = setTimeout(() => setNotice(null), noticeAction?.for === notice ? 15_000 : 8000);
     return () => clearTimeout(timer);
   }, [notice]);
 
@@ -337,7 +363,12 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
         const by = owner();
         const shared = { name: category.name, ...(category.icon && !category.icon.startsWith('data:') ? { icon: category.icon } : {}), ...(by ? { by } : {}), ids };
         // A short link stores this list on the project's service; the long one carries it and uploads nothing.
-        const made = short && service ? await call('makeShortLink', shared).catch(() => null) : null;
+        const made = short && service ? await call('makeShortLink', shared, category.id).catch(() => null) : null;
+        if (made === 'busy') {
+          // The service asked to wait: say so, keep trying, and offer the link when it is there.
+          setNotice(t('share.busy'));
+          return retryShort(shared, category.id, 1);
+        }
         const payload = made ? '' : await encodeShare(shared);
         const link = made ?? (service ? `${service}/c/#bbx=${payload}` : shareLink(payload));
         await navigator.clipboard.writeText(link);
@@ -561,11 +592,14 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
           }}
           onClose={() => setSettingsOpen(false)}
           links={links}
+          onRestoreLink={restoreLink}
           onRemoveLink={(id) =>
             run(
               call('removeMyLink', id).then((gone) => {
-                if (!gone) setNotice(t('share.unshareFailed'));
                 loadLinks();
+                if (!gone) return setNotice(t('share.unshareFailed'));
+                const name = links.find((link) => link.id === id)?.name ?? '';
+                tell(t('share.removed', { name }), { label: t('ui.undo'), run: () => restoreLink(id) });
               }),
             )
           }
@@ -575,6 +609,18 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
       {notice !== null && (
         <div class="toast" role="alert">
           {notice}
+          {noticeAction?.for === notice && (
+            <button
+              class="toast-action"
+              type="button"
+              onClick={() => {
+                setNotice(null);
+                noticeAction.run();
+              }}
+            >
+              {noticeAction.label}
+            </button>
+          )}
         </div>
       )}
     </>

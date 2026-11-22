@@ -155,7 +155,18 @@
   "share.copyLong": "Kopiuj długi link (nic nie jest przesyłane)",
   "share.shortFailed": "Nie udało się utworzyć krótkiego linku, więc skopiowano długi.",
   "share.mine": "Utworzone przez Ciebie krótkie linki",
-  "share.mineNote": "Usunięcie linku kasuje jego listę z usługi. Osoby, które już zapisały kategorię, zachowują własną kopię.",
+  "share.mineNote": "Gdy po zmianie udostępnisz kategorię ponownie, poprzedni link nadal działa i zostanie usunięty, jeśli nikt nie otworzy go przez 14 dni.",
   "share.unshare": "Usuń link",
-  "share.unshareFailed": "Nie udało się usunąć linku. Spróbuj ponownie za chwilę."
+  "share.unshareFailed": "Nie udało się usunąć linku. Spróbuj ponownie za chwilę.",
+  "share.busy": "Usługa linków jest teraz zajęta, więc może to chwilę potrwać. Dasz znać, gdy krótki link będzie gotowy.",
+  "share.ready": "Krótki link jest gotowy.",
+  "share.copyNow": "Kopiuj",
+  "share.stillBusy": "Usługa wciąż jest zajęta. Spróbuj później albo skopiuj długi link z menu.",
+  "share.removed": "Usunięto link: {name}",
+  "ui.undo": "Cofnij",
+  "share.trash": "Usunięte linki",
+  "share.trashNote": "Usunięty link przestaje działać od razu i można go przywrócić przez 14 dni. Potem jego lista zostanie usunięta na stałe.",
+  "share.restore": "Przywróć",
+  "share.oldVersion": "Wcześniejsza wersja",
+  "share.daysLeft": "Dni do trwałego usunięcia: {n}"
 }

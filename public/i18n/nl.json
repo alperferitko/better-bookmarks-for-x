@@ -155,7 +155,18 @@
   "share.copyLong": "Lange link kopiëren (er wordt niets geüpload)",
   "share.shortFailed": "De korte link kon niet worden gemaakt, dus de lange link is gekopieerd.",
   "share.mine": "Korte links die je hebt gemaakt",
-  "share.mineNote": "Als je een link verwijdert, wordt de bijbehorende lijst uit de dienst gewist. Mensen die de categorie al hebben opgeslagen, houden hun eigen kopie.",
+  "share.mineNote": "Als je een categorie na een wijziging opnieuw deelt, blijft de eerdere link werken en wordt die verwijderd als niemand hem 14 dagen heeft geopend.",
   "share.unshare": "Link verwijderen",
-  "share.unshareFailed": "De link kon niet worden verwijderd. Probeer het zo meteen opnieuw."
+  "share.unshareFailed": "De link kon niet worden verwijderd. Probeer het zo meteen opnieuw.",
+  "share.busy": "De linkservice is op dit moment druk, dus het kan even duren. Je hoort het wanneer de korte link klaar is.",
+  "share.ready": "De korte link is klaar.",
+  "share.copyNow": "Kopiëren",
+  "share.stillBusy": "De service is nog steeds druk. Probeer het later opnieuw, of kopieer de lange link uit het menu.",
+  "share.removed": "Link verwijderd: {name}",
+  "ui.undo": "Ongedaan maken",
+  "share.trash": "Verwijderde links",
+  "share.trashNote": "Een verwijderde link werkt meteen niet meer en kan 14 dagen worden hersteld. Daarna wordt de lijst definitief gewist.",
+  "share.restore": "Herstellen",
+  "share.oldVersion": "Eerdere versie",
+  "share.daysLeft": "Definitief gewist over {n} dagen"
 }

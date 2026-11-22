@@ -155,7 +155,18 @@
   "share.copyLong": "Copia l'enllaç llarg (no es puja res)",
   "share.shortFailed": "No s'ha pogut crear l'enllaç curt, així que s'ha copiat el llarg.",
   "share.mine": "Enllaços curts que has creat",
-  "share.mineNote": "Si elimines un enllaç, se n'esborra la llista del servei. Qui ja ha desat la categoria en conserva la còpia.",
+  "share.mineNote": "Si tornes a compartir una categoria després de canviar-la, l'enllaç anterior continua funcionant i s'elimina quan ningú l'obre durant 14 dies.",
   "share.unshare": "Elimina l'enllaç",
-  "share.unshareFailed": "No s'ha pogut eliminar l'enllaç. Torna-ho a provar d'aquí a un moment."
+  "share.unshareFailed": "No s'ha pogut eliminar l'enllaç. Torna-ho a provar d'aquí a un moment.",
+  "share.busy": "El servei d'enllaços està ocupat ara mateix, així que pot tardar una mica. T'avisarem quan l'enllaç curt estigui a punt.",
+  "share.ready": "L'enllaç curt ja està a punt.",
+  "share.copyNow": "Copia",
+  "share.stillBusy": "El servei encara està ocupat. Torna-ho a provar més tard o copia l'enllaç llarg del menú.",
+  "share.removed": "S'ha eliminat l'enllaç: {name}",
+  "ui.undo": "Desfés",
+  "share.trash": "Enllaços eliminats",
+  "share.trashNote": "Un enllaç eliminat deixa de funcionar a l'instant i es pot restaurar durant 14 dies. Després, la seva llista s'esborra per sempre.",
+  "share.restore": "Restaura",
+  "share.oldVersion": "Versió anterior",
+  "share.daysLeft": "Dies fins a l'eliminació definitiva: {n}"
 }

@@ -155,7 +155,18 @@
   "share.copyLong": "複製長連結（不會上傳任何內容）",
   "share.shortFailed": "無法建立短連結，因此已複製長連結。",
   "share.mine": "你建立的短連結",
-  "share.mineNote": "移除連結會從服務中刪除其清單。已經儲存該分類的人仍會保留自己的副本。",
+  "share.mineNote": "修改類別後再次分享時，先前的連結仍可使用，若 14 天內無人開啟就會被刪除。",
   "share.unshare": "移除連結",
-  "share.unshareFailed": "無法移除連結，請稍後再試。"
+  "share.unshareFailed": "無法移除連結，請稍後再試。",
+  "share.busy": "連結服務目前較忙碌，可能需要一點時間。短連結準備好時會通知你。",
+  "share.ready": "短連結已準備好。",
+  "share.copyNow": "複製",
+  "share.stillBusy": "服務仍然忙碌。請稍後再試，或從選單複製長連結。",
+  "share.removed": "已移除連結：{name}",
+  "ui.undo": "復原",
+  "share.trash": "已移除的連結",
+  "share.trashNote": "移除的連結會立即失效，14 天內可以還原。之後它的清單會被永久刪除。",
+  "share.restore": "還原",
+  "share.oldVersion": "較早的版本",
+  "share.daysLeft": "{n} 天後永久刪除"
 }

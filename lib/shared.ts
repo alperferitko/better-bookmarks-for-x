@@ -1,7 +1,7 @@
 import { db } from './db';
 import { touch } from './repo';
 import { decodeShare, type SavedShare, type SharedCategory, shareId, syndicationUrl, tweetFromSyndication } from './share';
-import { createShort, deleteShort, fetchShort, longLinkVia, SHARE_SERVICE, shortId, shortLink } from './short';
+import { createShort, deleteShort, fetchShort, KEEP_MS, longLinkVia, restoreShort, SHARE_SERVICE, shortId, shortLink } from './short';
 import type { Tweet } from './types';
 
 // Categories other people shared. Keeping one stores its link, nothing more:
@@ -23,44 +23,79 @@ export async function readShare(payload: string): Promise<SharedCategory | null>
 
 const TOKENS = 'shareTokens';
 
+/** What this browser remembers of a short link it made. The key never leaves the background. */
+type Kept = {
+  token: string;
+  name: string;
+  count: number;
+  at: number;
+  /** The category it was made from, to tell a newer version of the same one. */
+  categoryId?: string;
+  /** A newer version was shared since; the service lets this one go once nobody opens it. */
+  old?: true;
+  /** Removed; until this time the service still has it and it can be restored. */
+  trashedUntil?: number;
+};
+
+async function tokens(): Promise<Record<string, Kept>> {
+  const all = ((await browser.storage.local.get(TOKENS))[TOKENS] ?? {}) as Record<string, unknown>;
+  const now = Date.now();
+  // Only entries in today's shape, and none the service has deleted for good by now.
+  return Object.fromEntries(
+    Object.entries(all).filter((entry): entry is [string, Kept] => {
+      const kept = entry[1] as Kept | null;
+      return typeof kept?.token === 'string' && !(kept.trashedUntil !== undefined && kept.trashedUntil <= now);
+    }),
+  );
+}
+const keep = (all: Record<string, Kept>) => browser.storage.local.set({ [TOKENS]: all });
+
 /**
  * Makes a short link for a category by storing it, as it is now, on the
- * project's service. The key to remove it again stays in this browser.
- * `null` when there is no service or it did not answer.
+ * project's service. `'busy'` when the service asks to wait; `null` when
+ * there is no service or it did not answer.
  */
-export async function makeShortLink(category: SharedCategory): Promise<string | null> {
+export async function makeShortLink(category: SharedCategory, categoryId?: string): Promise<string | 'busy' | null> {
   if (!SHARE_SERVICE) return null;
-  const made = await createShort(category);
-  if (!made) return null;
-  if (made.token) await browser.storage.local.set({ [TOKENS]: { ...(await tokens()), [made.id]: { token: made.token, name: category.name, count: category.ids.length, at: Date.now() } } });
+  const all = await tokens();
+  // The link this category was last shared with, if it is still out there.
+  const earlier = categoryId ? Object.entries(all).find(([, kept]) => kept.categoryId === categoryId && !kept.old && kept.trashedUntil === undefined) : undefined;
+  const made = await createShort(category, earlier ? { id: earlier[0], token: earlier[1].token } : null);
+  if (made === 'busy' || made === null) return made;
+  const next = { ...all };
+  if (earlier && earlier[0] !== made.id) next[earlier[0]] = { ...earlier[1], old: true };
+  if (made.token) next[made.id] = { token: made.token, name: category.name, count: category.ids.length, at: Date.now(), ...(categoryId ? { categoryId } : {}) };
+  await keep(next);
   return shortLink(made.id, SHARE_SERVICE);
 }
 
-type Kept = { token: string; name: string; count: number; at: number };
-async function tokens(): Promise<Record<string, Kept>> {
-  const all = ((await browser.storage.local.get(TOKENS))[TOKENS] ?? {}) as Record<string, unknown>;
-  // Only entries in today's shape; anything else cannot be removed with and is left out.
-  return Object.fromEntries(Object.entries(all).filter((entry): entry is [string, Kept] => typeof (entry[1] as Kept | null)?.token === 'string'));
-}
+export type MyLink = { id: string; link: string; name: string; count: number; at: number; old: boolean; trashedUntil: number | null };
 
-export type MyLink = { id: string; link: string; name: string; count: number; at: number };
-
-/** The short links made in this browser that can still be removed, newest first. The keys themselves stay in the background. */
+/** The short links made in this browser, newest first, removed ones included while they can be restored. */
 export async function myLinks(): Promise<MyLink[]> {
   const service = SHARE_SERVICE;
   if (!service) return [];
   return Object.entries(await tokens())
-    .map(([id, kept]) => ({ id, link: shortLink(id, service), name: kept.name, count: kept.count, at: kept.at }))
+    .map(([id, kept]) => ({ id, link: shortLink(id, service), name: kept.name, count: kept.count, at: kept.at, old: kept.old === true, trashedUntil: kept.trashedUntil ?? null }))
     .sort((a, b) => b.at - a.at);
 }
 
-/** Deletes the list behind a short link from the service. Copies other people already kept are theirs. */
+/** Takes a short link down. The service keeps its list for a while, so it can be brought back. */
 export async function removeMyLink(id: string): Promise<boolean> {
   const all = await tokens();
   const kept = all[id];
   if (!kept || !(await deleteShort(id, kept.token))) return false;
-  const { [id]: _gone, ...rest } = all;
-  await browser.storage.local.set({ [TOKENS]: rest });
+  await keep({ ...all, [id]: { ...kept, trashedUntil: Date.now() + KEEP_MS } });
+  return true;
+}
+
+/** Brings a removed short link back. */
+export async function restoreMyLink(id: string): Promise<boolean> {
+  const all = await tokens();
+  const kept = all[id];
+  if (!kept || !(await restoreShort(id, kept.token))) return false;
+  const { trashedUntil: _gone, ...rest } = kept;
+  await keep({ ...all, [id]: rest });
   return true;
 }
 

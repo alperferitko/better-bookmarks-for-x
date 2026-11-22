@@ -155,7 +155,18 @@
   "share.copyLong": "Copiar enlace largo (no se sube nada)",
   "share.shortFailed": "No se pudo crear el enlace corto, así que se copió el largo.",
   "share.mine": "Enlaces cortos que has creado",
-  "share.mineNote": "Al quitar un enlace se borra su lista del servicio. Quienes ya guardaron la categoría conservan su copia.",
+  "share.mineNote": "Si vuelves a compartir una categoría después de cambiarla, el enlace anterior sigue funcionando y se elimina cuando nadie lo abre durante 14 días.",
   "share.unshare": "Quitar enlace",
-  "share.unshareFailed": "No se pudo quitar el enlace. Inténtalo de nuevo en un momento."
+  "share.unshareFailed": "No se pudo quitar el enlace. Inténtalo de nuevo en un momento.",
+  "share.busy": "El servicio de enlaces está ocupado ahora mismo, así que puede tardar un poco. Te avisaremos cuando el enlace corto esté listo.",
+  "share.ready": "El enlace corto está listo.",
+  "share.copyNow": "Copiar",
+  "share.stillBusy": "El servicio sigue ocupado. Inténtalo más tarde o copia el enlace largo desde el menú.",
+  "share.removed": "Enlace quitado: {name}",
+  "ui.undo": "Deshacer",
+  "share.trash": "Enlaces quitados",
+  "share.trashNote": "Un enlace quitado deja de funcionar al instante y se puede restaurar durante 14 días. Después, su lista se elimina para siempre.",
+  "share.restore": "Restaurar",
+  "share.oldVersion": "Versión anterior",
+  "share.daysLeft": "Días hasta la eliminación definitiva: {n}"
 }

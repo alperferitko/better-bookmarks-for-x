@@ -91,7 +91,7 @@ const SCRIPT = String.raw`
   }
 
   async function show() {
-    const id = /^\/c\/([0-9A-Za-z]{10})$/.exec(location.pathname)?.[1] ?? null;
+    const id = /^\/(?:c\/)?([0-9A-Za-z]{10})$/.exec(location.pathname)?.[1] ?? null;
     let category = null;
     try {
       if (id) {

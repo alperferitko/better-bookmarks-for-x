@@ -155,7 +155,18 @@
   "share.copyLong": "Kopiatu esteka luzea (ez da ezer igotzen)",
   "share.shortFailed": "Ezin izan da esteka laburra sortu, beraz luzea kopiatu da.",
   "share.mine": "Sortu dituzun esteka laburrak",
-  "share.mineNote": "Esteka bat kentzean, bere zerrenda zerbitzutik ezabatzen da. Kategoria lehendik gorde dutenek beren kopia gordetzen dute.",
+  "share.mineNote": "Kategoria bat aldatu ondoren berriro partekatzen duzunean, aurreko esteka funtzionatzen jarraitzen du, eta ezabatu egiten da inork 14 egunez ireki ez badu.",
   "share.unshare": "Kendu esteka",
-  "share.unshareFailed": "Ezin izan da esteka kendu. Saiatu berriro une batean."
+  "share.unshareFailed": "Ezin izan da esteka kendu. Saiatu berriro une batean.",
+  "share.busy": "Esteka-zerbitzua lanpetuta dago orain, beraz denbora pixka bat behar izan dezake. Esteka laburra prest dagoenean jakinaraziko dizugu.",
+  "share.ready": "Esteka laburra prest dago.",
+  "share.copyNow": "Kopiatu",
+  "share.stillBusy": "Zerbitzua oraindik lanpetuta dago. Saiatu berriro geroago, edo kopiatu esteka luzea menutik.",
+  "share.removed": "Esteka kendu da: {name}",
+  "ui.undo": "Desegin",
+  "share.trash": "Kendutako estekak",
+  "share.trashNote": "Kendutako esteka batek berehala uzten dio funtzionatzeari, eta 14 egunez berrezar daiteke. Ondoren, bere zerrenda betiko ezabatzen da.",
+  "share.restore": "Berrezarri",
+  "share.oldVersion": "Aurreko bertsioa",
+  "share.daysLeft": "Betiko ezabatu arteko egunak: {n}"
 }

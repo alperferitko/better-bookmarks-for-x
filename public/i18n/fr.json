@@ -155,7 +155,18 @@
   "share.copyLong": "Copier le lien long (rien n'est envoyé)",
   "share.shortFailed": "Le lien court n'a pas pu être créé, le lien long a donc été copié.",
   "share.mine": "Liens courts que vous avez créés",
-  "share.mineNote": "Supprimer un lien efface sa liste du service. Les personnes qui ont déjà enregistré la catégorie en gardent leur copie.",
+  "share.mineNote": "Si vous partagez à nouveau une catégorie après l'avoir modifiée, le lien précédent continue de fonctionner et est supprimé quand personne ne l'a ouvert pendant 14 jours.",
   "share.unshare": "Supprimer le lien",
-  "share.unshareFailed": "Impossible de supprimer le lien. Réessayez dans un instant."
+  "share.unshareFailed": "Impossible de supprimer le lien. Réessayez dans un instant.",
+  "share.busy": "Le service de liens est occupé en ce moment, cela peut donc prendre un peu de temps. Vous serez prévenu quand le lien court sera prêt.",
+  "share.ready": "Le lien court est prêt.",
+  "share.copyNow": "Copier",
+  "share.stillBusy": "Le service est toujours occupé. Réessayez plus tard ou copiez le lien long depuis le menu.",
+  "share.removed": "Lien supprimé : {name}",
+  "ui.undo": "Annuler",
+  "share.trash": "Liens supprimés",
+  "share.trashNote": "Un lien supprimé cesse de fonctionner immédiatement et peut être restauré pendant 14 jours. Ensuite, sa liste est supprimée définitivement.",
+  "share.restore": "Restaurer",
+  "share.oldVersion": "Version précédente",
+  "share.daysLeft": "Jours avant suppression définitive : {n}"
 }

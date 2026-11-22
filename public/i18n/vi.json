@@ -155,7 +155,18 @@
   "share.copyLong": "Sao chép liên kết dài (không tải gì lên)",
   "share.shortFailed": "Không thể tạo liên kết ngắn nên đã sao chép liên kết dài.",
   "share.mine": "Liên kết ngắn bạn đã tạo",
-  "share.mineNote": "Gỡ một liên kết sẽ xóa danh sách của nó khỏi dịch vụ. Những người đã lưu danh mục vẫn giữ bản sao của họ.",
+  "share.mineNote": "Khi bạn chia sẻ lại một danh mục sau khi thay đổi, liên kết trước đó vẫn hoạt động và sẽ bị xóa nếu không ai mở trong 14 ngày.",
   "share.unshare": "Gỡ liên kết",
-  "share.unshareFailed": "Không thể gỡ liên kết. Hãy thử lại sau giây lát."
+  "share.unshareFailed": "Không thể gỡ liên kết. Hãy thử lại sau giây lát.",
+  "share.busy": "Dịch vụ liên kết đang bận, nên có thể mất một lúc. Bạn sẽ được báo khi liên kết ngắn sẵn sàng.",
+  "share.ready": "Liên kết ngắn đã sẵn sàng.",
+  "share.copyNow": "Sao chép",
+  "share.stillBusy": "Dịch vụ vẫn đang bận. Hãy thử lại sau, hoặc sao chép liên kết dài từ menu.",
+  "share.removed": "Đã gỡ liên kết: {name}",
+  "ui.undo": "Hoàn tác",
+  "share.trash": "Liên kết đã gỡ",
+  "share.trashNote": "Liên kết đã gỡ ngừng hoạt động ngay và có thể khôi phục trong 14 ngày. Sau đó danh sách của nó sẽ bị xóa vĩnh viễn.",
+  "share.restore": "Khôi phục",
+  "share.oldVersion": "Phiên bản trước",
+  "share.daysLeft": "Còn {n} ngày nữa sẽ bị xóa vĩnh viễn"
 }

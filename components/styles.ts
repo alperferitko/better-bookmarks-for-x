@@ -235,7 +235,7 @@ svg { flex: none; }
 .fab:hover { background: var(--hover); }
 
 .item-label.wrap { white-space: normal; }
-.toast { position: absolute; left: 50%; bottom: 24px; z-index: 20; transform: translateX(-50%); max-width: min(420px, 90%); padding: 12px 16px; border-radius: 8px; background: var(--accent); color: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35); }
+.toast { position: absolute; left: 50%; bottom: 24px; z-index: 40; display: flex; align-items: center; gap: 12px; transform: translateX(-50%); max-width: min(420px, 90%); padding: 12px 16px; border-radius: 8px; background: var(--accent); color: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35); }
 
 /* --- the small window shown after bookmarking a post --- */
 .quick { position: relative; display: flex; flex-direction: column; width: 320px; max-width: calc(100vw - 48px); max-height: min(520px, calc(100vh - 96px)); border-radius: 16px; background: var(--bg); box-shadow: var(--shadow); overflow: hidden; }
@@ -330,6 +330,10 @@ select.field { appearance: none; background: var(--bg); cursor: pointer; }
 .links .mini { flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; color: var(--sub); }
 .links .mini:hover { background: var(--hover); color: #f4212e; }
 .links .mini svg { width: 18px; height: 18px; }
+.links em { margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px; background: var(--card); color: var(--sub); font-size: 12px; font-style: normal; font-weight: 400; }
+.links .pill { flex: none; }
+.toast-action { flex: none; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); color: #fff; font-weight: 700; }
+.toast-action:hover { background: rgba(255, 255, 255, 0.32); }
 .link { color: var(--accent); }
 .link:hover { text-decoration: underline; }
 .item-label.wrap { white-space: normal; }

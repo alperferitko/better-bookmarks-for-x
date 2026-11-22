@@ -155,7 +155,18 @@
   "share.copyLong": "Salin tautan panjang (tidak ada yang diunggah)",
   "share.shortFailed": "Tautan pendek tidak dapat dibuat, jadi tautan panjang yang disalin.",
   "share.mine": "Tautan pendek yang Anda buat",
-  "share.mineNote": "Menghapus tautan akan menghapus daftarnya dari layanan. Orang yang sudah menyimpan kategori tetap memiliki salinannya.",
+  "share.mineNote": "Jika Anda membagikan kategori lagi setelah mengubahnya, tautan sebelumnya tetap berfungsi dan dihapus jika tidak ada yang membukanya selama 14 hari.",
   "share.unshare": "Hapus tautan",
-  "share.unshareFailed": "Tautan tidak dapat dihapus. Coba lagi sebentar lagi."
+  "share.unshareFailed": "Tautan tidak dapat dihapus. Coba lagi sebentar lagi.",
+  "share.busy": "Layanan tautan sedang sibuk, jadi mungkin perlu waktu sebentar. Anda akan diberi tahu saat tautan pendek siap.",
+  "share.ready": "Tautan pendek sudah siap.",
+  "share.copyNow": "Salin",
+  "share.stillBusy": "Layanan masih sibuk. Coba lagi nanti, atau salin tautan panjang dari menu.",
+  "share.removed": "Tautan dihapus: {name}",
+  "ui.undo": "Urungkan",
+  "share.trash": "Tautan yang dihapus",
+  "share.trashNote": "Tautan yang dihapus langsung berhenti berfungsi dan bisa dipulihkan selama 14 hari. Setelah itu daftarnya dihapus permanen.",
+  "share.restore": "Pulihkan",
+  "share.oldVersion": "Versi sebelumnya",
+  "share.daysLeft": "Hari hingga dihapus permanen: {n}"
 }

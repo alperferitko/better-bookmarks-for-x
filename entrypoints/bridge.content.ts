@@ -13,12 +13,21 @@ export default defineContentScript({
   main() {
     // A link to a shared category: remembered before X rewrites the address.
     keepShare(window.location.hash, window.sessionStorage);
+    // After the extension is reloaded or updated, the copy of this script left in an open
+    // tab can no longer reach it: sending then throws at once instead of rejecting.
+    const tell = (message: unknown): Promise<unknown> => {
+      try {
+        return browser.runtime.sendMessage(message);
+      } catch (error) {
+        return Promise.reject(error);
+      }
+    };
     const idle = (work: () => void) => {
       if (typeof requestIdleCallback === 'function') requestIdleCallback(() => work(), { timeout: 5000 });
       else setTimeout(work, 1000);
     };
     const bridge = createBridge({
-      send: (event) => void browser.runtime.sendMessage({ type: CAPTURE_TYPE, event, account: accountFromCookie(document.cookie) }).catch(() => {}),
+      send: (event) => void tell({ type: CAPTURE_TYPE, event, account: accountFromCookie(document.cookie) }).catch(() => {}),
       idle,
     });
 
@@ -26,7 +35,7 @@ export default defineContentScript({
     const maybeLoadUi = (path: string) => {
       if (uiRequested || !isBookmarksPath(path)) return;
       uiRequested = true;
-      void browser.runtime.sendMessage({ type: INJECT_UI_TYPE }).catch(() => {
+      void tell({ type: INJECT_UI_TYPE }).catch(() => {
         uiRequested = false;
       });
     };
@@ -52,7 +61,7 @@ export default defineContentScript({
             delete scope.__rafQuickPending;
             scope.__rafQuick(id);
           };
-          void browser.runtime.sendMessage({ type: INJECT_QUICK_TYPE }).then(show, show);
+          void tell({ type: INJECT_QUICK_TYPE }).then(show, show);
         }
       }
     });

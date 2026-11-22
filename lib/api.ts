@@ -20,7 +20,7 @@ import {
 import { isConnected, testConnection } from './ai/tagger';
 import { handleCapture } from './capture';
 import { getSettings, setSettings, type Settings } from './settings';
-import { listShared, makeShortLink, myLinks, readShare, removeMyLink, removeShared, saveShared, sharedPosts } from './shared';
+import { listShared, makeShortLink, myLinks, readShare, removeMyLink, restoreMyLink, removeShared, saveShared, sharedPosts } from './shared';
 import { SHARE_SERVICE } from './short';
 import { LOCALE_FILES } from './i18n';
 import type { Category } from './types';
@@ -60,6 +60,8 @@ export const api = {
   myLinks,
   /** Deletes the list behind one of them from the service. */
   removeMyLink,
+  /** Brings a removed one back while the service still has it. */
+  restoreMyLink,
   /** Whether this build can make short links at all. */
   shortLinks: async () => SHARE_SERVICE,
   saveShared,
