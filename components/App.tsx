@@ -197,7 +197,11 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   }, [openShare]);
 
   // A new view starts from the top again.
-  useEffect(() => setLimit(PAGE), [view, tag]);
+  const shell = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    setLimit(PAGE);
+    if (shell.current) shell.current.scrollTop = 0;
+  }, [view, tag]);
   const total = data?.bookmarks.length ?? 0;
   useEffect(() => {
     const mark = more.current;
@@ -666,7 +670,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
 
   return (
     <div class="root" data-theme={theme} dir={dir}>
-      <div class="shell" data-cols={settings.columns}>
+      <div class="shell" ref={shell} data-cols={settings.columns}>
         {sharing && share ? (
           <SharedView
             share={share}
