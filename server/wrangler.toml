@@ -6,8 +6,9 @@ workers_dev = true
 
 [[kv_namespaces]]
 binding = "SHARES"
-# Replace with the id printed by: npx wrangler kv namespace create SHARES
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+# The project's own namespace. For your own service, replace it with the id printed by:
+# npx wrangler kv namespace create SHARES
+id = "1a48d6a95e7f4258af198b8163dd6d19"
 
 # At most this many new lists a minute from one address (counted per Cloudflare location).
 [[ratelimits]]
