@@ -37,6 +37,8 @@ export default defineContentScript({
     let mode: Mode = 'full';
     /** The user opened a post from here; the view waits, untouched, for them to come back. */
     let hidden = false;
+    /** How far the view was scrolled, so it comes back there after X has redrawn the page under it. */
+    let scrolled = 0;
     let waiting: MutationObserver | null = null;
     let resize: ResizeObserver | null = null;
     /** The bookmarks page the user left to see a post, a quote or X's composer, while they are away. */
@@ -204,7 +206,21 @@ export default defineContentScript({
       place();
     };
 
+    /** Back where the user left it: once now and again as the cards settle. */
+    const restoreScroll = () => {
+      const want = scrolled;
+      let tries = 0;
+      const step = () => {
+        const shell = host?.shadowRoot?.querySelector<HTMLElement>('.shell');
+        if (!shell || hidden) return;
+        shell.scrollTop = want;
+        if (Math.abs(shell.scrollTop - want) > 2 && ++tries < 20) requestAnimationFrame(step);
+      };
+      step();
+    };
+
     const unmount = () => {
+      scrolled = 0;
       waiting?.disconnect();
       waiting = null;
       resize?.disconnect();
@@ -251,6 +267,14 @@ export default defineContentScript({
       const style = document.createElement('style');
       style.textContent = styles;
       root.append(style);
+      root.addEventListener(
+        'scroll',
+        (event) => {
+          const target = event.target as HTMLElement;
+          if (!hidden && mine.isConnected && target.classList?.contains('shell')) scrolled = target.scrollTop;
+        },
+        { capture: true, passive: true },
+      );
       parent.append(host);
       place();
       resize = new ResizeObserver(place);
@@ -285,7 +309,6 @@ export default defineContentScript({
     };
 
     const sync = () => {
-      if (host && !host.isConnected) unmount(); // X replaced the part of the page we were in
       // X's back arrow on a post, and its composer once sent or closed, go to Home when X did not open
       // the page itself. The user came from their bookmarks, so that is where they go back to.
       if (openedFrom && !isPostPath(path) && !isComposePath(path)) {
@@ -305,22 +328,38 @@ export default defineContentScript({
       const column = document.querySelector(ANCHOR);
       // On the History page the view belongs to the Bookmarks tab, not to Likes.
       if (column && !bookmarksTabSelected(column)) return unmount();
+      if (host && !host.isConnected) {
+        // X redrew the page we were in (it does on the way back from a post). The view is still
+        // alive, with the category and how far down it was, so it only goes back into X's new page.
+        if (!column) return waitForPage();
+        (column.closest('main') ?? document.body).append(host);
+        setHidden(false);
+        place();
+        return restoreScroll();
+      }
       if (host) {
         setHidden(false);
         // X may still be drawing the page it returned to.
         if (!column) setTimeout(place, 300);
         return place();
       }
+      if (column) {
+        waiting?.disconnect();
+        waiting = null;
+        return mount(column);
+      }
+      waitForPage();
+    };
+
+    /** X has not drawn the page yet. Wait for it, but not forever: if X's layout changed and the column never appears, leave the page alone. */
+    const waitForPage = () => {
       if (waiting) return;
-      if (column) return mount(column);
-      // X has not drawn the page yet. Wait for it, but not forever: if X's
-      // layout changed and the column never appears, leave the page alone.
       waiting = new MutationObserver(() => {
         const found = document.querySelector(ANCHOR);
         if (!found) return;
         waiting?.disconnect();
         waiting = null;
-        if (isBookmarksPath(path)) mount(found);
+        if (isBookmarksPath(path)) sync();
       });
       waiting.observe(document.documentElement, { childList: true, subtree: true });
       const observer = waiting;
