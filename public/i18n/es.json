@@ -137,5 +137,13 @@
   "share.heading": "Guardadas de otras personas",
   "share.loading": "Cargando publicaciones…",
   "share.missing": "No se pudieron cargar {n} publicaciones. Puede que se hayan eliminado o hecho privadas.",
-  "share.invalid": "No se pudo leer el enlace de esta categoría."
+  "share.invalid": "No se pudo leer el enlace de esta categoría.",
+  "ui.sortingNote": "Esto puede tardar un rato. Puedes seguir usando X.",
+  "ui.like": "Me gusta",
+  "ui.unlike": "Quitar me gusta",
+  "ui.likeFailed": "X no aceptó el me gusta. Inténtalo de nuevo desde la publicación.",
+  "ui.more": "Más",
+  "ui.editCategory": "Editar nombre e icono",
+  "share.copyLink": "Copiar enlace para compartir",
+  "share.empty": "Todavía no hay nada que compartir en esta categoría."
 }

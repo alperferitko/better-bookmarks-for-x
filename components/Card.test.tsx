@@ -228,4 +228,23 @@ describe('Card', () => {
     click(root.querySelector('.quoted'));
     expect(onOpen).toHaveBeenCalledWith('https://x.com/other/status/2');
   });
+
+  it('likes a post from the heart, and takes the like back', () => {
+    const onLike = vi.fn();
+    const onOpen = vi.fn();
+    const plain = mount(bookmark(), { onLike, onOpen });
+    expect(button(plain, 'Like: 375')!.getAttribute('aria-pressed')).toBe('false');
+    click(button(plain, 'Like: 375'));
+    expect(onLike).toHaveBeenCalledWith('1', true);
+    expect(onOpen).not.toHaveBeenCalled();
+    const liked = mount(bookmark({ stats: { replies: 0, reposts: 0, likes: 5, bookmarks: 0, views: null, liked: true } }), { onLike });
+    click(button(liked, 'Undo like: 5'));
+    expect(onLike).toHaveBeenLastCalledWith('1', false);
+  });
+
+  it('leaves the heart as a plain count where a like cannot be given', () => {
+    const root = mount(bookmark(), { onLike: vi.fn(), readOnly: true });
+    expect(root.querySelector('button.stat')).toBeNull();
+    expect(mount(bookmark()).querySelector('button.stat')).toBeNull();
+  });
 });

@@ -137,5 +137,13 @@
   "share.heading": "Muilta tallennetut",
   "share.loading": "Ladataan julkaisuja…",
   "share.missing": "{n} julkaisua ei voitu ladata. Ne on voitu poistaa tai asettaa yksityisiksi.",
-  "share.invalid": "Luokan linkkiä ei voitu lukea."
+  "share.invalid": "Luokan linkkiä ei voitu lukea.",
+  "ui.sortingNote": "Tämä voi kestää hetken. Voit jatkaa X:n käyttöä.",
+  "ui.like": "Tykkää",
+  "ui.unlike": "Peru tykkäys",
+  "ui.likeFailed": "X ei hyväksynyt tykkäystä. Yritä uudelleen itse postauksesta.",
+  "ui.more": "Lisää",
+  "ui.editCategory": "Muokkaa nimeä ja kuvaketta",
+  "share.copyLink": "Kopioi jakolinkki",
+  "share.empty": "Tässä luokassa ei ole vielä mitään jaettavaa."
 }

@@ -137,5 +137,13 @@
   "share.heading": "Gemt fra andre",
   "share.loading": "Indlæser opslag…",
   "share.missing": "{n} opslag kunne ikke indlæses. De er måske slettet eller gjort private.",
-  "share.invalid": "Linket til kategorien kunne ikke læses."
+  "share.invalid": "Linket til kategorien kunne ikke læses.",
+  "ui.sortingNote": "Det kan tage et stykke tid. Du kan blive ved med at bruge X.",
+  "ui.like": "Synes godt om",
+  "ui.unlike": "Fortryd synes godt om",
+  "ui.likeFailed": "X accepterede ikke synes godt om. Prøv igen fra selve opslaget.",
+  "ui.more": "Mere",
+  "ui.editCategory": "Rediger navn og ikon",
+  "share.copyLink": "Kopiér delingslink",
+  "share.empty": "Der er endnu ikke noget at dele i denne kategori."
 }

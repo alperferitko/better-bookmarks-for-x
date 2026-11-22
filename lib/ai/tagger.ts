@@ -1,13 +1,15 @@
 import { db } from '../db';
-import { addToCategory, createCategory, listCategories, normalizeName, setTagStatus, setTags } from '../repo';
+import { addToCategory, createCategory, listCategories, normalizeName, setCategoryIcon, setTagStatus, setTags } from '../repo';
 import { getSettings, type Provider, type Settings, setSettings } from '../settings';
-import { DEFAULT_MODELS } from './models';
 import type { Bookmark } from '../types';
 import { classifyWithAnthropic } from './anthropic';
+import { DEFAULT_MODELS } from './models';
 import { classifyWithGemini, classifyWithOpenAi } from './others';
-import { AiError, type AiErrorKind, type AiRequest, type AiResult, type Classifier } from './prompt';
+import { AiError, type AiErrorKind, type AiRequest, type AiResult, type Classifier, NSFW_CATEGORY } from './prompt';
 
 export const BATCH = 15;
+/** Batches sent at the same time. More is faster but meets the services' limits sooner. */
+export const PARALLEL = 2;
 /** The AI may add categories, but not without end. */
 export const MAX_CATEGORIES = 40;
 
@@ -43,38 +45,59 @@ export async function testConnection(run: Classify = classify): Promise<{ result
   }
 }
 
-async function nextBatch(): Promise<{ posts: Bookmark[]; categories: string[] }> {
-  const pending = await db.bookmarks.where('tagStatus').equals('pending').toArray();
-  const posts = pending
-    .filter((b) => !b.incomplete)
-    .sort((a, b) => b.savedAt - a.savedAt)
-    .slice(0, BATCH);
-  return { posts, categories: (await listCategories()).map((c) => c.name) };
+/** Files posts under the category for adult content, which is made the first time it is needed. */
+async function fileAsNsfw(ids: string[]): Promise<void> {
+  if (ids.length === 0) return;
+  const category = await createCategory(NSFW_CATEGORY);
+  await addToCategory(ids, category.id, 'ai');
 }
 
-/** Writes one batch of answers to the archive. A post the service skipped is not asked about again. */
+/**
+ * The next posts to send, none of them already on their way. Posts X itself
+ * marks as sensitive are never sent to an AI service: they are filed here, in
+ * the browser, and that is the end of it.
+ */
+async function nextBatch(claimed: Set<string>): Promise<{ posts: Bookmark[]; categories: string[] }> {
+  const pending = (await db.bookmarks.where('tagStatus').equals('pending').toArray()).filter((b) => !b.incomplete);
+  const sensitive = pending.filter((b) => b.sensitive).map((b) => b.id);
+  if (sensitive.length > 0) {
+    await fileAsNsfw(sensitive);
+    await setTagStatus(sensitive, 'skipped');
+  }
+  const posts = pending
+    .filter((b) => !b.sensitive && !claimed.has(b.id))
+    .sort((a, b) => b.savedAt - a.savedAt)
+    .slice(0, BATCH);
+  for (const post of posts) claimed.add(post.id);
+  return { posts, categories: (await listCategories()).map((c) => c.name).filter((name) => name !== NSFW_CATEGORY) };
+}
+
+/** Writes one batch of answers to the archive, a post at a time. A post the service skipped is not asked about again. */
 export async function applyResults(ids: string[], results: AiResult[]): Promise<void> {
   const byId = new Map(results.map((r) => [r.id, r]));
   for (const id of ids) {
     const result = byId.get(id);
     if (!result) continue;
     await setTags(id, result.tags, 'ai');
-    if (!result.category) continue;
-    const categories = await listCategories();
-    const known = categories.some((c) => normalizeName(c.name) === normalizeName(result.category));
-    if (!known && categories.length >= MAX_CATEGORIES) continue;
-    try {
-      const category = await createCategory(result.category);
-      // Never moves a post the user (or an earlier run) already filed.
-      await addToCategory([id], category.id, 'ai');
-    } catch {
-      // An unusable name: the post keeps its tags and stays uncategorized.
+    if (result.nsfw) {
+      await fileAsNsfw([id]);
+    } else if (result.category && normalizeName(result.category) !== normalizeName(NSFW_CATEGORY)) {
+      const categories = await listCategories();
+      const known = categories.some((c) => normalizeName(c.name) === normalizeName(result.category));
+      if (known || categories.length < MAX_CATEGORIES) {
+        try {
+          const category = await createCategory(result.category);
+          // A category the AI just made starts with the emoji it suggested, so it is easy to tell apart.
+          if (!known && !category.icon && result.emoji) await setCategoryIcon(category.id, result.emoji).catch(() => {});
+          // Never moves a post the user (or an earlier run) already filed.
+          await addToCategory([id], category.id, 'ai');
+        } catch {
+          // An unusable name: the post keeps its tags and stays uncategorized.
+        }
+      }
     }
+    await setTagStatus([id], 'done');
   }
-  await setTagStatus(
-    ids.filter((id) => byId.has(id)),
-    'done',
-  );
   await setTagStatus(
     ids.filter((id) => !byId.has(id)),
     'error',
@@ -84,18 +107,21 @@ export async function applyResults(ids: string[], results: AiResult[]): Promise<
 type Scope = <T>(account: unknown, work: () => Promise<T>) => Promise<T>;
 
 /**
- * Tags and files the posts that have not been looked at yet, a batch at a
- * time, for as long as there are any. The archive is only held while reading
+ * Tags and files the posts that have not been looked at yet, a few batches at
+ * a time, for as long as there are any. The archive is only held while reading
  * a batch and while writing its answers, never while waiting for the service.
  */
 export function createTagger(scope: Scope, run: Classify = classify) {
   const running = new Set<string>();
 
-  async function loop(account: string): Promise<void> {
-    for (;;) {
+  async function worker(account: string, claimed: Set<string>, state: { stopped: boolean; picking: Promise<unknown> }): Promise<void> {
+    while (!state.stopped) {
       const settings = await getSettings();
       if (!settings.autoTag || !isConnected(settings)) return;
-      const { posts, categories } = await scope(account, nextBatch);
+      // One worker picks at a time, whatever the scope allows, so no post or category is made twice.
+      const pick = state.picking.then(() => scope(account, () => nextBatch(claimed)));
+      state.picking = pick.catch(() => {});
+      const { posts, categories } = await pick;
       if (posts.length === 0) return;
       const ids = posts.map((p) => p.id);
       let results: AiResult[];
@@ -112,6 +138,7 @@ export function createTagger(scope: Scope, run: Classify = classify) {
           await scope(account, () => setTagStatus(ids, 'skipped'));
           continue;
         }
+        state.stopped = true;
         await setSettings({ taggerError: kind, taggerDetail: error instanceof Error && error.message !== kind ? error.message.slice(0, 300) : null });
         return;
       }
@@ -125,7 +152,11 @@ export function createTagger(scope: Scope, run: Classify = classify) {
     start(account: string): Promise<void> {
       if (running.has(account)) return Promise.resolve();
       running.add(account);
-      return loop(account).finally(() => running.delete(account));
+      const claimed = new Set<string>();
+      const state = { stopped: false, picking: Promise.resolve() as Promise<unknown> };
+      return Promise.all(Array.from({ length: PARALLEL }, () => worker(account, claimed, state)))
+        .then(() => {})
+        .finally(() => running.delete(account));
     },
   };
 }

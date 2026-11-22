@@ -9,6 +9,8 @@ import { CategoryIcon, CategoryMenu, Popover } from './Popover';
 /** What the buttons under a post can do. */
 export type PostHandlers = {
   onPin: (id: string, pinned: boolean) => void;
+  /** Likes the post on X, or takes the like back. */
+  onLike?: (id: string, liked: boolean) => void;
   /** Files the bookmark under a category, or takes it out of one. */
   onCategory: (id: string, categoryId: string, on: boolean) => void;
   /** Creates a category and files this bookmark under it. */
@@ -118,8 +120,17 @@ function RichText({ text }: { text: string }) {
   );
 }
 
-function Stat({ icon, count, label, on }: { icon: preact.ComponentChildren; count: number | null; label: string; on?: 'liked' | 'reposted' | false }) {
+type StatProps = { icon: preact.ComponentChildren; count: number | null; label: string; on?: 'liked' | 'reposted' | false | undefined; onClick?: (() => void) | undefined };
+
+function Stat({ icon, count, label, on, onClick }: StatProps) {
   if (count === null) return null;
+  if (onClick)
+    return (
+      <button class="stat act" type="button" data-on={on || undefined} aria-pressed={Boolean(on)} title={label} aria-label={`${label}: ${count}`} onClick={onClick}>
+        {icon}
+        <span>{formatCount(count, getLocale())}</span>
+      </button>
+    );
   return (
     <span class="stat" data-on={on || undefined} title={label} aria-label={`${label}: ${count}`}>
       {icon}
@@ -231,7 +242,13 @@ export function Card({ bookmark, categories, onTag, onSelectCategory, onOpen, re
           <div class="stats">
             <Stat icon={<ReplyIcon />} count={stats.replies} label={t('ui.replies')} />
             <Stat icon={<RepostIcon />} count={stats.reposts} label={t('ui.reposts')} on={stats.reposted && 'reposted'} />
-            <Stat icon={<LikeIcon />} count={stats.likes} label={t('ui.likes')} on={stats.liked && 'liked'} />
+            <Stat
+              icon={<LikeIcon />}
+              count={stats.likes}
+              label={readOnly || !handlers.onLike ? t('ui.likes') : stats.liked ? t('ui.unlike') : t('ui.like')}
+              on={stats.liked && 'liked'}
+              onClick={readOnly || !handlers.onLike ? undefined : () => handlers.onLike?.(bookmark.id, !stats.liked)}
+            />
             <Stat icon={<ViewsIcon />} count={stats.views} label={t('ui.views')} />
           </div>
         )}

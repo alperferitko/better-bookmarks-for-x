@@ -1,0 +1,86 @@
+import { useEffect } from 'preact/hooks';
+import type { RafApi } from '@/lib/api';
+import { t } from '@/lib/i18n';
+import type { Columns } from '@/lib/types';
+import { CheckIcon, ChevronRight, CloseIcon } from './icons';
+import type { SetupStep } from './Setup';
+
+type Settings = Awaited<ReturnType<RafApi['getSettings']>>;
+
+const LAYOUTS: { columns: Columns; key: 'ui.layout1' | 'ui.layout2' | 'ui.layout3' }[] = [
+  { columns: 1, key: 'ui.layout1' },
+  { columns: 2, key: 'ui.layout2' },
+  { columns: 3, key: 'ui.layout3' },
+];
+
+type Props = {
+  settings: Settings;
+  onSet: (patch: Partial<Pick<Settings, 'columns' | 'quickToast' | 'classicView'>>) => void;
+  /** Opens one of the longer screens: import, AI, privacy. */
+  onStep: (step: SetupStep) => void;
+  onClose: () => void;
+};
+
+/** Every setting in one window that takes the room it needs, so nothing hides below a fold. */
+export function Settings({ settings, onSet, onStep, onClose }: Props) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey, true);
+    return () => document.removeEventListener('keydown', onKey, true);
+  }, [onClose]);
+
+  const step = (name: SetupStep, label: string) => (
+    <button class="item" type="button" onClick={() => onStep(name)}>
+      <span class="item-label wrap">{label}</span>
+      <ChevronRight />
+    </button>
+  );
+
+  return (
+    <div class="modal-back" onPointerDown={(event) => event.target === event.currentTarget && onClose()}>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <button class="mini modal-close" type="button" aria-label={t('setup.close')} title={t('setup.close')} onClick={onClose}>
+          <CloseIcon />
+        </button>
+        <div class="modal-body settings">
+          <h2 id="settings-title">{t('ui.settings')}</h2>
+
+          <h3>{t('ui.layout')}</h3>
+          <div class="segmented flat" role="radiogroup" aria-label={t('ui.layout')}>
+            {LAYOUTS.map(({ columns, key }) => (
+              <button key={columns} type="button" role="radio" aria-checked={settings.columns === columns} onClick={() => onSet({ columns })}>
+                {t(key)}
+              </button>
+            ))}
+          </div>
+          <p class="note">{t('ui.layoutNote')}</p>
+
+          <div class="set-list">
+            <button class="item" type="button" role="switch" aria-checked={settings.quickToast} onClick={() => onSet({ quickToast: !settings.quickToast })}>
+              <span class="item-label wrap">{t('ui.quickToast')}</span>
+              <span class="box" data-on={settings.quickToast}>
+                {settings.quickToast && <CheckIcon />}
+              </span>
+            </button>
+            {step('intro', t('ui.importAll'))}
+            {step('ai', t('ui.aiSettings'))}
+            {step('privacy', t('ui.privacy'))}
+            <button
+              class="item"
+              type="button"
+              onClick={() => {
+                onClose();
+                onSet({ classicView: true });
+              }}
+            >
+              <span class="item-label wrap">
+                {t('ui.classicView')}
+                <small>{t('ui.classicNote')}</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

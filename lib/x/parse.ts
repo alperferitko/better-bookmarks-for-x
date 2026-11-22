@@ -119,6 +119,7 @@ function toTweet(raw: unknown, allowQuote = true): Tweet | null {
       media: rawMedia.map(toMedia).filter((m): m is Media => m !== null),
       conversationId: typeof legacy.conversation_id_str === 'string' ? legacy.conversation_id_str : result.rest_id,
     };
+    if (legacy.possibly_sensitive === true) tweet.sensitive = true;
     const count = (value: unknown) => (Number.isFinite(Number(value)) ? Number(value) : 0);
     tweet.stats = {
       replies: count(legacy.reply_count),

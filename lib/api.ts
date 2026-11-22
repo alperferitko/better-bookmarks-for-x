@@ -11,6 +11,7 @@ import {
   setCategoryIcon,
   reorder,
   reorderCategory,
+  setLiked,
   setPinned,
   setTags,
   tagProgress,
@@ -46,6 +47,7 @@ export const api = {
     return { ...rest, hasApiKey: Boolean(apiKey), aiConnected: isConnected(settings) };
   },
   tagProgress,
+  setLiked,
   listShared,
   saveShared,
   removeShared,

@@ -137,5 +137,13 @@
   "share.heading": "Spremljeno od drugih",
   "share.loading": "Učitavanje objava…",
   "share.missing": "Nije moguće učitati objave: {n}. Možda su izbrisane ili postavljene kao privatne.",
-  "share.invalid": "Poveznicu ove kategorije nije moguće pročitati."
+  "share.invalid": "Poveznicu ove kategorije nije moguće pročitati.",
+  "ui.sortingNote": "Ovo može potrajati. Možeš nastaviti koristiti X.",
+  "ui.like": "Sviđa mi se",
+  "ui.unlike": "Poništi sviđanje",
+  "ui.likeFailed": "X nije prihvatio sviđanje. Pokušaj ponovno iz same objave.",
+  "ui.more": "Više",
+  "ui.editCategory": "Uredi naziv i ikonu",
+  "share.copyLink": "Kopiraj poveznicu za dijeljenje",
+  "share.empty": "U ovoj kategoriji još nema ničega za dijeljenje."
 }

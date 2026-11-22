@@ -137,5 +137,13 @@
   "share.heading": "Salvas de outras pessoas",
   "share.loading": "Carregando posts…",
   "share.missing": "Não foi possível carregar {n} posts. Eles podem ter sido excluídos ou tornados privados.",
-  "share.invalid": "Não foi possível ler o link desta categoria."
+  "share.invalid": "Não foi possível ler o link desta categoria.",
+  "ui.sortingNote": "Isso pode levar um tempo. Você pode continuar usando o X.",
+  "ui.like": "Curtir",
+  "ui.unlike": "Desfazer curtida",
+  "ui.likeFailed": "O X não aceitou a curtida. Tente de novo pela própria publicação.",
+  "ui.more": "Mais",
+  "ui.editCategory": "Editar nome e ícone",
+  "share.copyLink": "Copiar link de compartilhamento",
+  "share.empty": "Ainda não há nada nesta categoria para compartilhar."
 }

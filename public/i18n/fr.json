@@ -137,5 +137,13 @@
   "share.heading": "Enregistrées depuis d'autres personnes",
   "share.loading": "Chargement des posts…",
   "share.missing": "{n} posts n'ont pas pu être chargés. Ils ont peut-être été supprimés ou rendus privés.",
-  "share.invalid": "Le lien de cette catégorie n'a pas pu être lu."
+  "share.invalid": "Le lien de cette catégorie n'a pas pu être lu.",
+  "ui.sortingNote": "Cela peut prendre un moment. Tu peux continuer à utiliser X.",
+  "ui.like": "J'aime",
+  "ui.unlike": "Annuler le j'aime",
+  "ui.likeFailed": "X n'a pas accepté le j'aime. Réessaie depuis le post lui-même.",
+  "ui.more": "Plus",
+  "ui.editCategory": "Modifier le nom et l'icône",
+  "share.copyLink": "Copier le lien de partage",
+  "share.empty": "Il n'y a encore rien à partager dans cette catégorie."
 }

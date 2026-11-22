@@ -139,6 +139,11 @@ export const ImageIcon = () => (
     <path d="M4.500 5.500h15v13h-15zM4.500 15.500l4.500-4.500 4 4 2.500-2.500 4 4M15 9.500h.01" />
   </Icon>
 );
+export const MoreIcon = () => (
+  <Icon filled>
+    <path d="M3 12a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm7 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm7 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z" />
+  </Icon>
+);
 export const TrashIcon = () => (
   <Icon>
     <path d="M5 7h14M9.500 7V4.500h5V7M7 7l.8 12.500h8.400L17 7M10 10.500v5.500M14 10.500v5.500" />

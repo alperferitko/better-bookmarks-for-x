@@ -34,7 +34,11 @@ svg { flex: none; }
 
 /* --- layout: posts in the middle, categories on the right, like X itself --- */
 .root.inline { display: inline-flex; }
-.shell { position: absolute; inset: 0; display: flex; background: var(--bg); overflow-y: auto; }
+/* The one scrollbar at the edge of the window is this one, and it looks like the page's own. */
+.shell { position: absolute; inset: 0; display: flex; background: var(--bg); overflow-y: auto; scrollbar-width: auto; scrollbar-color: auto; }
+/* The panel still scrolls when it is taller than the window, without a second bar next to the first. */
+.side, .shell.panel-only { scrollbar-width: none; }
+.side::-webkit-scrollbar, .shell.panel-only::-webkit-scrollbar { display: none; }
 .feed { flex: 1; min-width: 0; min-height: 100%; height: max-content; border-right: 1px solid var(--line); }
 .shell[data-cols="1"] .feed { flex: 0 0 600px; }
 .side { flex: 0 0 350px; padding: 12px 24px 24px; position: sticky; top: 0; align-self: flex-start; max-height: 100%; overflow-y: auto; }
@@ -146,6 +150,8 @@ svg { flex: none; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; margin: 0 -8px -4px; min-height: 36px; cursor: default; }
 .stats { display: flex; align-items: center; gap: 4px 16px; min-width: 0; min-height: 28px; padding-left: 8px; color: var(--sub); font-size: 13px; }
 .stat { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.stat.act { margin: 0 -6px; padding: 4px 6px; border-radius: 999px; color: inherit; cursor: pointer; }
+.stat.act:hover { color: var(--liked); background: color-mix(in srgb, var(--liked) 12%, transparent); }
 .stat[data-on="liked"] { color: var(--liked); }
 .stat[data-on="liked"] svg { fill: currentColor; }
 .stat[data-on="reposted"] { color: var(--reposted); }
@@ -198,16 +204,25 @@ svg { flex: none; }
 .emoji-grid button[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
 .panel h3 { margin: 12px 0 0; padding: 4px 16px; font-size: 13px; font-weight: 700; color: var(--sub); }
 .panel form { padding: 8px 12px 0; }
-.nav { display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 16px; text-align: left; }
+.nav { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 16px; text-align: left; }
+.nav .cat-icon { width: 32px; height: 32px; border-radius: 10px; background: var(--card); font-size: 18px; }
+.cat-icon.initial, .cat-icon.glyph { display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; line-height: 1; color: var(--sub); }
+.cat-icon.initial { background: var(--accent-soft); color: var(--accent); }
+.cat-icon.glyph svg { width: 18px; height: 18px; }
+.nav[aria-current="true"] .cat-icon.glyph { color: var(--text); }
 .nav:hover { background: var(--hover); }
 .nav[aria-current="true"] { font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
-.nav .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav .count { color: var(--sub); font-size: 13px; font-variant-numeric: tabular-nums; }
 .row { position: relative; display: flex; align-items: center; }
 .row .nav { flex: 1; min-width: 0; }
-.row .mini { display: none; align-items: center; justify-content: center; width: 32px; height: 32px; margin-right: 4px; border-radius: 999px; color: var(--sub); }
-.row .mini svg { width: 16px; height: 16px; }
-.row:hover .mini, .row:focus-within .mini { display: flex; }
+.row .mini { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-inline-end: 8px; border-radius: 999px; color: var(--sub); }
+.row .mini svg { width: 18px; height: 18px; }
+.row > .mini, .row > .pop { display: none; }
+.row:hover > .mini, .row:focus-within > .mini { display: flex; }
+.row:hover > .pop, .row:focus-within > .pop { display: inline-flex; }
+.row .menu { width: 230px; }
+.row .item { font-weight: 400; }
 .row:hover .count, .row:focus-within .count { display: none; }
 .row .mini:hover { background: var(--accent-soft); color: var(--accent); }
 
@@ -254,7 +269,7 @@ svg { flex: none; }
 .shared-text p { margin: 0 0 2px; }
 .pill svg { width: 16px; height: 16px; }
 .pill.ghost[aria-pressed="true"] { font-weight: 700; }
-.nav .label small { color: var(--sub); font-weight: 400; }
+.nav .name small { color: var(--sub); font-weight: 400; }
 .bar h1 .cat-icon { vertical-align: -3px; }
 .more { height: 1px; }
 .modal-back { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: rgba(91, 112, 131, 0.4); }
@@ -290,6 +305,17 @@ select.field { appearance: none; background: var(--bg); cursor: pointer; }
 .running i { display: block; width: 35%; height: 100%; border-radius: 999px; background: var(--accent); animation: running 1.4s ease-in-out infinite alternate; }
 @keyframes running { from { transform: translateX(-20%); } to { transform: translateX(205%); } }
 .status { margin: 12px 16px 0; color: var(--sub); font-size: 13px; line-height: 16px; }
+.sorting { display: flex; align-items: flex-start; gap: 10px; }
+.sorting p { margin: 0; color: var(--text); font-variant-numeric: tabular-nums; }
+.sorting small { display: block; margin-top: 2px; color: var(--sub); font-size: 13px; }
+.spinner { flex: none; width: 16px; height: 16px; border: 2px solid var(--accent-soft); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+.settings h3 { margin-top: 20px; }
+.settings .note { margin-top: 8px; }
+.set-list { margin: 16px -32px -12px; border-top: 1px solid var(--line); }
+.set-list .item { padding: 16px 32px; }
+.set-list .item > svg { width: 18px; height: 18px; }
 .link { color: var(--accent); }
 .link:hover { text-decoration: underline; }
 .item-label.wrap { white-space: normal; }

@@ -137,5 +137,13 @@
   "share.heading": "Mások által mentett",
   "share.loading": "Bejegyzések betöltése…",
   "share.missing": "{n} bejegyzést nem sikerült betölteni. Lehet, hogy törölték vagy priváttá tették őket.",
-  "share.invalid": "A kategória linkjét nem sikerült beolvasni."
+  "share.invalid": "A kategória linkjét nem sikerült beolvasni.",
+  "ui.sortingNote": "Ez eltarthat egy ideig. Közben nyugodtan használhatod az X-et.",
+  "ui.like": "Kedvelés",
+  "ui.unlike": "Kedvelés visszavonása",
+  "ui.likeFailed": "Az X nem fogadta el a kedvelést. Próbáld újra magából a bejegyzésből.",
+  "ui.more": "Több",
+  "ui.editCategory": "Név és ikon szerkesztése",
+  "share.copyLink": "Megosztási link másolása",
+  "share.empty": "Ebben a kategóriában még nincs mit megosztani."
 }

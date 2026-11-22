@@ -137,5 +137,13 @@
   "share.heading": "Disimpan daripada orang lain",
   "share.loading": "Memuatkan hantaran…",
   "share.missing": "{n} hantaran tidak dapat dimuatkan. Mungkin ia telah dipadam atau dijadikan peribadi.",
-  "share.invalid": "Pautan kategori ini tidak dapat dibaca."
+  "share.invalid": "Pautan kategori ini tidak dapat dibaca.",
+  "ui.sortingNote": "Ini mungkin mengambil sedikit masa. Anda boleh terus menggunakan X.",
+  "ui.like": "Suka",
+  "ui.unlike": "Buat asal suka",
+  "ui.likeFailed": "X tidak menerima suka itu. Cuba lagi daripada siaran itu sendiri.",
+  "ui.more": "Lagi",
+  "ui.editCategory": "Edit nama dan ikon",
+  "share.copyLink": "Salin pautan kongsi",
+  "share.empty": "Belum ada apa-apa untuk dikongsi dalam kategori ini."
 }

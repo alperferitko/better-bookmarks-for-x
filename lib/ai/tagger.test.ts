@@ -6,7 +6,7 @@ import { addToCategory, createCategory, listBookmarks, listCategories, tagProgre
 import { getSettings, setSettings } from '../settings';
 import type { Tweet } from '../types';
 import { AiError, type AiRequest, readResults, userMessage } from './prompt';
-import { BATCH, type Classify, createTagger, isConnected, testConnection } from './tagger';
+import { BATCH, type Classify, createTagger, isConnected, PARALLEL, testConnection } from './tagger';
 
 const tweet = (id: string, text = `post ${id}`): Tweet => ({
   id,
@@ -124,7 +124,8 @@ describe('tagger', () => {
       sizes.push(request.posts.length);
       return request.posts.map((p) => ({ id: p.id, tags: ['t'], category: '' }));
     }).start('1');
-    expect(sizes).toEqual([BATCH, 3]);
+    expect(sizes.sort((a, b) => b - a)).toEqual([BATCH, 3]);
+    expect(PARALLEL).toBeGreaterThan(1);
     expect(await tagProgress()).toEqual({ pending: 0, done: BATCH + 3 });
   });
 
@@ -156,6 +157,43 @@ describe('tagger', () => {
     }).start('1');
     expect((await byId()).get('a')!.tagStatus).toBe('skipped');
     expect((await getSettings()).taggerError).toBeNull();
+  });
+});
+
+describe('adult content', () => {
+  it('never sends a post X marks as sensitive; it is filed under NSFW in the browser', async () => {
+    await connect();
+    await upsertBookmarks([{ ...tweet('a'), sensitive: true }, tweet('b')], { position: 'bottom' });
+    const sent: string[] = [];
+    await createTagger(scope, async (_s, request) => {
+      sent.push(...request.posts.map((p) => p.id));
+      return request.posts.map((p) => ({ id: p.id, tags: ['t'], category: 'Design', emoji: '🎨' }));
+    }).start('1');
+    expect(sent).toEqual(['b']);
+    const categories = await listCategories();
+    expect(categories.map((c) => c.name)).toEqual(['Design', 'NSFW']);
+    expect((await byId()).get('a')!.categoryIds).toEqual([categories[1]!.id]);
+    expect(categories[0]!.icon).toBe('🎨');
+  });
+
+  it('files what the service flags under NSFW, which always stays last and is never offered as a choice', async () => {
+    await connect();
+    await upsertBookmarks([tweet('a')], { position: 'bottom' });
+    await createTagger(scope, async () => [{ id: 'a', tags: ['adult'], category: 'Whatever', nsfw: true }]).start('1');
+    await createCategory('Later');
+    expect((await listCategories()).map((c) => c.name)).toEqual(['Later', 'NSFW']);
+    await upsertBookmarks([tweet('b')], { position: 'bottom' });
+    const offered: string[][] = [];
+    await createTagger(scope, async (_s, request) => (offered.push(request.categories), [])).start('1');
+    expect(offered).toEqual([['Later']]);
+  });
+
+  it('keeps only a real emoji from an answer', () => {
+    const read = (emoji: unknown) => readResults({ results: [{ id: 'a', tags: [], category: 'C', emoji }] }, ['a'])[0]!.emoji;
+    expect(read('🎬')).toBe('🎬');
+    expect(read('https://x.y/z.png')).toBeUndefined();
+    expect(read('abc')).toBeUndefined();
+    expect(read(5)).toBeUndefined();
   });
 });
 

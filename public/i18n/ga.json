@@ -137,5 +137,13 @@
   "share.heading": "Sábháilte ó dhaoine eile",
   "share.loading": "Postálacha á luchtú…",
   "share.missing": "Níorbh fhéidir {n} postáil a luchtú. B'fhéidir gur scriosadh iad nó gur déanadh príobháideach iad.",
-  "share.invalid": "Níorbh fhéidir nasc na catagóire seo a léamh."
+  "share.invalid": "Níorbh fhéidir nasc na catagóire seo a léamh.",
+  "ui.sortingNote": "D'fhéadfadh sé seo tamall a thógáil. Is féidir leat leanúint ar aghaidh ag úsáid X.",
+  "ui.like": "Is maith liom",
+  "ui.unlike": "Cealaigh an Is maith liom",
+  "ui.likeFailed": "Níor ghlac X leis an Is maith liom. Bain triail eile as ón bpost féin.",
+  "ui.more": "Tuilleadh",
+  "ui.editCategory": "Cuir ainm agus deilbhín in eagar",
+  "share.copyLink": "Cóipeáil nasc comhroinnte",
+  "share.empty": "Níl aon rud sa chatagóir seo le comhroinnt go fóill."
 }

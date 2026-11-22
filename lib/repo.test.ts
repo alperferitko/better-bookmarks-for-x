@@ -17,6 +17,7 @@ import {
   setCategoryIcon,
   reorder,
   reorderCategory,
+  setLiked,
   setPinned,
   setTags,
   setThread,
@@ -356,5 +357,35 @@ describe('normalizeName', () => {
   it('trims, collapses spaces and lower-cases', () => {
     expect(normalizeName('  Site   Tasarımı ')).toBe('site tasarımı');
     expect(normalizeName('İstanbul')).toBe(normalizeName('istanbul'));
+  });
+});
+
+describe('setLiked', () => {
+  const stats = { replies: 0, reposts: 0, likes: 10, bookmarks: 0, views: null };
+
+  it('remembers a like and moves the count with it, once', async () => {
+    await upsertBookmarks([tweet('a', { stats })], { position: 'bottom' });
+    await setLiked('a', true);
+    await setLiked('a', true);
+    expect((await db.bookmarks.get('a'))!.stats).toMatchObject({ likes: 11, liked: true });
+    await setLiked('a', false);
+    const after = (await db.bookmarks.get('a'))!.stats!;
+    expect(after.likes).toBe(10);
+    expect(after.liked).toBeUndefined();
+  });
+
+  it('ignores a post it does not know', async () => {
+    await expect(setLiked('nope', true)).resolves.toBeUndefined();
+  });
+});
+
+describe('the category for adult content', () => {
+  it('is always listed last, whenever it was made', async () => {
+    await createCategory('NSFW');
+    await createCategory('Design');
+    await createCategory('Later');
+    const names = (await listCategories()).map((c) => c.name);
+    expect(names).toHaveLength(3);
+    expect(names.at(-1)).toBe('NSFW');
   });
 });

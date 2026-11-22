@@ -137,5 +137,13 @@
   "share.heading": "儲存自他人",
   "share.loading": "正在載入貼文…",
   "share.missing": "有 {n} 則貼文無法載入。它們可能已被刪除或設為私人。",
-  "share.invalid": "無法讀取此分類連結。"
+  "share.invalid": "無法讀取此分類連結。",
+  "ui.sortingNote": "這可能需要一些時間，你可以繼續使用 X。",
+  "ui.like": "喜歡",
+  "ui.unlike": "收回喜歡",
+  "ui.likeFailed": "X 未接受這次喜歡。請從貼文本身再試一次。",
+  "ui.more": "更多",
+  "ui.editCategory": "編輯名稱與圖示",
+  "share.copyLink": "複製分享連結",
+  "share.empty": "這個分類還沒有可分享的內容。"
 }

@@ -59,8 +59,15 @@ export function Popover({ label, trigger, triggerClass = 'icon', align = 'down',
   );
 }
 
-/** A category's emoji or picture, or a folder when it has neither. */
-export function CategoryIcon({ icon }: { icon?: string | undefined }) {
+/** A category's emoji or picture. Without one it shows the first letter of its name, or a folder. */
+export function CategoryIcon({ icon, name }: { icon?: string | undefined; name?: string }) {
+  const letter = name ? [...name.trim()][0] : undefined;
+  if (!icon && letter)
+    return (
+      <span class="cat-icon initial" aria-hidden="true">
+        {letter.toLocaleUpperCase()}
+      </span>
+    );
   if (!icon) return <FolderIcon />;
   if (icon.startsWith('data:image/')) return <img class="cat-icon" src={icon} alt="" />;
   return (

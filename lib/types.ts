@@ -21,6 +21,8 @@ export type Tweet = {
   conversationId: string;
   /** The public counts X shows under a post, as they were when it was captured. */
   stats?: TweetStats;
+  /** X itself marks this post as sensitive (adult) content. */
+  sensitive?: boolean;
   /** The translation X itself attached, when the post is in another language. */
   translation?: { text: string; from: string; to: string };
 };

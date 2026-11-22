@@ -137,5 +137,13 @@
   "share.heading": "Besteengandik gordeak",
   "share.loading": "Argitalpenak kargatzen…",
   "share.missing": "{n} argitalpen ezin izan dira kargatu. Agian ezabatu dituzte edo pribatu bihurtu dituzte.",
-  "share.invalid": "Ezin izan da kategoria honen esteka irakurri."
+  "share.invalid": "Ezin izan da kategoria honen esteka irakurri.",
+  "ui.sortingNote": "Honek denbora pixka bat har dezake. X erabiltzen jarrai dezakezu.",
+  "ui.like": "Gustatu zait",
+  "ui.unlike": "Desegin gustatu zait",
+  "ui.likeFailed": "X-k ez du gustukoa onartu. Saiatu berriro bidalketatik bertatik.",
+  "ui.more": "Gehiago",
+  "ui.editCategory": "Editatu izena eta ikonoa",
+  "share.copyLink": "Kopiatu partekatzeko esteka",
+  "share.empty": "Kategoria honetan oraindik ez dago partekatzeko ezer."
 }

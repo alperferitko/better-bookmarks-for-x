@@ -46,6 +46,10 @@ Only the following can, and each only as the direct result of something you do:
 1. **Removing a bookmark "completely".** When you choose this, the extension
    asks X to remove that bookmark, from your own x.com page, exactly as X's own
    bookmark button would. That request goes to X and nowhere else.
+
+   **Liking a post, or taking a like back.** Pressing the heart under a post
+   does the same: it presses X's own like button, or sends X the request that
+   button would send. It goes to X and nowhere else.
 2. **Automatic sorting with AI, if you switch it on.** For each bookmark that
    has not been sorted yet, the following is sent **directly from your browser
    to the AI service you chose** (Anthropic, OpenAI, Google, or an address you
@@ -54,6 +58,11 @@ Only the following can, and each only as the direct result of something you do:
    API key accompanies the request so the service can identify your own account
    with it. Nothing else is sent: not your X account, not your other bookmarks'
    metadata, not media.
+
+   Posts that X itself marks as sensitive (adult) content are **never sent** to
+   the AI service. They are placed in a category named "NSFW" inside your
+   browser instead. If the AI service flags another post as adult content, it
+   is filed in that same category.
 
    The AI service is a third party that you choose and with which you have your
    own agreement. It handles what it receives under its own terms and privacy

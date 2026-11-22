@@ -137,5 +137,13 @@
   "share.heading": "Salvate da altri",
   "share.loading": "Caricamento dei post…",
   "share.missing": "Impossibile caricare {n} post. Potrebbero essere stati eliminati o resi privati.",
-  "share.invalid": "Impossibile leggere il link di questa categoria."
+  "share.invalid": "Impossibile leggere il link di questa categoria.",
+  "ui.sortingNote": "Potrebbe volerci un po'. Puoi continuare a usare X.",
+  "ui.like": "Mi piace",
+  "ui.unlike": "Annulla mi piace",
+  "ui.likeFailed": "X non ha accettato il mi piace. Riprova dal post stesso.",
+  "ui.more": "Altro",
+  "ui.editCategory": "Modifica nome e icona",
+  "share.copyLink": "Copia link di condivisione",
+  "share.empty": "Non c'è ancora nulla da condividere in questa categoria."
 }

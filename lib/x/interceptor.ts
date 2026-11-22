@@ -16,11 +16,14 @@ export type InterceptorMessage =
   | { source: 'raf-interceptor'; kind: 'result'; id: string; ok: boolean };
 
 /** What the extension's own script may ask the page side to do. */
-export type InterceptorCommand = { source: 'raf-command'; kind: 'unbookmark'; id: string; tweetId: string };
+export type InterceptorCommand = { source: 'raf-command'; kind: 'unbookmark' | 'like' | 'unlike'; id: string; tweetId: string };
+
+type XAction = 'DeleteBookmark' | 'FavoriteTweet' | 'UnfavoriteTweet';
+const ACTIONS: Record<InterceptorCommand['kind'], XAction> = { unbookmark: 'DeleteBookmark', like: 'FavoriteTweet', unlike: 'UnfavoriteTweet' };
 
 const GRAPHQL = '/i/api/graphql/';
-/** X's id for "remove bookmark". The one X itself uses is preferred once it has been seen. */
-const DELETE_BOOKMARK_ID = 'Wlmlj2-xzyS1GN3a6cj-mQ';
+/** X's ids for these requests. The ones X itself uses are preferred once they have been seen. */
+const QUERY_IDS: Record<XAction, string> = { DeleteBookmark: 'Wlmlj2-xzyS1GN3a6cj-mQ', FavoriteTweet: 'lI07N6Otwv1PhnEgXILM7A', UnfavoriteTweet: 'ZYKSe-w7KEslx3JhSIk5LA' };
 /** Headers that belong to one particular request and must not be repeated. */
 const PER_REQUEST = new Set(['x-client-transaction-id', 'content-type', 'content-length']);
 
@@ -31,8 +34,8 @@ type Post = (message: InterceptorMessage) => void;
  * reports route changes. The page's own requests are never delayed, modified
  * or failed, whatever happens in here.
  *
- * It makes one kind of request of its own, and only when the user asks for it:
- * removing a bookmark on X. That request goes from this page to X exactly as
+ * It makes requests of its own only when the user asks for one: removing a
+ * bookmark on X, or liking and unliking a post. That request goes from this page to X exactly as
  * X's own button would send it; nothing about it leaves the page otherwise.
  */
 export function installInterceptor(win: Window & typeof globalThis, post: Post): void {
@@ -76,11 +79,11 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
   /** The headers X's app put on its latest API request (its session's own credentials for this page). */
   let apiHeaders: Record<string, string> | null = null;
   const building = new WeakMap<XMLHttpRequest, Record<string, string>>();
-  let deleteBookmarkId = DELETE_BOOKMARK_ID;
+  const queryIds = { ...QUERY_IDS };
 
   const noteUrl = (href: string) => {
-    const id = /\/graphql\/([\w-]+)\/DeleteBookmark/.exec(href)?.[1];
-    if (id) deleteBookmarkId = id;
+    const seen = /\/graphql\/([\w-]+)\/(DeleteBookmark|FavoriteTweet|UnfavoriteTweet)\b/.exec(href);
+    if (seen) queryIds[seen[2] as XAction] = seen[1]!;
   };
 
   proto.open = function (this: XMLHttpRequest, method: string, url: string | URL, ...rest: unknown[]) {
@@ -144,25 +147,26 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
   }
   win.addEventListener('popstate', reportRoute);
 
-  const unbookmark = async (tweetId: string): Promise<boolean> => {
+  const act = async (action: XAction, tweetId: string): Promise<boolean> => {
     if (!apiHeaders || !/^\d+$/.test(tweetId)) return false;
     const headers: Record<string, string> = { 'content-type': 'application/json' };
     for (const [name, value] of Object.entries(apiHeaders)) if (!PER_REQUEST.has(name)) headers[name] = value;
-    const url = `${GRAPHQL}${deleteBookmarkId}/DeleteBookmark`;
-    const requestBody = JSON.stringify({ variables: { tweet_id: tweetId }, queryId: deleteBookmarkId });
+    const queryId = queryIds[action];
+    const url = `${GRAPHQL}${queryId}/${action}`;
+    const requestBody = JSON.stringify({ variables: { tweet_id: tweetId }, queryId });
     const response = await originalFetch.call(win, url, { method: 'POST', credentials: 'include', headers, body: requestBody });
     const responseText = await response.text();
     const ok = response.ok && !responseText.includes('"errors"');
-    // Report it like any removal X's own button makes, so the archive hears about it.
-    if (ok) safePost({ source: 'raf-interceptor', kind: 'capture', operation: 'DeleteBookmark', status: response.status, url, requestBody, responseText });
+    // A removal is reported like any removal X's own button makes, so the archive hears about it.
+    if (ok && action === 'DeleteBookmark') safePost({ source: 'raf-interceptor', kind: 'capture', operation: 'DeleteBookmark', status: response.status, url, requestBody, responseText });
     return ok;
   };
 
   win.addEventListener('message', (event: MessageEvent) => {
     const data = event?.data as InterceptorCommand | undefined;
-    if (!data || data.source !== 'raf-command' || data.kind !== 'unbookmark' || typeof data.id !== 'string') return;
+    if (!data || data.source !== 'raf-command' || typeof data.id !== 'string' || !Object.hasOwn(ACTIONS, data.kind)) return;
     if (event.source !== undefined && event.source !== win) return;
-    unbookmark(String(data.tweetId))
+    act(ACTIONS[data.kind], String(data.tweetId))
       .catch(() => false)
       .then((ok) => safePost({ source: 'raf-interceptor', kind: 'result', id: data.id, ok }));
   });

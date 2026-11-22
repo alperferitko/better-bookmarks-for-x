@@ -137,5 +137,13 @@
   "share.heading": "Đã lưu từ người khác",
   "share.loading": "Đang tải bài đăng…",
   "share.missing": "Không thể tải {n} bài đăng. Có thể chúng đã bị xóa hoặc chuyển sang riêng tư.",
-  "share.invalid": "Không đọc được liên kết danh mục này."
+  "share.invalid": "Không đọc được liên kết danh mục này.",
+  "ui.sortingNote": "Việc này có thể mất một lúc. Bạn vẫn có thể tiếp tục dùng X.",
+  "ui.like": "Thích",
+  "ui.unlike": "Bỏ thích",
+  "ui.likeFailed": "X không chấp nhận lượt thích. Hãy thử lại từ chính bài đăng.",
+  "ui.more": "Thêm",
+  "ui.editCategory": "Sửa tên và biểu tượng",
+  "share.copyLink": "Sao chép liên kết chia sẻ",
+  "share.empty": "Danh mục này chưa có gì để chia sẻ."
 }

@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { AiError, type Classifier, readResults, SYSTEM, userMessage } from './prompt';
 
 const Answer = z.object({
-  results: z.array(z.object({ id: z.string(), tags: z.array(z.string()), category: z.string() })),
+  results: z.array(z.object({ id: z.string(), tags: z.array(z.string()), category: z.string(), emoji: z.string(), nsfw: z.boolean() })),
 });
 
 /** What Anthropic said was wrong, short enough to show. */

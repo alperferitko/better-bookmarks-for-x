@@ -137,5 +137,13 @@
   "share.heading": "Opgeslagen van anderen",
   "share.loading": "Posts laden…",
   "share.missing": "{n} posts konden niet worden geladen. Misschien zijn ze verwijderd of privé gemaakt.",
-  "share.invalid": "Deze categorielink kon niet worden gelezen."
+  "share.invalid": "Deze categorielink kon niet worden gelezen.",
+  "ui.sortingNote": "Dit kan even duren. Je kunt X gewoon blijven gebruiken.",
+  "ui.like": "Vind ik leuk",
+  "ui.unlike": "Vind ik leuk ongedaan maken",
+  "ui.likeFailed": "X heeft de like niet geaccepteerd. Probeer het opnieuw vanuit de post zelf.",
+  "ui.more": "Meer",
+  "ui.editCategory": "Naam en pictogram bewerken",
+  "share.copyLink": "Deellink kopiëren",
+  "share.empty": "Er is in deze categorie nog niets om te delen."
 }

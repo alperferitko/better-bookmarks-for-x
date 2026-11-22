@@ -182,6 +182,14 @@ export const setThread = (tweetId: string, thread: Tweet[]) => patch(tweetId, { 
 export const markRemovedOnX = (tweetId: string) => patch(tweetId, { removedOnX: true });
 export const setPinned = (id: string, pinned: boolean) => patch(id, { pinned });
 
+/** Records that the user liked a post here, or took the like back, and moves the count with it. */
+export async function setLiked(id: string, liked: boolean): Promise<void> {
+  const bookmark = await db.bookmarks.get(id);
+  if (!bookmark?.stats || Boolean(bookmark.stats.liked) === liked) return;
+  const { liked: _was, ...stats } = bookmark.stats;
+  await patch(id, { stats: { ...stats, likes: Math.max(0, stats.likes + (liked ? 1 : -1)), ...(liked ? { liked: true } : {}) } });
+}
+
 export async function setTagStatus(ids: string[], tagStatus: Bookmark['tagStatus']): Promise<void> {
   if (ids.length === 0) return;
   await db.bookmarks.where('id').anyOf(ids).modify({ tagStatus });
@@ -277,7 +285,8 @@ export async function deleteBookmark(id: string): Promise<void> {
 // --- categories -----------------------------------------------------------
 
 export async function listCategories(): Promise<Category[]> {
-  return (await db.categories.toArray()).sort((a, b) => a.order - b.order);
+  const last = (c: Category) => (c.name === 'NSFW' ? 1 : 0);
+  return (await db.categories.toArray()).sort((a, b) => last(a) - last(b) || a.order - b.order);
 }
 
 /** Creates a category, or returns the existing one with the same name. */

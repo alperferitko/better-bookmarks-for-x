@@ -137,5 +137,13 @@
   "share.heading": "Uloženo od ostatních",
   "share.loading": "Načítání příspěvků…",
   "share.missing": "{n} příspěvků se nepodařilo načíst. Možná byly smazány nebo skryty.",
-  "share.invalid": "Odkaz na kategorii se nepodařilo přečíst."
+  "share.invalid": "Odkaz na kategorii se nepodařilo přečíst.",
+  "ui.sortingNote": "Může to chvíli trvat. X můžeš dál používat.",
+  "ui.like": "To se mi líbí",
+  "ui.unlike": "Zrušit To se mi líbí",
+  "ui.likeFailed": "X To se mi líbí nepřijal. Zkus to znovu přímo u příspěvku.",
+  "ui.more": "Více",
+  "ui.editCategory": "Upravit název a ikonu",
+  "share.copyLink": "Kopírovat odkaz ke sdílení",
+  "share.empty": "V této kategorii zatím není nic ke sdílení."
 }

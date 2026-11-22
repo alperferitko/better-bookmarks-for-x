@@ -137,5 +137,13 @@
   "share.heading": "Von anderen gespeichert",
   "share.loading": "Beiträge werden geladen …",
   "share.missing": "{n} Beiträge konnten nicht geladen werden. Vielleicht wurden sie gelöscht oder auf privat gestellt.",
-  "share.invalid": "Dieser Kategorie-Link konnte nicht gelesen werden."
+  "share.invalid": "Dieser Kategorie-Link konnte nicht gelesen werden.",
+  "ui.sortingNote": "Das kann eine Weile dauern. Du kannst X weiter nutzen.",
+  "ui.like": "Gefällt mir",
+  "ui.unlike": "Gefällt mir zurücknehmen",
+  "ui.likeFailed": "X hat das Gefällt mir nicht akzeptiert. Versuche es direkt am Post noch einmal.",
+  "ui.more": "Mehr",
+  "ui.editCategory": "Name und Symbol bearbeiten",
+  "share.copyLink": "Link zum Teilen kopieren",
+  "share.empty": "In dieser Kategorie gibt es noch nichts zu teilen."
 }

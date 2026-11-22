@@ -137,5 +137,13 @@
   "share.heading": "Sparat från andra",
   "share.loading": "Hämtar inlägg…",
   "share.missing": "{n} inlägg kunde inte hämtas. De kan ha tagits bort eller gjorts privata.",
-  "share.invalid": "Länken till den här kategorin kunde inte läsas."
+  "share.invalid": "Länken till den här kategorin kunde inte läsas.",
+  "ui.sortingNote": "Det kan ta en stund. Du kan fortsätta använda X.",
+  "ui.like": "Gilla",
+  "ui.unlike": "Ta bort gilla",
+  "ui.likeFailed": "X godtog inte gillamarkeringen. Försök igen från själva inlägget.",
+  "ui.more": "Mer",
+  "ui.editCategory": "Redigera namn och ikon",
+  "share.copyLink": "Kopiera delningslänk",
+  "share.empty": "Det finns inget att dela i den här kategorin ännu."
 }

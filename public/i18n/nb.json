@@ -137,5 +137,13 @@
   "share.heading": "Lagret fra andre",
   "share.loading": "Laster innlegg …",
   "share.missing": "Kunne ikke laste {n} innlegg. De kan være slettet eller gjort private.",
-  "share.invalid": "Kunne ikke lese lenken til kategorien."
+  "share.invalid": "Kunne ikke lese lenken til kategorien.",
+  "ui.sortingNote": "Dette kan ta litt tid. Du kan fortsette å bruke X.",
+  "ui.like": "Lik",
+  "ui.unlike": "Angre lik",
+  "ui.likeFailed": "X godtok ikke liker-markeringen. Prøv igjen fra selve innlegget.",
+  "ui.more": "Mer",
+  "ui.editCategory": "Rediger navn og ikon",
+  "share.copyLink": "Kopier delingslenke",
+  "share.empty": "Det er ingenting å dele i denne kategorien ennå."
 }

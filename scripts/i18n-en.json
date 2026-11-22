@@ -137,5 +137,13 @@
   "share.heading": "Saved from others",
   "share.loading": "Loading posts…",
   "share.missing": "{n} posts could not be loaded. They may have been deleted or made private.",
-  "share.invalid": "This category link could not be read."
+  "share.invalid": "This category link could not be read.",
+  "ui.sortingNote": "This can take a while. You can keep using X.",
+  "ui.like": "Like",
+  "ui.unlike": "Undo like",
+  "ui.likeFailed": "X did not accept the like. Try again from the post itself.",
+  "ui.more": "More",
+  "ui.editCategory": "Edit name and icon",
+  "share.copyLink": "Copy share link",
+  "share.empty": "There is nothing in this category to share yet."
 }

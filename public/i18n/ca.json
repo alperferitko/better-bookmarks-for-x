@@ -137,5 +137,13 @@
   "share.heading": "Desades d'altres persones",
   "share.loading": "Carregant publicacions…",
   "share.missing": "No s'han pogut carregar {n} publicacions. Potser s'han eliminat o s'han fet privades.",
-  "share.invalid": "No s'ha pogut llegir l'enllaç d'aquesta categoria."
+  "share.invalid": "No s'ha pogut llegir l'enllaç d'aquesta categoria.",
+  "ui.sortingNote": "Pot trigar una estona. Pots continuar fent servir X.",
+  "ui.like": "M'agrada",
+  "ui.unlike": "Desfés el m'agrada",
+  "ui.likeFailed": "X no ha acceptat el m'agrada. Torna-ho a provar des de la publicació.",
+  "ui.more": "Més",
+  "ui.editCategory": "Edita el nom i la icona",
+  "share.copyLink": "Copia l'enllaç per compartir",
+  "share.empty": "Encara no hi ha res per compartir en aquesta categoria."
 }

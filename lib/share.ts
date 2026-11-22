@@ -96,7 +96,16 @@ export async function decodeShare(payload: string): Promise<SharedCategory | nul
   }
 }
 
-export const shareLink = (payload: string): string => `https://x.com/i/bookmarks${HASH}${payload}`;
+/** Where the extension itself opens a shared category. */
+export const X_BOOKMARKS = 'https://x.com/i/bookmarks';
+/**
+ * The project's own page for shared categories, which also greets people who
+ * do not have the extension yet (see site/c). It is not published yet; until
+ * it is, a link opens X directly.
+ */
+export const SHARE_PAGE: string | null = null;
+
+export const shareLink = (payload: string): string => `${SHARE_PAGE ?? X_BOOKMARKS}${HASH}${payload}`;
 
 export function payloadFromHash(hash: string): string | null {
   return hash.startsWith(HASH) && hash.length > HASH.length ? hash.slice(HASH.length) : null;

@@ -137,5 +137,13 @@
   "share.heading": "Salvate de la alții",
   "share.loading": "Se încarcă postările…",
   "share.missing": "{n} postări nu au putut fi încărcate. Este posibil să fi fost șterse sau făcute private.",
-  "share.invalid": "Linkul acestei categorii nu a putut fi citit."
+  "share.invalid": "Linkul acestei categorii nu a putut fi citit.",
+  "ui.sortingNote": "Poate dura puțin. Poți continua să folosești X.",
+  "ui.like": "Apreciază",
+  "ui.unlike": "Anulează aprecierea",
+  "ui.likeFailed": "X nu a acceptat aprecierea. Încearcă din nou chiar din postare.",
+  "ui.more": "Mai multe",
+  "ui.editCategory": "Editează numele și pictograma",
+  "share.copyLink": "Copiază linkul de partajare",
+  "share.empty": "Nu există încă nimic de partajat în această categorie."
 }

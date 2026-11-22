@@ -137,5 +137,13 @@
   "share.heading": "Disimpan dari orang lain",
   "share.loading": "Memuat postingan…",
   "share.missing": "{n} postingan tidak bisa dimuat. Mungkin sudah dihapus atau dibuat privat.",
-  "share.invalid": "Tautan kategori ini tidak bisa dibaca."
+  "share.invalid": "Tautan kategori ini tidak bisa dibaca.",
+  "ui.sortingNote": "Ini mungkin butuh waktu. Kamu tetap bisa memakai X.",
+  "ui.like": "Suka",
+  "ui.unlike": "Batalkan suka",
+  "ui.likeFailed": "X tidak menerima suka tersebut. Coba lagi dari postingannya langsung.",
+  "ui.more": "Lainnya",
+  "ui.editCategory": "Edit nama dan ikon",
+  "share.copyLink": "Salin tautan berbagi",
+  "share.empty": "Belum ada yang bisa dibagikan di kategori ini."
 }

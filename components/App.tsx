@@ -2,15 +2,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import type { RafApi } from '@/lib/api';
 import { call, onChanged, startTagging } from '@/lib/client';
 import { formatNumber, isRtl, t } from '@/lib/i18n';
-import type { Bookmark, Category, Columns } from '@/lib/types';
+import type { Bookmark, Category } from '@/lib/types';
 import { distribute, type Theme, type View, viewFilter, viewTitleKey } from '@/lib/ui/model';
 import { decodeShare, encodeShare, MAX_SHARED, payloadFromHash, SHARE_VIEW, type SavedShare, shareId, shareLink } from '@/lib/share';
-import { unbookmarkOnX } from '@/lib/x/command';
+import { likeOnX, unbookmarkOnX } from '@/lib/x/command';
 import { Card, type PostHandlers } from './Card';
 import { Coach, TOUR } from './Coach';
-import { CheckIcon, CloseIcon, EditIcon, GearIcon, ImageIcon, LinkIcon, Logo, ShareIcon } from './icons';
+import { BookmarkIcon, CloseIcon, EditIcon, FolderIcon, GearIcon, ImageIcon, LinkIcon, Logo, MoreIcon, ShareIcon, TrashIcon } from './icons';
 import { initAudio } from './Media';
 import { CategoryIcon, Popover } from './Popover';
+import { Settings } from './Settings';
 import { type Importer, Setup, type SetupStep } from './Setup';
 import { type OpenShare, SharedView } from './Shared';
 
@@ -58,11 +59,33 @@ const RETRY_MS = 45_000;
 /** Posts are drawn a screenful at a time, so a large archive costs no more than a small one. */
 const PAGE = 60;
 
-const LAYOUTS: { columns: Columns; key: 'ui.layout1' | 'ui.layout2' | 'ui.layout3' }[] = [
-  { columns: 1, key: 'ui.layout1' },
-  { columns: 2, key: 'ui.layout2' },
-  { columns: 3, key: 'ui.layout3' },
-];
+/** Counts up to a number one step at a time, so progress that arrives in batches still reads as steady work. */
+function useCountUp(target: number): number {
+  const [shown, setShown] = useState(target);
+  useEffect(() => {
+    if (shown === target) return;
+    if (shown > target) {
+      setShown(target);
+      return;
+    }
+    const timer = setTimeout(() => setShown((n) => Math.min(target, n + 1)), Math.max(30, Math.min(160, 1500 / (target - shown))));
+    return () => clearTimeout(timer);
+  }, [shown, target]);
+  return shown;
+}
+
+function Sorting({ done, total }: { done: number; total: number }) {
+  const shown = useCountUp(done);
+  return (
+    <div class="status sorting">
+      <span class="spinner" aria-hidden="true" />
+      <p>
+        {t('ui.sortingStatus', { done: formatNumber(shown), total: formatNumber(total) })}
+        <small>{t('ui.sortingNote')}</small>
+      </p>
+    </div>
+  );
+}
 
 const EMOJI = ['🎨', '🎬', '💻', '📱', '✍️', '📈', '💡', '🧠', '🤖', '🎵', '📚', '🛠️', '🚀', '💰', '📷', '🎮', '🧩', '📝', '⭐', '🔥', '❤️', '🌍', '🍳', '🏋️'];
 const ICON_SIZE = 64;
@@ -87,6 +110,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const [adding, setAdding] = useState('');
   const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
   const [setup, setSetup] = useState<{ step: SetupStep; first: boolean } | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const asked = useRef(false);
   /** Someone else's category, opened from a link or from the saved list. */
   const [share, setShare] = useState<OpenShare | null>(null);
@@ -167,6 +191,8 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const handlers = useMemo<PostHandlers>(
     () => ({
       onPin: (id, value) => run(call('setPinned', id, value)),
+      // The like is given on X itself first; the archive only remembers what X accepted.
+      onLike: (id, liked) => run(likeOnX(id, liked).then((ok) => (ok ? call('setLiked', id, liked) : setNotice(t('ui.likeFailed'))))),
       onCategory: (id, categoryId, on) => run(on ? call('addToCategory', [id], categoryId, 'manual') : call('removeFromCategory', [id], categoryId)),
       onCreateCategory: (id, name) => run(call('createCategory', name).then((category) => call('addToCategory', [id], category.id, 'manual'))),
       // Removing completely also takes the bookmark off X itself.
@@ -267,10 +293,6 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   }
 
   const { bookmarks, categories, counts, settings, progress } = data;
-  const open = (step: SetupStep, close: () => void) => () => {
-    close();
-    setSetup({ step, first: false });
-  };
   const titleKey = viewTitleKey(view);
   const title = titleKey ? t(titleKey) : (categories.find((c) => c.id === view)?.name ?? '');
   const pinned = bookmarks.filter((b) => b.pinned);
@@ -294,16 +316,18 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
     run(navigator.clipboard.writeText(bookmarks.map((b) => b.url).join('\n')).then(() => setNotice(t('ui.linksCopied', { n: formatNumber(bookmarks.length) }))));
 
   const mine = categories.find((c) => c.id === view);
-  /** Copies a link that carries this category: its name, its emoji, who made it and its posts. */
-  const shareCategory = () => {
-    if (!mine) return;
-    const ids = bookmarks.filter((b) => !b.incomplete).map((b) => b.id);
+  /** Copies a link that carries a category: its name, its emoji, who made it and its posts. */
+  const shareCategory = (category: Category) =>
     run(
-      encodeShare({ name: mine.name, ...(mine.icon ? { icon: mine.icon } : {}), ...(owner() ? { by: owner()! } : {}), ids })
-        .then((payload) => navigator.clipboard.writeText(shareLink(payload)))
-        .then(() => setNotice(ids.length > MAX_SHARED ? t('share.tooMany', { n: formatNumber(MAX_SHARED) }) : t('share.copied'))),
+      call('listBookmarks', { categoryId: category.id }).then(async (list) => {
+        const ids = list.filter((b) => !b.incomplete).map((b) => b.id);
+        if (ids.length === 0) return setNotice(t('share.empty'));
+        const by = owner();
+        const payload = await encodeShare({ name: category.name, ...(category.icon && !category.icon.startsWith('data:') ? { icon: category.icon } : {}), ...(by ? { by } : {}), ids });
+        await navigator.clipboard.writeText(shareLink(payload));
+        setNotice(ids.length > MAX_SHARED ? t('share.tooMany', { n: formatNumber(MAX_SHARED) }) : t('share.copied'));
+      }),
     );
-  };
 
   const finishEdit = (event?: Event) => {
     event?.preventDefault();
@@ -330,60 +354,22 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
       <nav class="panel" aria-label={t('ui.categories')}>
         <div class="panel-head">
           <h2>{t('app.name')}</h2>
-          <Popover label={t('ui.settings')} trigger={<GearIcon />} tip="settings">
-            {(close) => (
-              <>
-                <div class="menu-title">{t('ui.layout')}</div>
-                <div class="segmented" role="radiogroup" aria-label={t('ui.layout')}>
-                  {LAYOUTS.map(({ columns: value, key }) => (
-                    <button key={value} type="button" role="radio" aria-checked={settings.columns === value} onClick={() => run(call('setSettings', { columns: value }))}>
-                      {t(key)}
-                    </button>
-                  ))}
-                </div>
-                <p class="menu-note">{t('ui.layoutNote')}</p>
-                <div class="menu-sep" />
-                <button class="item" type="button" role="menuitemcheckbox" aria-checked={settings.quickToast} onClick={() => run(call('setSettings', { quickToast: !settings.quickToast }))}>
-                  <span class="item-label wrap">{t('ui.quickToast')}</span>
-                  <span class="box" data-on={settings.quickToast}>
-                    {settings.quickToast && <CheckIcon />}
-                  </span>
-                </button>
-                <div class="menu-sep" />
-                <button class="item" type="button" role="menuitem" onClick={open('intro', close)}>
-                  <span class="item-label wrap">{t('ui.importAll')}</span>
-                </button>
-                <button class="item" type="button" role="menuitem" onClick={open('ai', close)}>
-                  <span class="item-label wrap">{t('ui.aiSettings')}</span>
-                </button>
-                <button class="item" type="button" role="menuitem" onClick={open('privacy', close)}>
-                  <span class="item-label wrap">{t('ui.privacy')}</span>
-                </button>
-                <div class="menu-sep" />
-                <button
-                  class="item"
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    close();
-                    run(call('setSettings', { classicView: true }));
-                  }}
-                >
-                  <span class="item-label">
-                    {t('ui.classicView')}
-                    <small>{t('ui.classicNote')}</small>
-                  </span>
-                </button>
-              </>
-            )}
-          </Popover>
+          <button class="icon" type="button" aria-label={t('ui.settings')} title={t('ui.settings')} aria-haspopup="dialog" data-tip="settings" onClick={() => setSettingsOpen(true)}>
+            <GearIcon />
+          </button>
         </div>
         <button class="nav" type="button" aria-current={view === 'all'} onClick={() => select('all')}>
-          <span class="label">{t('ui.all')}</span>
+          <span class="cat-icon glyph" aria-hidden="true">
+            <BookmarkIcon />
+          </span>
+          <span class="name">{t('ui.all')}</span>
           <span class="count">{counts.all}</span>
         </button>
         <button class="nav" type="button" aria-current={view === 'inbox'} onClick={() => select('inbox')}>
-          <span class="label">{t('ui.inbox')}</span>
+          <span class="cat-icon glyph" aria-hidden="true">
+            <FolderIcon />
+          </span>
+          <span class="name">{t('ui.inbox')}</span>
           <span class="count">{counts.inbox}</span>
         </button>
 
@@ -443,22 +429,52 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
           ) : (
             <div class="row" key={category.id}>
               <button class="nav" type="button" aria-current={view === category.id} onClick={() => select(category.id)}>
-                <CategoryIcon icon={category.icon} />
-                <span class="label">{category.name}</span>
+                <CategoryIcon icon={category.icon} name={category.name} />
+                <span class="name">{category.name}</span>
                 <span class="count">{counts.byCategory[category.id] ?? 0}</span>
               </button>
-              <button class="mini" type="button" aria-label={`${t('ui.rename')}: ${category.name}`} title={`${t('ui.rename')} · ${t('ui.icon')}`} onClick={() => setEditing({ id: category.id, name: category.name })}>
-                <EditIcon />
-              </button>
-              <button
-                class="mini"
-                type="button"
-                aria-label={`${t('ui.delete')}: ${category.name}`}
-                title={t('ui.delete')}
-                onClick={() => window.confirm(t('ui.deleteCategoryConfirm')) && run(call('deleteCategory', category.id))}
-              >
-                <CloseIcon />
-              </button>
+              <Popover label={`${t('ui.more')}: ${category.name}`} trigger={<MoreIcon />} triggerClass="mini">
+                {(close) => (
+                  <>
+                    <button
+                      class="item"
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        close();
+                        setEditing({ id: category.id, name: category.name });
+                      }}
+                    >
+                      <EditIcon />
+                      <span class="item-label wrap">{t('ui.editCategory')}</span>
+                    </button>
+                    <button
+                      class="item"
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        close();
+                        shareCategory(category);
+                      }}
+                    >
+                      <LinkIcon />
+                      <span class="item-label wrap">{t('share.copyLink')}</span>
+                    </button>
+                    <button
+                      class="item danger"
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        close();
+                        if (window.confirm(t('ui.deleteCategoryConfirm'))) run(call('deleteCategory', category.id));
+                      }}
+                    >
+                      <TrashIcon />
+                      <span class="item-label wrap">{t('ui.delete')}</span>
+                    </button>
+                  </>
+                )}
+              </Popover>
             </div>
           ),
         )}
@@ -477,8 +493,8 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
         {data.shared.map((saved) => (
           <div class="row" key={saved.id}>
             <button class="nav" type="button" aria-current={view === SHARE_VIEW + saved.id} onClick={() => openShare({ id: saved.id, payload: saved.payload, category: saved })}>
-              <CategoryIcon icon={saved.icon} />
-              <span class="label">
+              <CategoryIcon icon={saved.icon} name={saved.name} />
+              <span class="name">
                 {saved.name}
                 {saved.by && <small> @{saved.by.handle}</small>}
               </span>
@@ -489,11 +505,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
             </button>
           </div>
         ))}
-        {sorting && (
-          <p class="status" aria-live="polite">
-            {t('ui.sortingStatus', { done: formatNumber(progress.done), total: formatNumber(progress.done + progress.pending) })}
-          </p>
-        )}
+        {sorting && <Sorting done={progress.done} total={progress.done + progress.pending} />}
         {settings.autoTag && settings.aiConnected && (settings.taggerError === 'auth' || settings.taggerError === 'other') && (
           <p class="status" role="alert">
             {t('ui.aiStopped')}{' '}
@@ -509,6 +521,17 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const tour = (
     <>
       {!settings.tourDone && setupDone && !setup && <Coach steps={TOUR} onDone={endTour} />}
+      {settingsOpen && !setup && (
+        <Settings
+          settings={settings}
+          onSet={(patch) => run(call('setSettings', patch))}
+          onStep={(step) => {
+            setSettingsOpen(false);
+            setSetup({ step, first: false });
+          }}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
       {dialog}
       {notice !== null && (
         <div class="toast" role="alert">
@@ -552,7 +575,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
               </button>
             )}
             {mine && tag === null && bookmarks.length > 0 && (
-              <button class="mini" type="button" aria-label={t('share.copy')} title={t('share.copy')} onClick={shareCategory}>
+              <button class="mini" type="button" aria-label={t('share.copy')} title={t('share.copy')} onClick={() => shareCategory(mine)}>
                 <ShareIcon />
               </button>
             )}

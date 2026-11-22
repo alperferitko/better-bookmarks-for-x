@@ -137,5 +137,13 @@
   "share.heading": "Zapisane od innych",
   "share.loading": "Wczytywanie postów…",
   "share.missing": "Nie udało się wczytać postów: {n}. Mogły zostać usunięte lub ustawione jako prywatne.",
-  "share.invalid": "Nie udało się odczytać linku do tej kategorii."
+  "share.invalid": "Nie udało się odczytać linku do tej kategorii.",
+  "ui.sortingNote": "To może chwilę potrwać. Możesz dalej korzystać z X.",
+  "ui.like": "Lubię to",
+  "ui.unlike": "Cofnij polubienie",
+  "ui.likeFailed": "X nie przyjął polubienia. Spróbuj ponownie z poziomu samego wpisu.",
+  "ui.more": "Więcej",
+  "ui.editCategory": "Edytuj nazwę i ikonę",
+  "share.copyLink": "Kopiuj link do udostępniania",
+  "share.empty": "W tej kategorii nie ma jeszcze nic do udostępnienia."
 }

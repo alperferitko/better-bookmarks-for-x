@@ -48,6 +48,11 @@ sonucudur:
 1. **Bir yer işaretini "tamamen kaldırmak".** Bunu seçtiğinde eklenti, X'in
    kendi yer işareti düğmesinin yapacağı gibi, kendi x.com sayfandan X'e o yer
    işaretini kaldırma isteği gönderir. Bu istek yalnızca X'e gider.
+
+   **Bir gönderiyi beğenmek ya da beğeniyi geri almak.** Gönderinin altındaki
+   kalbe bastığında da aynısı olur: eklenti X'in kendi beğeni düğmesine basar
+   ya da o düğmenin göndereceği isteği X'e gönderir. Bu istek yalnızca X'e
+   gider.
 2. **Açarsan, yapay zeka ile otomatik kategorilendirme.** Henüz düzenlenmemiş
    her yer işareti için şu bilgiler **doğrudan tarayıcından, seçtiğin yapay
    zeka servisine** (Anthropic, OpenAI, Google ya da kendi girdiğin bir adres)
@@ -55,6 +60,11 @@ sonucudur:
    kategorilerinin adları ve arayüz dilin. Servisin kendi hesabını tanıyabilmesi
    için isteğe API anahtarın eşlik eder. Başka hiçbir şey gönderilmez: X
    hesabın, diğer yer işareti bilgilerin ya da medya gönderilmez.
+
+   X'in kendisinin hassas (yetişkin) içerik olarak işaretlediği gönderiler
+   yapay zeka servisine **hiç gönderilmez**; bunlar tarayıcının içinde "NSFW"
+   adlı bir kategoriye konur. Yapay zeka servisi başka bir gönderiyi yetişkin
+   içerik olarak işaretlerse o da aynı kategoriye konur.
 
    Yapay zeka servisi, senin seçtiğin ve aranızda kendi sözleşmeniz bulunan
    üçüncü bir taraftır. Kendisine ulaşanı kendi koşulları ve gizlilik

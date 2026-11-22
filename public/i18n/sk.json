@@ -137,5 +137,13 @@
   "share.heading": "Uložené od iných",
   "share.loading": "Načítavanie príspevkov…",
   "share.missing": "Nepodarilo sa načítať príspevky: {n}. Možno boli odstránené alebo nastavené ako súkromné.",
-  "share.invalid": "Odkaz na túto kategóriu sa nepodarilo prečítať."
+  "share.invalid": "Odkaz na túto kategóriu sa nepodarilo prečítať.",
+  "ui.sortingNote": "Môže to chvíľu trvať. X môžeš ďalej používať.",
+  "ui.like": "Páči sa mi to",
+  "ui.unlike": "Zrušiť Páči sa mi to",
+  "ui.likeFailed": "X neprijal Páči sa mi to. Skús to znova priamo z príspevku.",
+  "ui.more": "Viac",
+  "ui.editCategory": "Upraviť názov a ikonu",
+  "share.copyLink": "Kopírovať odkaz na zdieľanie",
+  "share.empty": "V tejto kategórii zatiaľ nie je nič na zdieľanie."
 }

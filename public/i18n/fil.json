@@ -137,5 +137,13 @@
   "share.heading": "Mga na-save mula sa iba",
   "share.loading": "Nilo-load ang mga post…",
   "share.missing": "Hindi na-load ang {n} post. Maaaring natanggal o ginawang pribado ang mga ito.",
-  "share.invalid": "Hindi mabasa ang link ng kategoryang ito."
+  "share.invalid": "Hindi mabasa ang link ng kategoryang ito.",
+  "ui.sortingNote": "Maaaring tumagal ito nang kaunti. Puwede mong ipagpatuloy ang paggamit ng X.",
+  "ui.like": "Like",
+  "ui.unlike": "I-undo ang like",
+  "ui.likeFailed": "Hindi tinanggap ng X ang like. Subukan ulit mula sa mismong post.",
+  "ui.more": "Higit pa",
+  "ui.editCategory": "I-edit ang pangalan at icon",
+  "share.copyLink": "Kopyahin ang link sa pagbabahagi",
+  "share.empty": "Wala pang maibabahagi sa kategoryang ito."
 }

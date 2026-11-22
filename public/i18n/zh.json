@@ -137,5 +137,13 @@
   "share.heading": "保存自他人",
   "share.loading": "正在加载帖子…",
   "share.missing": "有 {n} 条帖子无法加载。它们可能已被删除或设为私密。",
-  "share.invalid": "无法读取此分类链接。"
+  "share.invalid": "无法读取此分类链接。",
+  "ui.sortingNote": "这可能需要一些时间，你可以继续使用 X。",
+  "ui.like": "喜欢",
+  "ui.unlike": "取消喜欢",
+  "ui.likeFailed": "X 未接受这次喜欢。请从帖子本身再试一次。",
+  "ui.more": "更多",
+  "ui.editCategory": "编辑名称和图标",
+  "share.copyLink": "复制分享链接",
+  "share.empty": "这个分类里还没有可分享的内容。"
 }
