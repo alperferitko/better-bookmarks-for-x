@@ -174,8 +174,13 @@ export function Card({ bookmark, categories, onTag, onSelectCategory, onOpen, re
   const stats = bookmark.stats;
 
   const open = (event: MouseEvent) => {
-    const target = event.target as Element | null;
-    if (target?.closest(INTERACTIVE)) return;
+    // The path as it was at the click: a button may already have swapped its icon (the sound
+    // button does), and the icon that was clicked is no longer inside the button.
+    const card = event.currentTarget as Element;
+    for (const node of event.composedPath()) {
+      if (node === card) break;
+      if (node instanceof Element && node.matches(INTERACTIVE)) return;
+    }
     // Selecting text is not a click on the post.
     const selection = (event.currentTarget as Element).getRootNode() as ShadowRoot | Document;
     if ('getSelection' in selection && String(selection.getSelection?.() ?? '') !== '') return;

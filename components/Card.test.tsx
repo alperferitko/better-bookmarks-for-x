@@ -219,6 +219,17 @@ describe('Card', () => {
     expect(root.querySelector('.note')).not.toBeNull();
   });
 
+  it('does not open the post when a button swaps the icon that was clicked', () => {
+    const onOpen = vi.fn();
+    const root = mount(bookmark(), { onOpen });
+    const pin = button(root, 'Pin to top')!;
+    const icon = pin.querySelector('svg')!;
+    // Like the sound button: its icon is replaced while the click is still on its way to the card.
+    pin.addEventListener('click', () => icon.remove());
+    icon.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true }));
+    expect(onOpen).not.toHaveBeenCalled();
+  });
+
   it('shows the quoted post and opens it in place', () => {
     const onOpen = vi.fn();
     const quoted = bookmark({ id: '2', url: 'https://x.com/other/status/2', text: 'quoted text' });
