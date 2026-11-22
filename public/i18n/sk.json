@@ -168,5 +168,9 @@
   "share.trashNote": "Odstránený odkaz okamžite prestane fungovať a 14 dní ho možno obnoviť. Potom sa jeho zoznam natrvalo vymaže.",
   "share.restore": "Obnoviť",
   "share.oldVersion": "Predchádzajúca verzia",
-  "share.daysLeft": "Dní do trvalého vymazania: {n}"
+  "share.daysLeft": "Dní do trvalého vymazania: {n}",
+  "ui.copyLinksAsk": "Skopírovať sem odkazy na všetkých {n} príspevkov, každý na samostatný riadok?",
+  "ui.wideView": "Využite prázdne miesto vľavo: na tejto stránke presuňte ponuku X k okraju",
+  "ui.wideOffer": "Vľavo od ponuky X je voľné miesto. Presunúť ponuku k okraju, aby mali vaše záložky viac priestoru? Všetky tlačidlá X naďalej fungujú.",
+  "ui.wideOn": "Presunúť"
 }

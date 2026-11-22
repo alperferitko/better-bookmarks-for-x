@@ -168,5 +168,9 @@
   "share.trashNote": "Ein entfernter Link funktioniert sofort nicht mehr und kann 14 Tage lang wiederhergestellt werden. Danach wird seine Liste endgültig gelöscht.",
   "share.restore": "Wiederherstellen",
   "share.oldVersion": "Frühere Version",
-  "share.daysLeft": "Endgültig gelöscht in {n} Tagen"
+  "share.daysLeft": "Endgültig gelöscht in {n} Tagen",
+  "ui.copyLinksAsk": "Die Links aller {n} Posts hier kopieren, einen pro Zeile?",
+  "ui.wideView": "Den freien Platz links nutzen: das Menü von X auf dieser Seite an den Rand verschieben",
+  "ui.wideOffer": "Links neben dem Menü von X ist Platz frei. Das Menü an den Rand verschieben, damit deine Lesezeichen mehr Raum haben? Alle X-Schaltflächen funktionieren weiter.",
+  "ui.wideOn": "Verschieben"
 }

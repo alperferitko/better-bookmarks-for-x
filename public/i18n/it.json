@@ -168,5 +168,9 @@
   "share.trashNote": "Un link rimosso smette di funzionare subito e può essere ripristinato per 14 giorni. Dopodiché la sua lista viene eliminata per sempre.",
   "share.restore": "Ripristina",
   "share.oldVersion": "Versione precedente",
-  "share.daysLeft": "Giorni all'eliminazione definitiva: {n}"
+  "share.daysLeft": "Giorni all'eliminazione definitiva: {n}",
+  "ui.copyLinksAsk": "Copiare qui i link di tutti i {n} post, uno per riga?",
+  "ui.wideView": "Sfrutta lo spazio vuoto a sinistra: sposta il menu di X sul bordo in questa pagina",
+  "ui.wideOffer": "C’è spazio libero a sinistra del menu di X. Spostare il menu sul bordo per dare più spazio ai tuoi segnalibri? Tutti i pulsanti di X continuano a funzionare.",
+  "ui.wideOn": "Sposta"
 }

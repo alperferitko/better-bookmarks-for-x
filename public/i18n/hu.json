@@ -168,5 +168,9 @@
   "share.trashNote": "Az eltávolított link azonnal megszűnik működni, és 14 napig visszaállítható. Ezután a listája véglegesen törlődik.",
   "share.restore": "Visszaállítás",
   "share.oldVersion": "Korábbi változat",
-  "share.daysLeft": "Végleges törlésig hátralévő napok: {n}"
+  "share.daysLeft": "Végleges törlésig hátralévő napok: {n}",
+  "ui.copyLinksAsk": "Átmásolod ide mind a(z) {n} bejegyzés linkjét, soronként egyet?",
+  "ui.wideView": "Használd ki a bal oldali üres helyet: told az X menüjét a szélére ezen az oldalon",
+  "ui.wideOffer": "Az X menüjétől balra üres hely van. Áthelyezed a menüt a szélére, hogy a könyvjelzőid több helyet kapjanak? Az X összes gombja továbbra is működik.",
+  "ui.wideOn": "Áthelyezés"
 }

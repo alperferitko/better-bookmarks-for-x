@@ -168,5 +168,9 @@
   "share.trashNote": "Usunięty link przestaje działać od razu i można go przywrócić przez 14 dni. Potem jego lista zostanie usunięta na stałe.",
   "share.restore": "Przywróć",
   "share.oldVersion": "Wcześniejsza wersja",
-  "share.daysLeft": "Dni do trwałego usunięcia: {n}"
+  "share.daysLeft": "Dni do trwałego usunięcia: {n}",
+  "ui.copyLinksAsk": "Skopiować tutaj linki do wszystkich {n} postów, po jednym w wierszu?",
+  "ui.wideView": "Wykorzystaj puste miejsce po lewej: na tej stronie przesuń menu X do krawędzi",
+  "ui.wideOffer": "Po lewej stronie menu X jest wolne miejsce. Przesunąć menu do krawędzi, aby zakładki miały więcej miejsca? Wszystkie przyciski X nadal działają.",
+  "ui.wideOn": "Przesuń"
 }

@@ -20,6 +20,10 @@ export type Settings = {
   columns: Columns;
   /** The first-visit tips were shown. */
   tourDone: boolean;
+  /** X's menu moves to the window's edge on the bookmarks page, so the view gets the empty space beside it. */
+  wideView: boolean;
+  /** The user was asked once whether to do that. */
+  wideOffered: boolean;
   /** The sound level and mute state the user last chose on a video. */
   volume: number;
   muted: boolean;
@@ -47,6 +51,8 @@ export const DEFAULT_SETTINGS: Settings = {
   classicView: false,
   columns: 2,
   tourDone: false,
+  wideView: false,
+  wideOffered: false,
   volume: 1,
   muted: false,
   dismissedSuggestions: [],

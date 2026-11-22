@@ -168,5 +168,9 @@
   "share.trashNote": "Un lien supprimé cesse de fonctionner immédiatement et peut être restauré pendant 14 jours. Ensuite, sa liste est supprimée définitivement.",
   "share.restore": "Restaurer",
   "share.oldVersion": "Version précédente",
-  "share.daysLeft": "Jours avant suppression définitive : {n}"
+  "share.daysLeft": "Jours avant suppression définitive : {n}",
+  "ui.copyLinksAsk": "Copier ici les liens des {n} posts, un par ligne ?",
+  "ui.wideView": "Profiter de l’espace vide à gauche : déplacer le menu de X vers le bord sur cette page",
+  "ui.wideOffer": "Il y a de la place libre à gauche du menu de X. Déplacer le menu vers le bord pour donner plus d’espace à vos favoris ? Tous les boutons de X continuent de fonctionner.",
+  "ui.wideOn": "Déplacer"
 }

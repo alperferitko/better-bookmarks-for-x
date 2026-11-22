@@ -168,5 +168,9 @@
   "share.trashNote": "移除的連結會立即失效，14 天內可以還原。之後它的清單會被永久刪除。",
   "share.restore": "還原",
   "share.oldVersion": "較早的版本",
-  "share.daysLeft": "{n} 天後永久刪除"
+  "share.daysLeft": "{n} 天後永久刪除",
+  "ui.copyLinksAsk": "要把全部 {n} 則貼文的連結複製到這裡，每行一個嗎？",
+  "ui.wideView": "利用左側的空白：在此頁面將 X 的選單移到邊緣",
+  "ui.wideOffer": "X 選單的左側有空白空間。要把選單移到邊緣，讓你的書籤有更多空間嗎？X 的所有按鈕都能照常使用。",
+  "ui.wideOn": "移過去"
 }

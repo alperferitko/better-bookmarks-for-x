@@ -168,5 +168,9 @@
   "share.trashNote": "Un enlace quitado deja de funcionar al instante y se puede restaurar durante 14 días. Después, su lista se elimina para siempre.",
   "share.restore": "Restaurar",
   "share.oldVersion": "Versión anterior",
-  "share.daysLeft": "Días hasta la eliminación definitiva: {n}"
+  "share.daysLeft": "Días hasta la eliminación definitiva: {n}",
+  "ui.copyLinksAsk": "¿Copiar aquí los enlaces de las {n} publicaciones, uno por línea?",
+  "ui.wideView": "Aprovecha el espacio libre de la izquierda: mueve el menú de X al borde en esta página",
+  "ui.wideOffer": "Hay espacio libre a la izquierda del menú de X. ¿Quieres mover el menú al borde para dar más espacio a tus marcadores? Todos los botones de X siguen funcionando.",
+  "ui.wideOn": "Moverlo"
 }

@@ -11,6 +11,10 @@ import type { InterceptorMessage } from '@/lib/x/interceptor';
 
 const HOST_ID = 'raf-host';
 const LOCK_ID = 'raf-scroll-lock';
+const WIDE_ID = 'raf-wide';
+const WIDE_MARK = 'data-raf-wide';
+/** Less empty room than this beside X's menu is not worth moving it for. */
+const WIDE_MIN = 120;
 const ANCHOR = '[data-testid="primaryColumn"]';
 const SIDEBAR = '[data-testid="sidebarColumn"]';
 const WAIT_FOR_PAGE_MS = 15_000;
@@ -33,6 +37,8 @@ export default defineContentScript({
     let hidden = false;
     let waiting: MutationObserver | null = null;
     let resize: ResizeObserver | null = null;
+    /** The user chose to have X's menu at the window's edge on this page. */
+    let wide = false;
     const native = createNativeButtons(styles);
 
     /** Who is signed in, read from X's own menu: a shared category is signed with it. */
@@ -93,9 +99,64 @@ export default defineContentScript({
       document.head.append(style);
     };
 
+    /**
+     * X's menu, the part that stays in place while the page scrolls. Only moved
+     * by a transform, so every button in it is where it looks and keeps working,
+     * and X's own menus and dialogs still open next to them.
+     */
+    const xMenu = (): HTMLElement | null => {
+      const banner = document.querySelector('header[role="banner"]');
+      if (!banner) return null;
+      for (const el of banner.querySelectorAll<HTMLElement>(':scope > div, :scope > div > div, :scope > div > div > div')) {
+        if (getComputedStyle(el).position === 'fixed') return el;
+      }
+      return null;
+    };
+    /** Where X's menu starts and ends without our move. */
+    const menuAt = (menu: HTMLElement) => {
+      const rect = menu.getBoundingClientRect();
+      const moved = Number(menu.dataset.rafShift ?? 0);
+      return { left: rect.left + moved, right: rect.right + moved };
+    };
+    const canWiden = () => {
+      const menu = xMenu();
+      return Boolean(menu && menuAt(menu).left >= WIDE_MIN);
+    };
+    /** Moves X's menu to the edge and gives back where it now ends; null when it stays where X put it. */
+    const widen = (on: boolean): number | null => {
+      const menu = on ? xMenu() : null;
+      for (const el of document.querySelectorAll<HTMLElement>(`[${WIDE_MARK}]`)) {
+        if (el === menu) continue;
+        el.removeAttribute(WIDE_MARK);
+        delete el.dataset.rafShift;
+      }
+      const shift = menu ? Math.round(menuAt(menu).left) : 0;
+      if (!menu || shift < WIDE_MIN) {
+        document.getElementById(WIDE_ID)?.remove();
+        if (menu) {
+          menu.removeAttribute(WIDE_MARK);
+          delete menu.dataset.rafShift;
+        }
+        return null;
+      }
+      const natural = menuAt(menu);
+      menu.setAttribute(WIDE_MARK, '');
+      menu.dataset.rafShift = String(shift);
+      let style = document.getElementById(WIDE_ID);
+      if (!style) {
+        style = document.createElement('style');
+        style.id = WIDE_ID;
+        document.head.append(style);
+      }
+      // In a style sheet rather than on the element, where X's own updates could undo it.
+      style.textContent = `[${WIDE_MARK}]{transform:translateX(-${shift}px)!important}`;
+      return Math.round(natural.right - shift);
+    };
+
     const place = () => {
       if (!host) return;
       lockPageScroll(mode === 'full' && !hidden);
+      const menuEnd = widen(wide && mode === 'full' && !hidden);
       host.style.visibility = hidden ? 'hidden' : 'visible';
       host.style.pointerEvents = hidden ? 'none' : 'auto';
       // While hidden the size is left alone, so the view keeps its scroll position.
@@ -107,7 +168,7 @@ export default defineContentScript({
       };
       if (mode === 'full') {
         // Cover X's list and right column, from the list's left edge to the window's.
-        set(`top:0;bottom:0;right:0;left:${Math.round(column.left)}px;z-index:2;`);
+        set(`top:0;bottom:0;right:0;left:${menuEnd ?? Math.round(column.left)}px;z-index:2;`);
       } else if (mode === 'panel') {
         // X's own list stays; only its right column is replaced by our panel.
         const sidebar = document.querySelector(SIDEBAR)?.getBoundingClientRect();
@@ -137,6 +198,7 @@ export default defineContentScript({
       native.stop();
       importer.stop();
       lockPageScroll(false);
+      widen(false);
       hidden = false;
       if (host) {
         render(null, host.shadowRoot!);
@@ -195,6 +257,11 @@ export default defineContentScript({
             language={language}
             importer={importer}
             owner={owner}
+            onWide={(next) => {
+              wide = next;
+              place();
+            }}
+            canWiden={canWiden}
           />,
           root,
         );

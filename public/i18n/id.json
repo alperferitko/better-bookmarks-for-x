@@ -168,5 +168,9 @@
   "share.trashNote": "Tautan yang dihapus langsung berhenti berfungsi dan bisa dipulihkan selama 14 hari. Setelah itu daftarnya dihapus permanen.",
   "share.restore": "Pulihkan",
   "share.oldVersion": "Versi sebelumnya",
-  "share.daysLeft": "Hari hingga dihapus permanen: {n}"
+  "share.daysLeft": "Hari hingga dihapus permanen: {n}",
+  "ui.copyLinksAsk": "Salin tautan semua {n} postingan ke sini, satu per baris?",
+  "ui.wideView": "Manfaatkan ruang kosong di kiri: pindahkan menu X ke tepi di halaman ini",
+  "ui.wideOffer": "Ada ruang kosong di kiri menu X. Pindahkan menu ke tepi agar penanda Anda punya lebih banyak ruang? Semua tombol X tetap berfungsi.",
+  "ui.wideOn": "Pindahkan"
 }

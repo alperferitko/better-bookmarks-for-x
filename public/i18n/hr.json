@@ -168,5 +168,9 @@
   "share.trashNote": "Uklonjena poveznica odmah prestaje raditi i može se vratiti 14 dana. Nakon toga njezin se popis trajno briše.",
   "share.restore": "Vrati",
   "share.oldVersion": "Prethodna verzija",
-  "share.daysLeft": "Dana do trajnog brisanja: {n}"
+  "share.daysLeft": "Dana do trajnog brisanja: {n}",
+  "ui.copyLinksAsk": "Kopirati ovdje poveznice svih {n} objava, jednu po retku?",
+  "ui.wideView": "Iskoristi prazan prostor slijeva: premjesti izbornik X-a do ruba na ovoj stranici",
+  "ui.wideOffer": "Lijevo od izbornika X-a ima praznog prostora. Premjestiti izbornik do ruba da tvoje oznake dobiju više mjesta? Svi gumbi X-a i dalje rade.",
+  "ui.wideOn": "Premjesti"
 }

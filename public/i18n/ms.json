@@ -168,5 +168,9 @@
   "share.trashNote": "Pautan yang dialih keluar berhenti berfungsi serta-merta dan boleh dipulihkan selama 14 hari. Selepas itu senarainya dipadam secara kekal.",
   "share.restore": "Pulihkan",
   "share.oldVersion": "Versi terdahulu",
-  "share.daysLeft": "Hari sebelum dipadam secara kekal: {n}"
+  "share.daysLeft": "Hari sebelum dipadam secara kekal: {n}",
+  "ui.copyLinksAsk": "Salin pautan kesemua {n} siaran ke sini, satu setiap baris?",
+  "ui.wideView": "Gunakan ruang kosong di kiri: alihkan menu X ke tepi pada halaman ini",
+  "ui.wideOffer": "Terdapat ruang kosong di sebelah kiri menu X. Alihkan menu ke tepi supaya penanda buku anda mendapat lebih banyak ruang? Semua butang X terus berfungsi.",
+  "ui.wideOn": "Alihkan"
 }

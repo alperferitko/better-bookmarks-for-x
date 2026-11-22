@@ -168,5 +168,9 @@
   "share.trashNote": "Een verwijderde link werkt meteen niet meer en kan 14 dagen worden hersteld. Daarna wordt de lijst definitief gewist.",
   "share.restore": "Herstellen",
   "share.oldVersion": "Eerdere versie",
-  "share.daysLeft": "Definitief gewist over {n} dagen"
+  "share.daysLeft": "Definitief gewist over {n} dagen",
+  "ui.copyLinksAsk": "De links van alle {n} posts hier kopiëren, één per regel?",
+  "ui.wideView": "Gebruik de lege ruimte links: verplaats het menu van X op deze pagina naar de rand",
+  "ui.wideOffer": "Links van het menu van X is ruimte over. Het menu naar de rand verplaatsen, zodat je bladwijzers meer ruimte krijgen? Alle knoppen van X blijven werken.",
+  "ui.wideOn": "Verplaatsen"
 }

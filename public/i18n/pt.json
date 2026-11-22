@@ -168,5 +168,9 @@
   "share.trashNote": "Um link removido para de funcionar na hora e pode ser restaurado por 14 dias. Depois disso, a lista dele é excluída para sempre.",
   "share.restore": "Restaurar",
   "share.oldVersion": "Versão anterior",
-  "share.daysLeft": "Dias até a exclusão definitiva: {n}"
+  "share.daysLeft": "Dias até a exclusão definitiva: {n}",
+  "ui.copyLinksAsk": "Copiar aqui os links de todos os {n} posts, um por linha?",
+  "ui.wideView": "Aproveite o espaço vazio à esquerda: mova o menu do X para a borda nesta página",
+  "ui.wideOffer": "Há espaço vazio à esquerda do menu do X. Mover o menu para a borda para dar mais espaço aos seus itens salvos? Todos os botões do X continuam funcionando.",
+  "ui.wideOn": "Mover"
 }

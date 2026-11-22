@@ -52,6 +52,10 @@ type Props = {
   importer: Importer;
   /** The signed-in user's handle and name as X shows them, to sign a shared category with. */
   owner: () => { handle: string; name: string } | null;
+  /** Moves X's menu to the window's edge, or back. */
+  onWide: (wide: boolean) => void;
+  /** Whether there is enough empty room left of X's menu for that to be worth offering. */
+  canWiden: () => boolean;
 };
 
 /** Sorting is retried by itself after these, but not after a rejected key or a wrong model name. */
@@ -102,7 +106,7 @@ async function pictureToIcon(file: File): Promise<string> {
   return canvas.toDataURL('image/webp', 0.85);
 }
 
-export function App({ theme, onMode, onOpen, onNative, account, language, importer, owner }: Props) {
+export function App({ theme, onMode, onOpen, onNative, account, language, importer, owner, onWide, canWiden }: Props) {
   const [view, setView] = useState<View>('all');
   const [tag, setTag] = useState<string | null>(null);
   const [data, setData] = useState<Data | null>(null);
@@ -253,6 +257,8 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
     onNative(data && mode === 'panel' ? { bookmarks: data.byId, categories: data.categories, theme, handlers } : null);
   }, [data, mode, theme, handlers, onNative]);
   useEffect(() => () => onNative(null), [onNative]);
+  const wide = data?.settings.wideView ?? false;
+  useEffect(() => onWide(wide), [wide, onWide]);
 
   // A category that was deleted elsewhere cannot stay selected.
   useEffect(() => {
@@ -266,6 +272,14 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   }, [notice]);
 
   const endTour = useCallback(() => run(call('setSettings', { tourDone: true })), [run]);
+
+  // Once, after the first tips: offer the empty room left of X's menu. Nothing moves without a yes.
+  const offerWide = data !== null && mode === 'full' && data.settings.tourDone && !data.settings.wideView && !data.settings.wideOffered;
+  useEffect(() => {
+    if (!offerWide || !canWiden()) return;
+    run(call('setSettings', { wideOffered: true }));
+    tell(t('ui.wideOffer'), { label: t('ui.wideOn'), run: () => run(call('setSettings', { wideView: true })) });
+  }, [offerWide, canWiden, run, tell]);
 
   // The first visit with an account starts with one question: bring everything in?
   const setupDone = data && account ? data.settings.setupDone.includes(account) : true;
@@ -349,9 +363,14 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
     run(call('createCategory', name));
   };
 
-  /** Puts the address of every post in this view on the clipboard, one per line. */
-  const copyLinks = () =>
-    run(navigator.clipboard.writeText(bookmarks.map((b) => b.url).join('\n')).then(() => setNotice(t('ui.linksCopied', { n: formatNumber(bookmarks.length) }))));
+  /** Puts the address of every post in this view on the clipboard, one per line, after asking: it can be hundreds. */
+  const copyLinks = () => {
+    const urls = bookmarks.map((b) => b.url);
+    tell(t('ui.copyLinksAsk', { n: formatNumber(urls.length) }), {
+      label: t('share.copyNow'),
+      run: () => run(navigator.clipboard.writeText(urls.join('\n')).then(() => setNotice(t('ui.linksCopied', { n: formatNumber(urls.length) })))),
+    });
+  };
 
   const mine = categories.find((c) => c.id === view);
   /** Copies a link that carries a category: its name, its emoji, who made it and its posts. */

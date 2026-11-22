@@ -168,5 +168,9 @@
   "share.trashNote": "Unha ligazón quitada deixa de funcionar ao instante e pódese restaurar durante 14 días. Despois, a súa lista bórrase para sempre.",
   "share.restore": "Restaurar",
   "share.oldVersion": "Versión anterior",
-  "share.daysLeft": "Días ata o borrado definitivo: {n}"
+  "share.daysLeft": "Días ata o borrado definitivo: {n}",
+  "ui.copyLinksAsk": "Copiar aquí as ligazóns das {n} publicacións, unha por liña?",
+  "ui.wideView": "Aproveita o espazo baleiro da esquerda: move o menú de X ao bordo nesta páxina",
+  "ui.wideOffer": "Hai espazo baleiro á esquerda do menú de X. Queres mover o menú ao bordo para dar máis espazo aos teus marcadores? Todos os botóns de X seguen funcionando.",
+  "ui.wideOn": "Movelo"
 }

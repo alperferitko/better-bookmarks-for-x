@@ -18,7 +18,7 @@ const LAYOUTS: { columns: Columns; key: 'ui.layout1' | 'ui.layout2' | 'ui.layout
 
 type Props = {
   settings: Settings;
-  onSet: (patch: Partial<Pick<Settings, 'columns' | 'quickToast' | 'classicView'>>) => void;
+  onSet: (patch: Partial<Pick<Settings, 'columns' | 'quickToast' | 'classicView' | 'wideView'>>) => void;
   /** Opens one of the longer screens: import, AI, privacy. */
   onStep: (step: SetupStep) => void;
   onClose: () => void;
@@ -70,6 +70,12 @@ export function Settings({ settings, onSet, onStep, onClose, links, onRemoveLink
               <span class="item-label wrap">{t('ui.quickToast')}</span>
               <span class="box" data-on={settings.quickToast}>
                 {settings.quickToast && <CheckIcon />}
+              </span>
+            </button>
+            <button class="item" type="button" role="switch" aria-checked={settings.wideView} onClick={() => onSet({ wideView: !settings.wideView })}>
+              <span class="item-label wrap">{t('ui.wideView')}</span>
+              <span class="box" data-on={settings.wideView}>
+                {settings.wideView && <CheckIcon />}
               </span>
             </button>
             {step('intro', t('ui.importAll'))}

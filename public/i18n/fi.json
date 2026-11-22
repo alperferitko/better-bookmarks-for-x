@@ -168,5 +168,9 @@
   "share.trashNote": "Poistettu linkki lakkaa toimimasta heti, ja sen voi palauttaa 14 päivän ajan. Sen jälkeen sen lista poistetaan lopullisesti.",
   "share.restore": "Palauta",
   "share.oldVersion": "Aiempi versio",
-  "share.daysLeft": "Päiviä lopulliseen poistoon: {n}"
+  "share.daysLeft": "Päiviä lopulliseen poistoon: {n}",
+  "ui.copyLinksAsk": "Kopioidaanko kaikkien {n} julkaisun linkit tähän, yksi riville?",
+  "ui.wideView": "Käytä vasemman reunan tyhjää tilaa: siirrä X:n valikko reunaan tällä sivulla",
+  "ui.wideOffer": "X:n valikon vasemmalla puolella on tyhjää tilaa. Siirretäänkö valikko reunaan, jotta kirjanmerkeillesi jää enemmän tilaa? Kaikki X:n painikkeet toimivat edelleen.",
+  "ui.wideOn": "Siirrä"
 }

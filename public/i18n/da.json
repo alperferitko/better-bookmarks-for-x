@@ -168,5 +168,9 @@
   "share.trashNote": "Et fjernet link holder op med at virke med det samme og kan gendannes i 14 dage. Derefter slettes dets liste for altid.",
   "share.restore": "Gendan",
   "share.oldVersion": "Tidligere version",
-  "share.daysLeft": "Dage til endelig sletning: {n}"
+  "share.daysLeft": "Dage til endelig sletning: {n}",
+  "ui.copyLinksAsk": "Vil du kopiere linkene til alle {n} opslag hertil, ét pr. linje?",
+  "ui.wideView": "Brug den tomme plads til venstre: flyt X’s menu ud til kanten på denne side",
+  "ui.wideOffer": "Der er tom plads til venstre for X’s menu. Vil du flytte menuen ud til kanten, så dine bogmærker får mere plads? Alle X-knapper virker stadig.",
+  "ui.wideOn": "Flyt den"
 }

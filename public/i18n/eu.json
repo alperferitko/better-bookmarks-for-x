@@ -168,5 +168,9 @@
   "share.trashNote": "Kendutako esteka batek berehala uzten dio funtzionatzeari, eta 14 egunez berrezar daiteke. Ondoren, bere zerrenda betiko ezabatzen da.",
   "share.restore": "Berrezarri",
   "share.oldVersion": "Aurreko bertsioa",
-  "share.daysLeft": "Betiko ezabatu arteko egunak: {n}"
+  "share.daysLeft": "Betiko ezabatu arteko egunak: {n}",
+  "ui.copyLinksAsk": "{n} argitalpenen estekak hemen kopiatu, bana lerro bakoitzeko?",
+  "ui.wideView": "Erabili ezkerreko toki hutsa: eraman X-ren menua ertzera orri honetan",
+  "ui.wideOffer": "X-ren menuaren ezkerrean toki librea dago. Menua ertzera eraman nahi duzu, zure laster-markek toki gehiago izan dezaten? X-ren botoi guztiek funtzionatzen dute lehen bezala.",
+  "ui.wideOn": "Eraman"
 }

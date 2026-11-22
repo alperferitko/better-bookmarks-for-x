@@ -168,5 +168,9 @@
   "share.trashNote": "Stopann nasc bainte ag obair láithreach agus is féidir é a athchóiriú ar feadh 14 lá. Ina dhiaidh sin, scriostar a liosta go buan.",
   "share.restore": "Athchóirigh",
   "share.oldVersion": "Leagan roimhe seo",
-  "share.daysLeft": "Lá go dtí scriosadh buan: {n}"
+  "share.daysLeft": "Lá go dtí scriosadh buan: {n}",
+  "ui.copyLinksAsk": "Cóipeáil nascanna na {n} bpóstanna go léir anseo, ceann amháin ar gach líne?",
+  "ui.wideView": "Úsáid an spás folamh ar chlé: bog roghchlár X go dtí an imeall ar an leathanach seo",
+  "ui.wideOffer": "Tá spás folamh ar chlé de roghchlár X. Bog an roghchlár go dtí an imeall le níos mó spáis a thabhairt do do leabharmharcanna? Leanann gach cnaipe X de bheith ag obair.",
+  "ui.wideOn": "Bog é"
 }

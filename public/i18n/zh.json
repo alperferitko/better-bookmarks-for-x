@@ -168,5 +168,9 @@
   "share.trashNote": "移除的链接会立即失效，14 天内可以恢复。之后它的列表会被永久删除。",
   "share.restore": "恢复",
   "share.oldVersion": "较早的版本",
-  "share.daysLeft": "{n} 天后永久删除"
+  "share.daysLeft": "{n} 天后永久删除",
+  "ui.copyLinksAsk": "要把全部 {n} 条帖子的链接复制到这里，每行一个吗？",
+  "ui.wideView": "利用左侧的空白：在此页面将 X 的菜单移到边缘",
+  "ui.wideOffer": "X 菜单左侧有空白空间。要把菜单移到边缘，让你的书签有更多空间吗？X 的所有按钮都能照常使用。",
+  "ui.wideOn": "移过去"
 }

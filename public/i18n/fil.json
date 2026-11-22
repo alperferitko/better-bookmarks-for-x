@@ -168,5 +168,9 @@
   "share.trashNote": "Agad titigil sa paggana ang naalis na link at maibabalik ito sa loob ng 14 na araw. Pagkatapos nito, permanenteng made-delete ang listahan nito.",
   "share.restore": "Ibalik",
   "share.oldVersion": "Naunang bersyon",
-  "share.daysLeft": "Araw bago tuluyang ma-delete: {n}"
+  "share.daysLeft": "Araw bago tuluyang ma-delete: {n}",
+  "ui.copyLinksAsk": "Kopyahin dito ang mga link ng lahat ng {n} post, isa kada linya?",
+  "ui.wideView": "Gamitin ang bakanteng espasyo sa kaliwa: ilipat ang menu ng X sa gilid sa page na ito",
+  "ui.wideOffer": "May bakanteng espasyo sa kaliwa ng menu ng X. Ilipat ang menu sa gilid para mas lumuwag ang mga bookmark mo? Gagana pa rin ang lahat ng button ng X.",
+  "ui.wideOn": "Ilipat"
 }
