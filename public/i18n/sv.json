@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Vill du kopiera länkarna till alla {n} inlägg hit, en per rad?",
   "ui.wideView": "Använd det tomma utrymmet till vänster: flytta X:s meny ut till kanten på den här sidan",
   "ui.wideOffer": "Det finns tomt utrymme till vänster om X:s meny. Vill du flytta menyn ut till kanten så att dina bokmärken får mer plats? Alla knappar i X fungerar som förut.",
-  "ui.wideOn": "Flytta den"
+  "ui.wideOn": "Flytta den",
+  "ui.saveSettings": "Spara och stäng",
+  "ui.savedAsYouGo": "Varje ändring sparas direkt."
 }

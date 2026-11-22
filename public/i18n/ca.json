@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Vols copiar aquí els enllaços de les {n} publicacions, un per línia?",
   "ui.wideView": "Aprofita l’espai buit de l’esquerra: mou el menú de X a la vora en aquesta pàgina",
   "ui.wideOffer": "Hi ha espai buit a l’esquerra del menú de X. Vols moure el menú a la vora perquè els teus marcadors tinguin més espai? Tots els botons de X continuen funcionant.",
-  "ui.wideOn": "Mou-lo"
+  "ui.wideOn": "Mou-lo",
+  "ui.saveSettings": "Desa i tanca",
+  "ui.savedAsYouGo": "Cada canvi es desa en el moment de fer-lo."
 }

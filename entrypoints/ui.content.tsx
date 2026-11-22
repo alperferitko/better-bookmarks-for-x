@@ -14,7 +14,7 @@ const LOCK_ID = 'raf-scroll-lock';
 const WIDE_ID = 'raf-wide';
 const WIDE_MARK = 'data-raf-wide';
 /** Less empty room than this beside X's menu is not worth moving it for. */
-const WIDE_MIN = 120;
+const WIDE_MIN = 16;
 const ANCHOR = '[data-testid="primaryColumn"]';
 const SIDEBAR = '[data-testid="sidebarColumn"]';
 const WAIT_FOR_PAGE_MS = 15_000;
@@ -107,8 +107,17 @@ export default defineContentScript({
     const xMenu = (): HTMLElement | null => {
       const banner = document.querySelector('header[role="banner"]');
       if (!banner) return null;
-      for (const el of banner.querySelectorAll<HTMLElement>(':scope > div, :scope > div > div, :scope > div > div > div')) {
-        if (getComputedStyle(el).position === 'fixed') return el;
+      // The outermost fixed box under the banner, looked for level by level.
+      let level: Element[] = [banner];
+      for (let depth = 0; depth < 6 && level.length > 0; depth++) {
+        const next: Element[] = [];
+        for (const parent of level) {
+          for (const child of parent.children) {
+            if (child instanceof HTMLElement && getComputedStyle(child).position === 'fixed') return child;
+            next.push(child);
+          }
+        }
+        level = next.slice(0, 200);
       }
       return null;
     };
@@ -130,6 +139,7 @@ export default defineContentScript({
         el.removeAttribute(WIDE_MARK);
         delete el.dataset.rafShift;
       }
+      if (on && !menu) console.warn('[raf] could not find X\'s menu to move it');
       const shift = menu ? Math.round(menuAt(menu).left) : 0;
       if (!menu || shift < WIDE_MIN) {
         document.getElementById(WIDE_ID)?.remove();

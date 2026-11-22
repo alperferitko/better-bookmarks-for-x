@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Copiar aqui os links de todos os {n} posts, um por linha?",
   "ui.wideView": "Aproveite o espaço vazio à esquerda: mova o menu do X para a borda nesta página",
   "ui.wideOffer": "Há espaço vazio à esquerda do menu do X. Mover o menu para a borda para dar mais espaço aos seus itens salvos? Todos os botões do X continuam funcionando.",
-  "ui.wideOn": "Mover"
+  "ui.wideOn": "Mover",
+  "ui.saveSettings": "Salvar e fechar",
+  "ui.savedAsYouGo": "Cada alteração é salva no mesmo instante."
 }

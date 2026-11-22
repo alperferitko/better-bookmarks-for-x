@@ -341,6 +341,9 @@ select.field { appearance: none; background: var(--bg); cursor: pointer; }
 .links .mini svg { width: 18px; height: 18px; }
 .links em { margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px; background: var(--card); color: var(--sub); font-size: 12px; font-style: normal; font-weight: 400; }
 .links .pill { flex: none; }
+.settings-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.settings-foot .note { margin: 0; }
+.settings-foot .pill { flex: none; }
 .toast-action { flex: none; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); color: #fff; font-weight: 700; }
 .toast-action:hover { background: rgba(255, 255, 255, 0.32); }
 .link { color: var(--accent); }

@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Skopiować tutaj linki do wszystkich {n} postów, po jednym w wierszu?",
   "ui.wideView": "Wykorzystaj puste miejsce po lewej: na tej stronie przesuń menu X do krawędzi",
   "ui.wideOffer": "Po lewej stronie menu X jest wolne miejsce. Przesunąć menu do krawędzi, aby zakładki miały więcej miejsca? Wszystkie przyciski X nadal działają.",
-  "ui.wideOn": "Przesuń"
+  "ui.wideOn": "Przesuń",
+  "ui.saveSettings": "Zapisz i zamknij",
+  "ui.savedAsYouGo": "Każda zmiana jest zapisywana od razu."
 }

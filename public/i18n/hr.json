@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Kopirati ovdje poveznice svih {n} objava, jednu po retku?",
   "ui.wideView": "Iskoristi prazan prostor slijeva: premjesti izbornik X-a do ruba na ovoj stranici",
   "ui.wideOffer": "Lijevo od izbornika X-a ima praznog prostora. Premjestiti izbornik do ruba da tvoje oznake dobiju više mjesta? Svi gumbi X-a i dalje rade.",
-  "ui.wideOn": "Premjesti"
+  "ui.wideOn": "Premjesti",
+  "ui.saveSettings": "Spremi i zatvori",
+  "ui.savedAsYouGo": "Svaka se promjena sprema odmah."
 }

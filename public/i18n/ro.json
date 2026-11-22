@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Copiez aici linkurile tuturor celor {n} postări, câte unul pe rând?",
   "ui.wideView": "Folosește spațiul gol din stânga: mută meniul X la margine pe această pagină",
   "ui.wideOffer": "Este spațiu liber în stânga meniului X. Muți meniul la margine ca marcajele tale să aibă mai mult loc? Toate butoanele X continuă să funcționeze.",
-  "ui.wideOn": "Mută"
+  "ui.wideOn": "Mută",
+  "ui.saveSettings": "Salvează și închide",
+  "ui.savedAsYouGo": "Fiecare modificare este salvată imediat."
 }

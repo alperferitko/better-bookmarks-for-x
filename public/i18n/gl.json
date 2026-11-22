@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Copiar aquí as ligazóns das {n} publicacións, unha por liña?",
   "ui.wideView": "Aproveita o espazo baleiro da esquerda: move o menú de X ao bordo nesta páxina",
   "ui.wideOffer": "Hai espazo baleiro á esquerda do menú de X. Queres mover o menú ao bordo para dar máis espazo aos teus marcadores? Todos os botóns de X seguen funcionando.",
-  "ui.wideOn": "Movelo"
+  "ui.wideOn": "Movelo",
+  "ui.saveSettings": "Gardar e pechar",
+  "ui.savedAsYouGo": "Cada cambio gárdase no momento en que o fas."
 }

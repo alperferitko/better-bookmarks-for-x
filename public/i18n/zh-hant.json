@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "要把全部 {n} 則貼文的連結複製到這裡，每行一個嗎？",
   "ui.wideView": "利用左側的空白：在此頁面將 X 的選單移到邊緣",
   "ui.wideOffer": "X 選單的左側有空白空間。要把選單移到邊緣，讓你的書籤有更多空間嗎？X 的所有按鈕都能照常使用。",
-  "ui.wideOn": "移過去"
+  "ui.wideOn": "移過去",
+  "ui.saveSettings": "儲存並關閉",
+  "ui.savedAsYouGo": "每項變更都會立即儲存。"
 }

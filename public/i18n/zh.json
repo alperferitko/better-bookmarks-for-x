@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "要把全部 {n} 条帖子的链接复制到这里，每行一个吗？",
   "ui.wideView": "利用左侧的空白：在此页面将 X 的菜单移到边缘",
   "ui.wideOffer": "X 菜单左侧有空白空间。要把菜单移到边缘，让你的书签有更多空间吗？X 的所有按钮都能照常使用。",
-  "ui.wideOn": "移过去"
+  "ui.wideOn": "移过去",
+  "ui.saveSettings": "保存并关闭",
+  "ui.savedAsYouGo": "每项更改都会立即保存。"
 }

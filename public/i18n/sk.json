@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Skopírovať sem odkazy na všetkých {n} príspevkov, každý na samostatný riadok?",
   "ui.wideView": "Využite prázdne miesto vľavo: na tejto stránke presuňte ponuku X k okraju",
   "ui.wideOffer": "Vľavo od ponuky X je voľné miesto. Presunúť ponuku k okraju, aby mali vaše záložky viac priestoru? Všetky tlačidlá X naďalej fungujú.",
-  "ui.wideOn": "Presunúť"
+  "ui.wideOn": "Presunúť",
+  "ui.saveSettings": "Uložiť a zavrieť",
+  "ui.savedAsYouGo": "Každá zmena sa uloží okamžite."
 }

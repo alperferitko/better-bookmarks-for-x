@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Salin tautan semua {n} postingan ke sini, satu per baris?",
   "ui.wideView": "Manfaatkan ruang kosong di kiri: pindahkan menu X ke tepi di halaman ini",
   "ui.wideOffer": "Ada ruang kosong di kiri menu X. Pindahkan menu ke tepi agar penanda Anda punya lebih banyak ruang? Semua tombol X tetap berfungsi.",
-  "ui.wideOn": "Pindahkan"
+  "ui.wideOn": "Pindahkan",
+  "ui.saveSettings": "Simpan dan tutup",
+  "ui.savedAsYouGo": "Setiap perubahan langsung tersimpan."
 }

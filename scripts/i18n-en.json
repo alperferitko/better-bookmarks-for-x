@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Copy the links of all {n} posts here, one per line?",
   "ui.wideView": "Use the empty room on the left: move X's menu to the edge on this page",
   "ui.wideOffer": "There is empty room left of X's menu. Move the menu to the edge to give your bookmarks more space? Every X button keeps working.",
-  "ui.wideOn": "Move it"
+  "ui.wideOn": "Move it",
+  "ui.saveSettings": "Save and close",
+  "ui.savedAsYouGo": "Every change is saved the moment you make it."
 }

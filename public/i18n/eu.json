@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "{n} argitalpenen estekak hemen kopiatu, bana lerro bakoitzeko?",
   "ui.wideView": "Erabili ezkerreko toki hutsa: eraman X-ren menua ertzera orri honetan",
   "ui.wideOffer": "X-ren menuaren ezkerrean toki librea dago. Menua ertzera eraman nahi duzu, zure laster-markek toki gehiago izan dezaten? X-ren botoi guztiek funtzionatzen dute lehen bezala.",
-  "ui.wideOn": "Eraman"
+  "ui.wideOn": "Eraman",
+  "ui.saveSettings": "Gorde eta itxi",
+  "ui.savedAsYouGo": "Aldaketa bakoitza egin bezain laster gordetzen da."
 }

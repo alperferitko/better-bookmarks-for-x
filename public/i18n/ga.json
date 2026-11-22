@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Cóipeáil nascanna na {n} bpóstanna go léir anseo, ceann amháin ar gach líne?",
   "ui.wideView": "Úsáid an spás folamh ar chlé: bog roghchlár X go dtí an imeall ar an leathanach seo",
   "ui.wideOffer": "Tá spás folamh ar chlé de roghchlár X. Bog an roghchlár go dtí an imeall le níos mó spáis a thabhairt do do leabharmharcanna? Leanann gach cnaipe X de bheith ag obair.",
-  "ui.wideOn": "Bog é"
+  "ui.wideOn": "Bog é",
+  "ui.saveSettings": "Sábháil agus dún",
+  "ui.savedAsYouGo": "Sábháiltear gach athrú ar an toirt."
 }

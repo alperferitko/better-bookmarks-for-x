@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Sao chép liên kết của cả {n} bài đăng vào đây, mỗi dòng một liên kết?",
   "ui.wideView": "Tận dụng khoảng trống bên trái: chuyển menu của X sát lề trên trang này",
   "ui.wideOffer": "Bên trái menu của X còn trống. Chuyển menu sát lề để dấu trang của bạn có thêm chỗ? Mọi nút của X vẫn hoạt động bình thường.",
-  "ui.wideOn": "Chuyển"
+  "ui.wideOn": "Chuyển",
+  "ui.saveSettings": "Lưu và đóng",
+  "ui.savedAsYouGo": "Mọi thay đổi được lưu ngay khi bạn thực hiện."
 }

@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Copiare qui i link di tutti i {n} post, uno per riga?",
   "ui.wideView": "Sfrutta lo spazio vuoto a sinistra: sposta il menu di X sul bordo in questa pagina",
   "ui.wideOffer": "C’è spazio libero a sinistra del menu di X. Spostare il menu sul bordo per dare più spazio ai tuoi segnalibri? Tutti i pulsanti di X continuano a funzionare.",
-  "ui.wideOn": "Sposta"
+  "ui.wideOn": "Sposta",
+  "ui.saveSettings": "Salva e chiudi",
+  "ui.savedAsYouGo": "Ogni modifica viene salvata subito."
 }

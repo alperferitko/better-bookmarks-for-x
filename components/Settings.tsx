@@ -136,6 +136,12 @@ export function Settings({ settings, onSet, onStep, onClose, links, onRemoveLink
               </ul>
             </>
           )}
+          <div class="settings-foot">
+            <p class="note">{t('ui.savedAsYouGo')}</p>
+            <button class="pill" type="button" onClick={onClose}>
+              {t('ui.saveSettings')}
+            </button>
+          </div>
         </div>
       </div>
     </div>

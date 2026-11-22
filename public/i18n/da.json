@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Vil du kopiere linkene til alle {n} opslag hertil, ét pr. linje?",
   "ui.wideView": "Brug den tomme plads til venstre: flyt X’s menu ud til kanten på denne side",
   "ui.wideOffer": "Der er tom plads til venstre for X’s menu. Vil du flytte menuen ud til kanten, så dine bogmærker får mere plads? Alle X-knapper virker stadig.",
-  "ui.wideOn": "Flyt den"
+  "ui.wideOn": "Flyt den",
+  "ui.saveSettings": "Gem og luk",
+  "ui.savedAsYouGo": "Hver ændring gemmes med det samme."
 }

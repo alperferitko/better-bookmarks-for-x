@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "¿Copiar aquí los enlaces de las {n} publicaciones, uno por línea?",
   "ui.wideView": "Aprovecha el espacio libre de la izquierda: mueve el menú de X al borde en esta página",
   "ui.wideOffer": "Hay espacio libre a la izquierda del menú de X. ¿Quieres mover el menú al borde para dar más espacio a tus marcadores? Todos los botones de X siguen funcionando.",
-  "ui.wideOn": "Moverlo"
+  "ui.wideOn": "Moverlo",
+  "ui.saveSettings": "Guardar y cerrar",
+  "ui.savedAsYouGo": "Cada cambio se guarda al instante."
 }

@@ -172,5 +172,7 @@
   "ui.copyLinksAsk": "Copier ici les liens des {n} posts, un par ligne ?",
   "ui.wideView": "Profiter de l’espace vide à gauche : déplacer le menu de X vers le bord sur cette page",
   "ui.wideOffer": "Il y a de la place libre à gauche du menu de X. Déplacer le menu vers le bord pour donner plus d’espace à vos favoris ? Tous les boutons de X continuent de fonctionner.",
-  "ui.wideOn": "Déplacer"
+  "ui.wideOn": "Déplacer",
+  "ui.saveSettings": "Enregistrer et fermer",
+  "ui.savedAsYouGo": "Chaque modification est enregistrée immédiatement."
 }
