@@ -19,6 +19,8 @@ const ANCHOR = '[data-testid="primaryColumn"]';
 const SIDEBAR = '[data-testid="sidebarColumn"]';
 const WAIT_FOR_PAGE_MS = 15_000;
 const PANEL_WIDTH = 350;
+/** X's pages for writing a post, a reply or a quote. */
+const isComposePath = (path: string) => path.startsWith('/intent/') || path.startsWith('/compose/');
 
 // The bookmark view. Loaded into a tab only when the user opens their bookmarks
 // on X (see bridge.content.ts), then shown and hidden as they move around.
@@ -37,6 +39,8 @@ export default defineContentScript({
     let hidden = false;
     let waiting: MutationObserver | null = null;
     let resize: ResizeObserver | null = null;
+    /** Where the user was when they opened X's composer from the view. */
+    let composeFrom: string | null = null;
     /** The user chose to have X's menu at the window's edge on this page. */
     let wide = false;
     const native = createNativeButtons(styles);
@@ -225,16 +229,9 @@ export default defineContentScript({
       let target: string;
       try {
         const parsed = new URL(url, window.location.origin);
-        // Writing a reply or a quote: X's composer in a small window, so the bookmarks stay where they are.
-        if (parsed.pathname.startsWith('/intent/')) {
-          const width = 600;
-          const height = 650;
-          const left = Math.round(window.screenX + (window.outerWidth - width) / 2);
-          const top = Math.round(window.screenY + (window.outerHeight - height) / 3);
-          window.open(parsed.href, 'raf-compose', `popup,width=${width},height=${height},left=${left},top=${top}`);
-          return;
-        }
         target = parsed.pathname + parsed.search;
+        // Writing a reply or a quote: X's composer opens over the page, and the bookmarks come back after it.
+        if (isComposePath(parsed.pathname)) composeFrom = path;
       } catch {
         return;
       }
@@ -289,9 +286,19 @@ export default defineContentScript({
 
     const sync = () => {
       if (host && !host.isConnected) unmount(); // X replaced the part of the page we were in
+      // X's composer, opened from here, was sent or closed: X then shows Home, but the user came from their bookmarks.
+      if (composeFrom && !isComposePath(path)) {
+        const back = composeFrom;
+        composeFrom = null;
+        if (path === '/home' || path === '/') {
+          window.history.replaceState({}, '', back);
+          window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+          path = back;
+        }
+      }
       if (!isBookmarksPath(path)) {
-        // A post opened from the bookmarks: keep the view as it is until the user comes back.
-        if (host && isPostPath(path)) return setHidden(true);
+        // A post or the composer opened from the bookmarks: keep the view as it is until the user comes back.
+        if (host && (isPostPath(path) || isComposePath(path))) return setHidden(true);
         return unmount();
       }
       const column = document.querySelector(ANCHOR);
