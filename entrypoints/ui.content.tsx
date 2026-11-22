@@ -39,8 +39,8 @@ export default defineContentScript({
     let hidden = false;
     let waiting: MutationObserver | null = null;
     let resize: ResizeObserver | null = null;
-    /** Where the user was when they opened X's composer from the view. */
-    let composeFrom: string | null = null;
+    /** The bookmarks page the user left to see a post, a quote or X's composer, while they are away. */
+    let openedFrom: string | null = null;
     /** The user chose to have X's menu at the window's edge on this page. */
     let wide = false;
     const native = createNativeButtons(styles);
@@ -230,8 +230,8 @@ export default defineContentScript({
       try {
         const parsed = new URL(url, window.location.origin);
         target = parsed.pathname + parsed.search;
-        // Writing a reply or a quote: X's composer opens over the page, and the bookmarks come back after it.
-        if (isComposePath(parsed.pathname)) composeFrom = path;
+        // A post, a quoted post or X's composer: the bookmarks come back after it.
+        if (isBookmarksPath(path)) openedFrom = path;
       } catch {
         return;
       }
@@ -286,10 +286,11 @@ export default defineContentScript({
 
     const sync = () => {
       if (host && !host.isConnected) unmount(); // X replaced the part of the page we were in
-      // X's composer, opened from here, was sent or closed: X then shows Home, but the user came from their bookmarks.
-      if (composeFrom && !isComposePath(path)) {
-        const back = composeFrom;
-        composeFrom = null;
+      // X's back arrow on a post, and its composer once sent or closed, go to Home when X did not open
+      // the page itself. The user came from their bookmarks, so that is where they go back to.
+      if (openedFrom && !isPostPath(path) && !isComposePath(path)) {
+        const back = openedFrom;
+        openedFrom = null;
         if (path === '/home' || path === '/') {
           window.history.replaceState({}, '', back);
           window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
