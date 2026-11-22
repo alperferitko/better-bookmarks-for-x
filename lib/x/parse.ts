@@ -1,4 +1,4 @@
-import { pickVideo } from './video';
+import { pickVideos } from './video';
 import type { Media, Tweet, XFolder } from '../types';
 
 /**
@@ -75,8 +75,7 @@ function toMedia(raw: unknown): Media | null {
   };
   if (media.type !== 'photo') {
     const variants: Json[] = Array.isArray(raw.video_info?.variants) ? raw.video_info.variants.filter(isObject) : [];
-    const url = pickVideo(variants);
-    if (url) media.videoUrl = url;
+    Object.assign(media, pickVideos(variants));
     const duration = Number(raw.video_info?.duration_millis);
     if (duration > 0) media.durationMs = duration;
   }

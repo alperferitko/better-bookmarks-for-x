@@ -79,6 +79,24 @@ export function VideoPlayer({ media }: { media: Media }) {
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState((media.durationMs ?? 0) / 1000);
   const seen = useSeen(ref);
+  /** On the full screen the sharper copy plays; it keeps playing after, as it is already loaded. */
+  const [sharp, setSharp] = useState(false);
+  /** Where to carry on once the sharper copy has loaded. */
+  const resume = useRef<{ at: number; playing: boolean } | null>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || !media.videoUrlHd) return;
+    const onFull = () => {
+      const root = video.getRootNode() as Document | ShadowRoot;
+      if (root.fullscreenElement !== video && document.fullscreenElement !== video) return;
+      if (sharp) return;
+      resume.current = { at: video.currentTime, playing: !video.paused };
+      setSharp(true);
+    };
+    video.addEventListener('fullscreenchange', onFull);
+    return () => video.removeEventListener('fullscreenchange', onFull);
+  }, [media.videoUrlHd, sharp]);
 
   const silent = mode !== 'engaged' || sound.muted;
   useEffect(() => {
@@ -129,7 +147,7 @@ export function VideoPlayer({ media }: { media: Media }) {
     >
       <video
         ref={ref}
-        src={media.videoUrl}
+        src={sharp && media.videoUrlHd ? media.videoUrlHd : media.videoUrl}
         poster={media.previewUrl}
         preload={seen ? 'auto' : 'none'}
         playsInline
@@ -142,7 +160,15 @@ export function VideoPlayer({ media }: { media: Media }) {
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => Number.isFinite(e.currentTarget.duration) && setDuration(e.currentTarget.duration)}
+        onLoadedMetadata={(e) => {
+          const video = e.currentTarget;
+          if (Number.isFinite(video.duration)) setDuration(video.duration);
+          const from = resume.current;
+          if (!from) return;
+          resume.current = null;
+          video.currentTime = from.at;
+          if (from.playing) play();
+        }}
       />
       {mode === 'idle' && (
         <button class="bigplay" type="button" aria-label={t('ui.play')} onClick={engage}>

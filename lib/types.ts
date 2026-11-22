@@ -2,6 +2,8 @@ export type Media = {
   type: 'photo' | 'video' | 'gif';
   previewUrl: string;
   videoUrl?: string;
+  /** A sharper copy (up to 1080p) for full screen, when X has one. */
+  videoUrlHd?: string;
   width: number;
   height: number;
   durationMs?: number;
