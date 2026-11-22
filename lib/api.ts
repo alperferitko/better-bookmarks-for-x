@@ -88,7 +88,10 @@ export const api = {
     }
     return {
       enabled: settings.quickToast,
-      categories: categories.map((c) => (thumbs.has(c.id) ? { ...c, thumb: thumbs.get(c.id)! } : c)),
+      // The one used or made last first: that is usually where the next post goes too.
+      categories: categories
+        .map((c) => (thumbs.has(c.id) ? { ...c, thumb: thumbs.get(c.id)! } : c))
+        .sort((a, b) => (b.usedAt ?? b.createdAt) - (a.usedAt ?? a.createdAt)),
       categoryIds: all.find((b) => b.id === tweetId)?.categoryIds ?? [],
     };
   },

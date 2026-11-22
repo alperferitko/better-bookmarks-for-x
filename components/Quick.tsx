@@ -89,7 +89,7 @@ export function Quick({ tweetId, theme, categories: given, initial, onClose }: P
     if (!name) return;
     void call('createCategory', name)
       .then((category) => {
-        setCategories((list) => (list.some((c) => c.id === category.id) ? list : [...list, category]));
+        setCategories((list) => [category, ...list.filter((c) => c.id !== category.id)]);
         setChosen((list) => (list.includes(category.id) ? list : [...list, category.id]));
         return call('assignCategory', tweetId, category.id);
       })

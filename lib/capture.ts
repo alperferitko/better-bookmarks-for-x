@@ -83,6 +83,7 @@ export async function handleCapture(event: CaptureEvent): Promise<{ added: strin
 
     case 'assign':
       if (!(await categoryExists(event.categoryId))) return { added: [] };
+      await db.categories.update(event.categoryId, { usedAt: Date.now() });
       if (await db.bookmarks.get(event.tweetId)) await addToCategory([event.tweetId], event.categoryId, 'manual');
       else {
         const pending = await readPending();

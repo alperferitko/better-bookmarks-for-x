@@ -112,6 +112,8 @@ describe('handleCapture', () => {
     await upsertBookmarks([tweet('a')], { position: 'top' });
     await handleCapture({ kind: 'assign', tweetId: 'a', categoryId: cat.id });
     expect(await get('a')).toMatchObject({ categoryIds: [cat.id], categorySource: 'manual' });
+    // Remembered, so the small window lists this category first next time.
+    expect((await listCategories()).find((c) => c.id === cat.id)!.usedAt).toBeGreaterThan(0);
   });
 
   it('applies a quick category choice that arrives before the bookmark itself', async () => {

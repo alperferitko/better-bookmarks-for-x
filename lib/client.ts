@@ -17,7 +17,11 @@ export const currentAccount = (): string | null => accountFromCookie(document.co
 
 /** Asks the background to tag and file the posts that are still waiting. */
 export function startTagging(): void {
-  void browser.runtime.sendMessage({ type: TAG_TYPE, account: currentAccount() }).catch(() => {});
+  try {
+    void browser.runtime.sendMessage({ type: TAG_TYPE, account: currentAccount() }).catch(() => {});
+  } catch {
+    // The extension was reloaded; this copy of the page's script is no longer connected.
+  }
 }
 
 export type Change = TableName | 'settings';
@@ -31,6 +35,10 @@ export function onChanged(listener: (changes: Change[]) => void): () => void {
   };
   browser.runtime.onMessage.addListener(onMessage);
   return () => {
-    browser.runtime.onMessage.removeListener(onMessage);
+    try {
+      browser.runtime.onMessage.removeListener(onMessage);
+    } catch {
+      // Already disconnected.
+    }
   };
 }

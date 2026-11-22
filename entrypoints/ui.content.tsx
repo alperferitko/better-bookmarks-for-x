@@ -225,6 +225,15 @@ export default defineContentScript({
       let target: string;
       try {
         const parsed = new URL(url, window.location.origin);
+        // Writing a reply or a quote: X's composer in a small window, so the bookmarks stay where they are.
+        if (parsed.pathname.startsWith('/intent/')) {
+          const width = 600;
+          const height = 650;
+          const left = Math.round(window.screenX + (window.outerWidth - width) / 2);
+          const top = Math.round(window.screenY + (window.outerHeight - height) / 3);
+          window.open(parsed.href, 'raf-compose', `popup,width=${width},height=${height},left=${left},top=${top}`);
+          return;
+        }
         target = parsed.pathname + parsed.search;
       } catch {
         return;

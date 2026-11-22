@@ -147,8 +147,8 @@ svg { flex: none; }
 .seek:hover::-webkit-slider-thumb, .seek:focus-visible::-webkit-slider-thumb { opacity: 1; }
 
 /* --- the row under a post --- */
-.foot { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 0 8px; margin: 0 -8px -4px; min-height: 36px; cursor: default; }
-.stats { display: flex; flex: 0 1 auto; align-items: center; gap: 4px 16px; min-width: 0; min-height: 28px; padding-left: 8px; color: var(--sub); font-size: 13px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; margin: 0 -8px -4px; min-height: 36px; cursor: default; }
+.stats { display: flex; flex: 0 0 auto; flex-wrap: wrap; align-items: center; gap: 4px 16px; max-width: 100%; min-height: 28px; padding-left: 8px; color: var(--sub); font-size: 13px; }
 .stat { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .stat.act { margin: 0 -6px; padding: 4px 6px; border-radius: 999px; color: inherit; cursor: pointer; }
 .stats .pop .stat.act:hover { color: var(--reposted); background: color-mix(in srgb, var(--reposted) 12%, transparent); }
@@ -161,9 +161,7 @@ svg { flex: none; }
 .stat[data-on="reposted"] { color: var(--reposted); }
 .actions { display: flex; flex: none; align-items: center; margin-left: auto; }
 /* A narrow card keeps the one line by giving up room, then the view count. */
-@container (max-width: 360px) { .stats { gap: 4px 10px; } .actions .icon { min-width: 32px; padding: 0 7px; } }
-@container (max-width: 310px) { .stat.views { display: none; } }
-@container (max-width: 250px) { .stats { gap: 4px 6px; } .actions .icon { min-width: 28px; padding: 0 5px; } }
+@container (max-width: 360px) { .stats { gap: 4px 12px; } }
 
 
 .icon { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 36px; height: 36px; padding: 0 9px; border-radius: 999px; color: var(--sub); }

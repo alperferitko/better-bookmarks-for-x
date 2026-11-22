@@ -93,8 +93,11 @@ export function VideoPlayer({ media }: { media: Media }) {
         ref.current.muted = true;
         play();
       }}
-      onMouseLeave={() => {
+      onMouseLeave={(event) => {
         if (mode !== 'preview') return;
+        // The arrows and the counter lie over the video: moving onto them is not leaving it.
+        const to = event.relatedTarget as Element | null;
+        if (to?.closest?.('.arrow, .counter')) return;
         ref.current?.pause();
         setMode('idle');
       }}
@@ -202,6 +205,13 @@ export function MediaStrip({ media }: { media: Media[] }) {
   const first = media[0];
   if (!first) return null;
 
+  /** Leaving an arrow for somewhere outside the attachment ends a preview the arrow kept going. */
+  const stopPreview = (event: MouseEvent) => {
+    const to = event.relatedTarget as Element | null;
+    if (to && strip.current?.parentElement?.contains(to)) return;
+    for (const video of strip.current?.querySelectorAll<HTMLElement>('.video[data-mode="preview"]') ?? []) video.dispatchEvent(new MouseEvent('mouseleave', { relatedTarget: null }));
+  };
+
   const step = (delta: number) => {
     const el = strip.current;
     if (el) el.scrollBy({ left: delta * el.clientWidth, behavior: 'smooth' });
@@ -229,12 +239,12 @@ export function MediaStrip({ media }: { media: Media[] }) {
             {index + 1} / {media.length}
           </span>
           {index > 0 && (
-            <button class="arrow prev" type="button" aria-label={t('ui.previous')} onClick={() => step(-1)}>
+            <button class="arrow prev" type="button" aria-label={t('ui.previous')} onClick={() => step(-1)} onMouseLeave={stopPreview}>
               <ChevronLeft />
             </button>
           )}
           {index < media.length - 1 && (
-            <button class="arrow next" type="button" aria-label={t('ui.next')} onClick={() => step(1)}>
+            <button class="arrow next" type="button" aria-label={t('ui.next')} onClick={() => step(1)} onMouseLeave={stopPreview}>
               <ChevronRight />
             </button>
           )}

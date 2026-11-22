@@ -68,6 +68,8 @@ export type Category = {
   name: string;
   order: number;
   createdAt: number;
+  /** When a post was last filed here from the small window shown after bookmarking. */
+  usedAt?: number;
   xFolderId?: string;
   /** An emoji, or a small picture as a data URL. */
   icon?: string;
