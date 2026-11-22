@@ -1,9 +1,10 @@
-import { withAccount } from '@/lib/account';
+import { isAccountId, withAccount } from '@/lib/account';
+import { createTagger } from '@/lib/ai/tagger';
 import { api } from '@/lib/api';
 import { handleCapture } from '@/lib/capture';
 import { BOOKMARKS_URL, findXTab } from '@/lib/open-bookmarks';
 import { subscribe } from '@/lib/repo';
-import { CAPTURE_TYPE, CHANGED_TYPE, createRpcHandler, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isTrustedSender } from '@/lib/rpc';
+import { CAPTURE_TYPE, CHANGED_TYPE, createRpcHandler, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isTrustedSender, TAG_TYPE } from '@/lib/rpc';
 import type { CaptureEvent } from '@/lib/types';
 
 const X_TABS = ['*://x.com/*', '*://twitter.com/*'];
@@ -24,6 +25,10 @@ export default defineBackground(() => {
   });
 
   const rpc = createRpcHandler(api, browser.runtime.id, withAccount);
+  const tagger = createTagger(withAccount);
+  const tag = (account: unknown) => {
+    if (isAccountId(account)) void tagger.start(account).catch((error) => console.error('[raf] tagging failed', error));
+  };
 
   browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const call = rpc(message, sender);
@@ -37,7 +42,17 @@ export default defineBackground(() => {
     if (type === CAPTURE_TYPE) {
       // Captured bookmarks go to the archive of the account they were seen under, or nowhere.
       const { event, account } = message as { event: CaptureEvent; account?: unknown };
-      void withAccount(account, () => handleCapture(event)).catch((error) => console.error('[raf] capture failed', error));
+      void withAccount(account, () => handleCapture(event))
+        .then(({ added }) => {
+          // New posts are tagged and filed by the AI service the user connected, if any.
+          if (added.length > 0) tag(account);
+        })
+        .catch((error) => console.error('[raf] capture failed', error));
+      return;
+    }
+    // The interface asks for tagging to start or carry on (after setup, or when it finds work left).
+    if (type === TAG_TYPE) {
+      tag((message as { account?: unknown }).account);
       return;
     }
     // The grid is only loaded into a tab once the user opens their bookmarks.
@@ -62,12 +77,20 @@ export default defineBackground(() => {
     }
   });
 
-  // Tell every open X tab when the archive changes so the grid stays current.
-  subscribe((tables) => {
+  // Tell every open X tab when the archive or the settings change so the view stays current.
+  const announce = (tables: string[]) => {
     void browser.tabs.query({ url: X_TABS }).then((tabs) => {
       for (const tab of tabs) {
         if (tab.id !== undefined) browser.tabs.sendMessage(tab.id, { type: CHANGED_TYPE, tables }).catch(() => {});
       }
     });
+  };
+  subscribe(announce);
+  browser.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && 'settings' in changes) announce(['settings']);
   });
+
+  // What is stored (the API key among it) can only be read by the background,
+  // not by the scripts that run inside x.com pages.
+  void browser.storage.local.setAccessLevel?.({ accessLevel: 'TRUSTED_CONTEXTS' }).catch(() => {});
 });

@@ -2,7 +2,7 @@ import { render } from 'preact';
 import { Quick } from '@/components/Quick';
 import { styles } from '@/components/styles';
 import { call } from '@/lib/client';
-import { setLocale } from '@/lib/i18n';
+import { loadLocale } from '@/lib/locale';
 import { themeFromBackground } from '@/lib/ui/model';
 
 const HOST_ID = 'raf-quick';
@@ -30,10 +30,9 @@ export default defineContentScript({
     scope.__rafQuick = (tweetId: string) => {
       const mine = ++turn;
       close();
-      void call('quickState', tweetId)
-        .then((state) => {
+      void Promise.all([call('quickState', tweetId), loadLocale(document.documentElement.lang)])
+        .then(([state]) => {
           if (mine !== turn || !state.enabled) return;
-          setLocale(document.documentElement.lang);
           host = document.createElement('div');
           host.id = HOST_ID;
           // At the side of the window, clear of the post that was just bookmarked.

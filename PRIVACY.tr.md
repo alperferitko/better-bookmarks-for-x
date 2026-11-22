@@ -1,0 +1,117 @@
+# Gizlilik Politikası ve KVKK Aydınlatma Metni — Better Bookmarks for X
+
+Son güncelleme: 22 Kasım 2026 · [English](PRIVACY.md)
+
+Better Bookmarks for X, x.com'daki yer işaretleri sayfasına kategoriler,
+sabitleme ve sütunlu görünüm ekleyen bir tarayıcı eklentisidir. Bu sayfa,
+verilerine ne olduğunu sade bir dille anlatır.
+
+## Kısaca
+
+- **Her şey tarayıcında kalır.** Eklentinin sunucusu yoktur. Geliştiricisine
+  hiçbir veri ulaşmaz: yer işaretleri, hesap bilgileri, kullanım istatistikleri
+  ya da hata raporları dahil.
+- **Hiçbir giriş bilgisi istenmez.** Eklenti X parolanı istemez, okumaz,
+  saklamaz; X oturumunu ya da erişim anahtarlarını hiçbir yere kopyalamaz.
+- **Hiçbir yapay zeka servisi arkadan kullanılmaz.** Otomatik kategorilendirme,
+  sen kendi API anahtarınla bir servis bağlayana kadar kapalıdır. Bağlamadığın
+  sürece tek bir yer işareti bile tarayıcından çıkmaz.
+- **Hiçbir şey kimseyle paylaşılmaz**, satılmaz; reklam ya da analiz için
+  kullanılmaz.
+
+## Eklenti neyi, nerede saklar
+
+Aşağıdakilerin tamamı, cihazındaki tarayıcının kendi depolama alanında tutulur:
+
+| Ne | Neden |
+| --- | --- |
+| Yer işaretlerinin bir kopyası (gönderi metni, yazarın adı ve kullanıcı adı, medya adresleri, sayılar, tarihler) | Göstermek, sıralamak, sabitlemek ve kategorilere ayırmak için |
+| Kategorilerin, etiketlerin, sabitlemelerin ve sıralaman | Kullandığın özellikler |
+| Ayarların | Yerleşim, dil, ses düzeyi vb. |
+| Girdiysen yapay zeka API anahtarın | Seçtiğin servise istek gönderebilmek için |
+| Kullandığın her X hesabının sayısal kimliği | Hesapların yer işaretlerini birbirinden ayrı tutmak için |
+
+Yer işaretlerinin kopyası, sen x.com'dayken X'in tarayıcına kendiliğinden
+gönderdiği yer işareti sayfaları okunarak oluşturulur. Tek seferlik "tümünü içe
+aktar" adımı, X bu sayfaların hepsini göndersin diye X'in kendi listesini senin
+yerine kaydırmaktan ibarettir.
+
+Eklentiyi kaldırdığında bunların hepsi silinir. Dilediğin zaman tarayıcının
+eklenti ayarlarından da temizleyebilirsin.
+
+## Tarayıcından ne çıkar
+
+Yalnızca iki şey çıkabilir; ikisi de doğrudan senin yaptığın bir işlemin
+sonucudur:
+
+1. **Bir yer işaretini "tamamen kaldırmak".** Bunu seçtiğinde eklenti, X'in
+   kendi yer işareti düğmesinin yapacağı gibi, kendi x.com sayfandan X'e o yer
+   işaretini kaldırma isteği gönderir. Bu istek yalnızca X'e gider.
+2. **Açarsan, yapay zeka ile otomatik kategorilendirme.** Henüz düzenlenmemiş
+   her yer işareti için şu bilgiler **doğrudan tarayıcından, seçtiğin yapay
+   zeka servisine** (Anthropic, OpenAI, Google ya da kendi girdiğin bir adres)
+   gönderilir: gönderinin metni (en fazla 600 karakter), yazarın görünen adı,
+   kategorilerinin adları ve arayüz dilin. Servisin kendi hesabını tanıyabilmesi
+   için isteğe API anahtarın eşlik eder. Başka hiçbir şey gönderilmez: X
+   hesabın, diğer yer işareti bilgilerin ya da medya gönderilmez.
+
+   Yapay zeka servisi, senin seçtiğin ve aranızda kendi sözleşmeniz bulunan
+   üçüncü bir taraftır. Kendisine ulaşanı kendi koşulları ve gizlilik
+   politikası uyarınca işler; verileri yurt dışında işleyebilir. Bağlamadan
+   önce bu metinleri okumanı öneririz. Otomatik kategorilendirmeyi dilediğin
+   zaman eklenti ayarlarından kapatabilir, anahtarını silebilirsin.
+
+Eklentide analiz, izleme, reklam ya da uzaktan yüklenen kod yoktur.
+
+## İzinler ve ne işe yaradıkları
+
+- **x.com ve twitter.com erişimi**: arayüzü yer işaretleri sayfasına eklemek ve
+  X'in tarayıcına gönderdiği yer işareti sayfalarını okumak için.
+- **Depolama**: yukarıda anlatılan arşivi ve ayarları cihazında tutmak için.
+- **Betik çalıştırma (scripting)**: arayüzü her sayfada değil, yalnızca yer
+  işaretlerini açtığında yüklemek için.
+
+## KVKK kapsamında aydınlatma
+
+6698 sayılı Kişisel Verilerin Korunması Kanunu bakımından:
+
+- **Veri sorumlusu:** Geliştirici, kişisel verilerini toplamaz, kendisine
+  aktarılmasını sağlamaz ve saklamaz. Eklentinin işlediği veriler yalnızca
+  senin cihazında, senin denetiminde tutulur. Bu nedenle geliştirici,
+  verilerin bakımından veri sorumlusu ya da veri işleyen sıfatı taşımaz.
+- **İşlenen veriler ve amaç:** Yukarıdaki tabloda sayılan veriler, yalnızca
+  eklentinin özelliklerini sana sunmak amacıyla ve yalnızca cihazında işlenir.
+- **Aktarım:** Geliştiriciye ya da geliştiricinin belirlediği herhangi bir
+  üçüncü kişiye veri aktarılmaz. Otomatik kategorilendirmeyi açarsan, yukarıda
+  2. maddede sayılan veriler senin talimatınla, senin seçtiğin servise,
+  doğrudan tarayıcından gönderilir; bu servis yurt dışında bulunabilir.
+  Bu özelliği açmak tamamen isteğe bağlıdır ve her zaman kapatılabilir.
+- **Hakların (KVKK m. 11):** Geliştiricide sana ait hiçbir veri bulunmadığından,
+  geliştirici tarafından sağlanabilecek, düzeltilebilecek ya da silinebilecek
+  bir kayıt yoktur. Verilerin cihazındadır: eklenti içinde görebilir, eklentiyi
+  kaldırarak ya da verilerini temizleyerek silebilirsin. Bağladığın yapay zeka
+  servisine ulaşan veriler bakımından haklarını o servise karşı kullanırsın.
+
+## Diğer mevzuat (GDPR, CCPA vb.)
+
+Aynı durum Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR), Birleşik Krallık
+GDPR'ı, Kaliforniya CCPA'sı ve benzeri düzenlemeler için de geçerlidir:
+geliştirici hiçbir kişisel veriyi almaz, tutmaz ve satmaz.
+
+Eklenti çocuklara yönelik değildir ve hiç kimseden veri toplamaz.
+
+## Değişiklikler
+
+İleride bir sürüm yukarıdakilerden herhangi birini değiştirirse, bu sayfa
+güncellenir ve değişiklik yürürlüğe girmeden önce sürüm notlarında açıklanır.
+
+## İletişim
+
+Bu metinle ilgili soruların için projenin GitHub sayfasında bir kayıt (issue)
+açabilir ya da geliştiriciye **alperferitko** GitHub hesabı üzerinden
+ulaşabilirsin.
+
+---
+
+Better Bookmarks for X bağımsız bir projedir; X Corp. ile bağlantılı değildir,
+X Corp. tarafından desteklenmemekte ve onaylanmamaktadır.

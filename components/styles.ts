@@ -244,6 +244,37 @@ svg { flex: none; }
 .coach:hover .coach-bar i { animation-play-state: paused; }
 @keyframes coach-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/* --- the first-run window and the settings windows --- */
+.modal-back { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: rgba(91, 112, 131, 0.4); }
+.modal { position: relative; width: 100%; max-width: 560px; max-height: 100%; overflow-y: auto; padding: 28px 32px 24px; border-radius: 16px; background: var(--bg); box-shadow: var(--shadow); }
+.modal h2 { margin: 0 0 12px; padding-inline-end: 32px; font-size: 23px; line-height: 28px; font-weight: 800; }
+.modal h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.modal p { margin: 0 0 12px; }
+.modal .big { font-size: 17px; line-height: 24px; font-weight: 700; }
+.modal-close { position: absolute; top: 16px; inset-inline-end: 16px; }
+.facts, .privacy ul { margin: 0 0 16px; padding-inline-start: 20px; }
+.facts li, .privacy li { margin-bottom: 6px; }
+.privacy { margin-bottom: 16px; padding: 12px 16px 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--sub); font-size: 14px; }
+.privacy h3 { color: var(--text); }
+.privacy ul { margin-bottom: 0; }
+.form-row { display: block; margin-bottom: 12px; }
+.form-row > span { display: block; margin-bottom: 4px; color: var(--sub); font-size: 13px; }
+select.field { appearance: none; background: var(--bg); cursor: pointer; }
+.modal-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.modal-actions .note { flex: 1; min-width: 160px; margin: 0; }
+.note { color: var(--sub); font-size: 13px; line-height: 16px; }
+.warn { color: #f4212e; }
+.pill.accent { height: 36px; background: var(--accent); color: #fff; }
+.pill:disabled { opacity: 0.5; cursor: default; }
+.meter, .running { height: 4px; margin-bottom: 12px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.4s; }
+.running i { display: block; width: 35%; height: 100%; border-radius: 999px; background: var(--accent); animation: running 1.4s ease-in-out infinite alternate; }
+@keyframes running { from { transform: translateX(-20%); } to { transform: translateX(205%); } }
+.status { margin: 12px 16px 0; color: var(--sub); font-size: 13px; line-height: 16px; }
+.link { color: var(--accent); }
+.link:hover { text-decoration: underline; }
+.item-label.wrap { white-space: normal; }
+
 @media (prefers-reduced-motion: no-preference) {
   .card, .icon, .arrow, .controls, .item, .nav { transition: background-color 0.2s, opacity 0.2s, color 0.2s; }
 }

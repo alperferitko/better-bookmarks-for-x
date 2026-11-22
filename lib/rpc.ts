@@ -7,6 +7,7 @@ export const RPC_TYPE = 'raf-rpc';
 export const CAPTURE_TYPE = 'raf-capture';
 export const INJECT_UI_TYPE = 'raf-inject-ui';
 export const INJECT_QUICK_TYPE = 'raf-inject-quick';
+export const TAG_TYPE = 'raf-tag';
 export const CHANGED_TYPE = 'raf-changed';
 
 export type RpcResult = { ok: true; value: unknown } | { ok: false; error: string };

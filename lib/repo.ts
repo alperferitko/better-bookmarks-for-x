@@ -179,6 +179,22 @@ export const setThread = (tweetId: string, thread: Tweet[]) => patch(tweetId, { 
 export const markRemovedOnX = (tweetId: string) => patch(tweetId, { removedOnX: true });
 export const setPinned = (id: string, pinned: boolean) => patch(id, { pinned });
 
+export async function setTagStatus(ids: string[], tagStatus: Bookmark['tagStatus']): Promise<void> {
+  if (ids.length === 0) return;
+  await db.bookmarks.where('id').anyOf(ids).modify({ tagStatus });
+  changed('bookmarks');
+}
+
+/** How far the automatic tagging has got. */
+export async function tagProgress(): Promise<{ pending: number; done: number }> {
+  const result = { pending: 0, done: 0 };
+  await db.bookmarks.each((b) => {
+    if (b.tagStatus === 'pending' && !b.incomplete) result.pending += 1;
+    else if (b.tagStatus === 'done') result.done += 1;
+  });
+  return result;
+}
+
 export async function listBookmarks(filter: { categoryId?: string | null; tag?: string } = {}): Promise<Bookmark[]> {
   let bookmarks = await db.bookmarks.toArray();
   const { categoryId, tag } = filter;

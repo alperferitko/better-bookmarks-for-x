@@ -52,8 +52,8 @@ const en = {
   'ui.done': 'Done',
   'ui.volume': 'Volume',
   'ui.removedOnX': 'No longer bookmarked on X',
-  'ui.incomplete': 'Waiting for this post’s content. Open X’s classic view and scroll your list to fetch it.',
-  'ui.emptyArchive': 'No bookmarks here yet. Open X’s classic view from the settings and scroll your list; they will show up here.',
+  'ui.incomplete': 'Waiting for this post’s content. It arrives the next time X shows the post in your bookmark list.',
+  'ui.emptyArchive': 'No bookmarks here yet. Use “Import all bookmarks” in the settings to bring them in.',
   'ui.emptyView': 'Nothing here yet.',
   'ui.clearTag': 'Clear tag filter',
   'ui.loadError': 'Better Bookmarks could not reach its archive. Reload the page to try again.',
@@ -74,6 +74,56 @@ const en = {
   'ui.reposts': 'Reposts',
   'ui.likes': 'Likes',
   'ui.views': 'Views',
+  'ui.importAll': 'Import all bookmarks',
+  'ui.aiSettings': 'Automatic sorting (AI)',
+  'ui.privacy': 'Privacy',
+  'ui.sortingStatus': 'Sorting with AI… {done} / {total}',
+  'ui.aiStopped': 'Automatic sorting has stopped.',
+  'ui.fix': 'Fix',
+  'setup.title': 'Bring all your bookmarks in',
+  'setup.intro': 'Better Bookmarks keeps its own copy of your bookmarks in this browser so it can sort, pin and show them in columns. Right now it only knows the ones X has already shown on this page.',
+  'setup.once': 'This is a one-time step. After it, every new bookmark is added by itself.',
+  'setup.count': 'X does not say in advance how many bookmarks you have, so the number is counted live as they come in.',
+  'setup.time': 'It takes about a minute per 1,000 bookmarks. Keep this tab open while it runs. X allows roughly 10,000 in one go; beyond that the import pauses and you continue a few minutes later.',
+  'setup.how': 'It works by scrolling X’s own list for you. No password, no login and no access token is asked for or used.',
+  'setup.start': 'Import all my bookmarks',
+  'setup.later': 'Not now',
+  'setup.laterNote': 'You can start it any time from the settings.',
+  'setup.next': 'Continue',
+  'setup.back': 'Back',
+  'setup.close': 'Close',
+  'setup.aiTitle': 'Sort them automatically? (optional)',
+  'setup.aiWhat': 'An AI service of your choice can read each bookmark, give it topic tags and file it under a category, creating categories where needed. Posts you filed yourself are never moved.',
+  'setup.aiHow': 'You connect your own account at that service with an API key. Bookmarks go in groups of 15 straight from your browser to the service: the post text, the author’s name and your category names. Nothing else is sent, and nothing is sent to us.',
+  'setup.aiTime': 'Extra time: about 5 to 10 minutes per 1,000 bookmarks, in the background. The service bills your own account for this usage.',
+  'setup.aiKeyNote': 'The key is stored only in this browser and is sent only to the service you choose.',
+  'setup.provider': 'AI service',
+  'setup.providerNone': 'None: I will sort by hand',
+  'setup.providerCustom': 'Other (OpenAI-compatible, such as a local model)',
+  'setup.apiKey': 'API key',
+  'setup.keySaved': 'A key is saved. Leave empty to keep it.',
+  'setup.model': 'Model',
+  'setup.modelDefault': 'Default: {model}',
+  'setup.baseUrl': 'Address (base URL)',
+  'setup.testing': 'Checking the connection…',
+  'setup.errAuth': 'The service rejected this key.',
+  'setup.errRate': 'The service is limiting requests right now. It will be tried again shortly.',
+  'setup.errNetwork': 'The service could not be reached.',
+  'setup.errOther': 'The service answered in an unexpected way. Check the model name.',
+  'setup.importing': 'Importing… {n} bookmarks so far',
+  'setup.imported': 'Done: {n} bookmarks are in your archive.',
+  'setup.paused': 'X asked for a pause after {n} bookmarks. Wait a few minutes, then continue.',
+  'setup.stopped': 'Stopped at {n} bookmarks.',
+  'setup.resume': 'Continue importing',
+  'setup.stop': 'Stop',
+  'setup.sorting': 'Sorting with AI… {done} of {total}',
+  'setup.sorted': 'Sorting is finished.',
+  'setup.sortingNote': 'Sorting carries on in the background while X is open. You can close this window.',
+  'setup.privacyTitle': 'Your privacy',
+  'setup.privacy1': 'Everything stays in this browser. The extension has no server and its developer receives nothing.',
+  'setup.privacy2': 'No login details are asked for. No AI service is ever used behind your back: only the one you connect, with your own key.',
+  'setup.privacy3': 'Nothing is shared with anyone, sold, or used for ads or statistics.',
+  'setup.privacy4': 'If you connect an AI service, that service handles what it receives under its own privacy terms.',
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -128,8 +178,8 @@ const tr: Record<MessageKey, string> = {
   'ui.done': 'Bitti',
   'ui.volume': 'Ses düzeyi',
   'ui.removedOnX': 'X’te artık yer işaretli değil',
-  'ui.incomplete': 'Bu gönderinin içeriği bekleniyor. Getirmek için X’in klasik görünümünü açıp listeni kaydır.',
-  'ui.emptyArchive': 'Burada henüz yer işareti yok. Ayarlardan X’in klasik görünümünü açıp listeni kaydır; burada görünürler.',
+  'ui.incomplete': 'Bu gönderinin içeriği bekleniyor. X onu yer işaretleri listende bir sonraki gösterişinde gelir.',
+  'ui.emptyArchive': 'Burada henüz yer işareti yok. Hepsini getirmek için ayarlardaki “Tüm yer işaretlerini içe aktar” seçeneğini kullan.',
   'ui.emptyView': 'Burada henüz bir şey yok.',
   'ui.clearTag': 'Etiket süzgecini kaldır',
   'ui.loadError': 'Better Bookmarks arşivine ulaşamadı. Yeniden denemek için sayfayı yenile.',
@@ -150,22 +200,117 @@ const tr: Record<MessageKey, string> = {
   'ui.reposts': 'Yeniden gönderiler',
   'ui.likes': 'Beğeniler',
   'ui.views': 'Görüntülenmeler',
+  'ui.importAll': 'Tüm yer işaretlerini içe aktar',
+  'ui.aiSettings': 'Otomatik kategorilendirme (yapay zeka)',
+  'ui.privacy': 'Gizlilik',
+  'ui.sortingStatus': 'Yapay zeka ile düzenleniyor… {done} / {total}',
+  'ui.aiStopped': 'Otomatik kategorilendirme durdu.',
+  'ui.fix': 'Düzelt',
+  'setup.title': 'Tüm yer işaretlerini içeri al',
+  'setup.intro': 'Better Bookmarks, yer işaretlerini kategorilere ayırabilmek, sabitleyebilmek ve sütunlar halinde gösterebilmek için bu tarayıcıda kendi kopyasını tutar. Şu an yalnızca X’in bu sayfada gösterdiklerini biliyor.',
+  'setup.once': 'Bu tek seferlik bir adımdır. Sonrasında her yeni yer işareti kendiliğinden eklenir.',
+  'setup.count': 'X kaç yer işaretin olduğunu önceden bildirmiyor; bu yüzden sayı, yer işaretleri geldikçe canlı olarak sayılır.',
+  'setup.time': 'Her 1.000 yer işareti yaklaşık bir dakika sürer. Sürerken bu sekmeyi açık tut. X tek seferde kabaca 10.000 yer işaretine izin verir; daha fazlasında içe aktarma duraklar, birkaç dakika sonra devam edersin.',
+  'setup.how': 'X’in kendi listesi senin yerine kaydırılarak yapılır. Parola, giriş bilgisi ya da erişim anahtarı istenmez ve kullanılmaz.',
+  'setup.start': 'Tüm yer işaretlerimi içe aktar',
+  'setup.later': 'Şimdi değil',
+  'setup.laterNote': 'İstediğin zaman ayarlardan başlatabilirsin.',
+  'setup.next': 'Devam',
+  'setup.back': 'Geri',
+  'setup.close': 'Kapat',
+  'setup.aiTitle': 'Otomatik kategorilendirilsin mi? (isteğe bağlı)',
+  'setup.aiWhat': 'Seçeceğin bir yapay zeka servisi her yer işaretini okuyup konu etiketleri verir ve bir kategoriye yerleştirir; gerekirse kategoriyi de oluşturur. Kendi yerleştirdiğin gönderilere dokunulmaz.',
+  'setup.aiHow': 'O servisteki kendi hesabını bir API anahtarıyla bağlarsın. Yer işaretleri 15’erli gruplar halinde doğrudan tarayıcından servise gider: gönderi metni, yazarın adı ve kategori adların. Başka hiçbir şey gönderilmez, bize de hiçbir şey gelmez.',
+  'setup.aiTime': 'Ek süre: arka planda, her 1.000 yer işareti için yaklaşık 5 ila 10 dakika. Kullanımın ücretini servis senin hesabına yansıtır.',
+  'setup.aiKeyNote': 'Anahtar yalnızca bu tarayıcıda saklanır ve yalnızca seçtiğin servise gönderilir.',
+  'setup.provider': 'Yapay zeka servisi',
+  'setup.providerNone': 'Yok: elle düzenleyeceğim',
+  'setup.providerCustom': 'Diğer (OpenAI uyumlu, örneğin yerel bir model)',
+  'setup.apiKey': 'API anahtarı',
+  'setup.keySaved': 'Kayıtlı bir anahtar var. Korumak için boş bırak.',
+  'setup.model': 'Model',
+  'setup.modelDefault': 'Varsayılan: {model}',
+  'setup.baseUrl': 'Adres (base URL)',
+  'setup.testing': 'Bağlantı denetleniyor…',
+  'setup.errAuth': 'Servis bu anahtarı kabul etmedi.',
+  'setup.errRate': 'Servis şu an istekleri sınırlıyor. Birazdan yeniden denenecek.',
+  'setup.errNetwork': 'Servise ulaşılamadı.',
+  'setup.errOther': 'Servis beklenmedik bir yanıt verdi. Model adını kontrol et.',
+  'setup.importing': 'İçe aktarılıyor… şu ana kadar {n} yer işareti',
+  'setup.imported': 'Tamam: arşivinde {n} yer işareti var.',
+  'setup.paused': 'X, {n} yer işaretinden sonra ara verilmesini istedi. Birkaç dakika bekleyip devam et.',
+  'setup.stopped': '{n} yer işaretinde durduruldu.',
+  'setup.resume': 'İçe aktarmaya devam et',
+  'setup.stop': 'Durdur',
+  'setup.sorting': 'Yapay zeka ile düzenleniyor… {done} / {total}',
+  'setup.sorted': 'Düzenleme bitti.',
+  'setup.sortingNote': 'Düzenleme, X açıkken arka planda sürer. Bu pencereyi kapatabilirsin.',
+  'setup.privacyTitle': 'Gizliliğin',
+  'setup.privacy1': 'Her şey bu tarayıcıda kalır. Eklentinin sunucusu yoktur, geliştiricisine hiçbir veri ulaşmaz.',
+  'setup.privacy2': 'Hiçbir giriş bilgisi istenmez. Hiçbir yapay zeka servisi arkadan kullanılmaz: yalnızca senin bağladığın servis, senin anahtarınla çalışır.',
+  'setup.privacy3': 'Hiçbir şey kimseyle paylaşılmaz, satılmaz; reklam ya da istatistik için kullanılmaz.',
+  'setup.privacy4': 'Bir yapay zeka servisi bağlarsan, o servis kendisine gönderileni kendi gizlilik koşullarına göre işler.',
 };
 
-const messages: Record<string, Record<MessageKey, string>> = { en, tr };
+const messages: Record<string, Partial<Record<MessageKey, string>>> = { en, tr };
+
+/**
+ * Every other language X's interface comes in. Each is a small file that is
+ * only fetched when X is set to that language (see lib/locale.ts).
+ */
+export const LOCALE_FILES = [
+  'ar', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'es', 'eu', 'fa', 'fi', 'fil', 'fr', 'ga', 'gl', 'gu', 'he', 'hi', 'hr', 'hu', 'id',
+  'it', 'ja', 'kn', 'ko', 'mr', 'ms', 'nb', 'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sr', 'sv', 'ta', 'th', 'uk', 'ur', 'vi', 'zh', 'zh-hant',
+] as const;
+
+/** Codes X or browsers use for a language we file under another name. */
+const ALIASES: Record<string, string> = { msa: 'ms', no: 'nb', nn: 'nb', in: 'id', iw: 'he', tl: 'fil', 'zh-tw': 'zh-hant', 'zh-hk': 'zh-hant', 'zh-cn': 'zh', 'zh-hans': 'zh' };
+const RTL = new Set(['ar', 'fa', 'he', 'ur']);
+
+/** The name we keep a page language under: "en-GB" is "en", "zh-Hant" stays itself. */
+export function localeOf(lang: string | null | undefined): string {
+  const full = (lang ?? '').trim().toLowerCase();
+  const base = full.split('-')[0] ?? '';
+  const known = (code: string) => code === 'en' || code === 'tr' || (LOCALE_FILES as readonly string[]).includes(code);
+  for (const code of [ALIASES[full], full, ALIASES[base], base]) if (code && known(code)) return code;
+  return 'en';
+}
 
 let locale = 'en';
 
+/** Adds a language that was fetched after the page loaded. */
+export function addMessages(code: string, dictionary: Record<string, unknown>): void {
+  if (!(LOCALE_FILES as readonly string[]).includes(code)) return;
+  const clean: Partial<Record<MessageKey, string>> = {};
+  for (const key of Object.keys(en) as MessageKey[]) {
+    const value = dictionary[key];
+    if (typeof value === 'string' && value) clean[key] = value;
+  }
+  messages[code] = clean;
+}
+
+export const hasMessages = (code: string): boolean => Object.hasOwn(messages, code);
+
 export function setLocale(lang: string | null | undefined): void {
-  const base = (lang ?? '').toLowerCase().split('-')[0] ?? '';
-  locale = Object.hasOwn(messages, base) ? base : 'en';
+  const code = localeOf(lang);
+  locale = hasMessages(code) ? code : 'en';
 }
 
 export const getLocale = (): string => locale;
+export const isRtl = (): boolean => RTL.has(locale);
 
 export function t(key: MessageKey, params: Record<string, string> = {}): string {
-  const template = messages[locale]![key] ?? en[key];
+  const template = messages[locale]?.[key] ?? en[key];
   return template.replace(/\{(\w+)\}/g, (_, name: string) => params[name] ?? '');
+}
+
+/** A count, written the way the interface language writes numbers. */
+export function formatNumber(value: number): string {
+  try {
+    return value.toLocaleString(locale);
+  } catch {
+    return String(value);
+  }
 }
 
 /** "Chinese", "Çince"... the name of a language in the interface language. */

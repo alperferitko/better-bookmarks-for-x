@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { RafApi } from '@/lib/api';
-import { call, onChanged } from '@/lib/client';
-import { t } from '@/lib/i18n';
+import { call, onChanged, startTagging } from '@/lib/client';
+import { formatNumber, isRtl, t } from '@/lib/i18n';
 import type { Bookmark, Category, Columns } from '@/lib/types';
 import { distribute, type Theme, type View, viewFilter, viewTitleKey } from '@/lib/ui/model';
 import { unbookmarkOnX } from '@/lib/x/command';
@@ -10,6 +10,7 @@ import { Coach, TOUR } from './Coach';
 import { CheckIcon, CloseIcon, EditIcon, GearIcon, ImageIcon, Logo } from './icons';
 import { initAudio } from './Media';
 import { CategoryIcon, Popover } from './Popover';
+import { type Importer, Setup, type SetupStep } from './Setup';
 
 type Data = {
   bookmarks: Bookmark[];
@@ -18,6 +19,8 @@ type Data = {
   categories: Category[];
   counts: Awaited<ReturnType<RafApi['counts']>>;
   settings: Awaited<ReturnType<RafApi['getSettings']>>;
+  /** How far the automatic sorting has got. */
+  progress: Awaited<ReturnType<RafApi['tagProgress']>>;
 };
 
 /**
@@ -36,7 +39,16 @@ type Props = {
   onOpen: (url: string) => void;
   /** Draws the buttons on X's own list, or removes them with `null`. */
   onNative: (state: NativeState | null) => void;
+  /** The X account signed in on this page. */
+  account: string | null;
+  /** The language X is set to. */
+  language: string;
+  importer: Importer;
 };
+
+/** Sorting is retried by itself after these, but not after a rejected key or a wrong model name. */
+const RETRY_AFTER: unknown[] = [null, 'rate-limit', 'network'];
+const RETRY_MS = 45_000;
 
 const LAYOUTS: { columns: Columns; key: 'ui.layout1' | 'ui.layout2' | 'ui.layout3' }[] = [
   { columns: 1, key: 'ui.layout1' },
@@ -58,7 +70,7 @@ async function pictureToIcon(file: File): Promise<string> {
   return canvas.toDataURL('image/webp', 0.85);
 }
 
-export function App({ theme, onMode, onOpen, onNative }: Props) {
+export function App({ theme, onMode, onOpen, onNative, account, language, importer }: Props) {
   const [view, setView] = useState<View>('all');
   const [tag, setTag] = useState<string | null>(null);
   const [data, setData] = useState<Data | null>(null);
@@ -66,17 +78,25 @@ export function App({ theme, onMode, onOpen, onNative }: Props) {
   const [notice, setNotice] = useState<string | null>(null);
   const [adding, setAdding] = useState('');
   const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
+  const [setup, setSetup] = useState<{ step: SetupStep; first: boolean } | null>(null);
+  const asked = useRef(false);
   const request = useRef(0);
 
   const load = useCallback(async () => {
     const mine = ++request.current;
     try {
-      const [all, categories, counts, settings] = await Promise.all([call('listBookmarks'), call('listCategories'), call('counts'), call('getSettings')]);
+      const [all, categories, counts, settings, progress] = await Promise.all([
+        call('listBookmarks'),
+        call('listCategories'),
+        call('counts'),
+        call('getSettings'),
+        call('tagProgress'),
+      ]);
       const filter = viewFilter(view, tag);
       const bookmarks = 'categoryId' in filter || 'tag' in filter ? await call('listBookmarks', filter) : all;
       if (mine !== request.current) return; // a newer request is already on its way
       initAudio(settings);
-      setData({ bookmarks, byId: new Map(all.map((b) => [b.id, b])), categories, counts, settings });
+      setData({ bookmarks, byId: new Map(all.map((b) => [b.id, b])), categories, counts, settings, progress });
       setFailed(false);
     } catch {
       if (mine === request.current) setFailed(true);
@@ -136,28 +156,74 @@ export function App({ theme, onMode, onOpen, onNative }: Props) {
 
   const endTour = useCallback(() => run(call('setSettings', { tourDone: true })), [run]);
 
+  // The first visit with an account starts with one question: bring everything in?
+  const setupDone = data && account ? data.settings.setupDone.includes(account) : true;
+  useEffect(() => {
+    if (setupDone || asked.current) return;
+    asked.current = true;
+    setSetup({ step: 'intro', first: true });
+  }, [setupDone]);
+  const answered = useCallback(() => {
+    if (data && account && !data.settings.setupDone.includes(account)) run(call('setSettings', { setupDone: [...data.settings.setupDone, account] }));
+  }, [data, account, run]);
+
+  // Tags and new categories are written in the language X is used in.
+  const storedLanguage = data?.settings.language;
+  useEffect(() => {
+    if (storedLanguage !== undefined && storedLanguage !== language) run(call('setSettings', { language }));
+  }, [storedLanguage, language, run]);
+
+  // Sorting runs in the background; this keeps it going while there is work left.
+  const sorting = data ? data.settings.aiConnected && data.settings.autoTag && data.progress.pending > 0 && RETRY_AFTER.includes(data.settings.taggerError) : false;
+  useEffect(() => {
+    if (!sorting) return;
+    startTagging();
+    const timer = setInterval(startTagging, RETRY_MS);
+    return () => clearInterval(timer);
+  }, [sorting]);
+
+  const dir = isRtl() ? 'rtl' : 'ltr';
+  const dialog = data && setup && (
+    <Setup
+      key={setup.step}
+      step={setup.step}
+      first={setup.first}
+      settings={data.settings}
+      total={data.counts.all}
+      progress={data.progress}
+      importer={importer}
+      onAnswered={answered}
+      onClose={() => setSetup(null)}
+    />
+  );
+
   if (failed && !data) {
     return (
-      <div class="root" data-theme={theme}>
+      <div class="root" data-theme={theme} dir={dir}>
         <div class="shell">
           <p class="empty">{t('ui.loadError')}</p>
         </div>
       </div>
     );
   }
-  if (!data) return <div class="root" data-theme={theme} />;
+  if (!data) return <div class="root" data-theme={theme} dir={dir} />;
 
   if (mode === 'fab') {
     return (
-      <div class="root" data-theme={theme}>
+      <div class="root" data-theme={theme} dir={dir}>
         <button class="fab" type="button" aria-label={t('ui.gridView')} title={t('ui.gridView')} onClick={() => run(call('setSettings', { classicView: false }))}>
           <Logo />
         </button>
+        {dialog}
       </div>
     );
   }
 
-  const { bookmarks, categories, counts, settings } = data;
+  const { bookmarks, categories, counts, settings, progress } = data;
+  const open = (step: SetupStep, close: () => void) => () => {
+    close();
+    setSetup({ step, first: false });
+  };
   const titleKey = viewTitleKey(view);
   const title = titleKey ? t(titleKey) : (categories.find((c) => c.id === view)?.name ?? '');
   const pinned = bookmarks.filter((b) => b.pinned);
@@ -220,6 +286,17 @@ export function App({ theme, onMode, onOpen, onNative }: Props) {
                     {settings.quickToast && <CheckIcon />}
                   </span>
                 </button>
+                <div class="menu-sep" />
+                <button class="item" type="button" role="menuitem" onClick={open('intro', close)}>
+                  <span class="item-label wrap">{t('ui.importAll')}</span>
+                </button>
+                <button class="item" type="button" role="menuitem" onClick={open('ai', close)}>
+                  <span class="item-label wrap">{t('ui.aiSettings')}</span>
+                </button>
+                <button class="item" type="button" role="menuitem" onClick={open('privacy', close)}>
+                  <span class="item-label wrap">{t('ui.privacy')}</span>
+                </button>
+                <div class="menu-sep" />
                 <button
                   class="item"
                   type="button"
@@ -333,13 +410,27 @@ export function App({ theme, onMode, onOpen, onNative }: Props) {
             onInput={(e) => setAdding(e.currentTarget.value)}
           />
         </form>
+        {sorting && (
+          <p class="status" aria-live="polite">
+            {t('ui.sortingStatus', { done: formatNumber(progress.done), total: formatNumber(progress.done + progress.pending) })}
+          </p>
+        )}
+        {settings.autoTag && settings.aiConnected && (settings.taggerError === 'auth' || settings.taggerError === 'other') && (
+          <p class="status" role="alert">
+            {t('ui.aiStopped')}{' '}
+            <button class="link" type="button" onClick={() => setSetup({ step: 'ai', first: false })}>
+              {t('ui.fix')}
+            </button>
+          </p>
+        )}
       </nav>
     </aside>
   );
 
   const tour = (
     <>
-      {!settings.tourDone && <Coach steps={TOUR} onDone={endTour} />}
+      {!settings.tourDone && setupDone && !setup && <Coach steps={TOUR} onDone={endTour} />}
+      {dialog}
       {notice !== null && (
         <div class="toast" role="alert">
           {notice}
@@ -350,7 +441,7 @@ export function App({ theme, onMode, onOpen, onNative }: Props) {
 
   if (mode === 'panel') {
     return (
-      <div class="root" data-theme={theme}>
+      <div class="root" data-theme={theme} dir={dir}>
         <div class="shell panel-only">{side}</div>
         {tour}
       </div>
@@ -358,7 +449,7 @@ export function App({ theme, onMode, onOpen, onNative }: Props) {
   }
 
   return (
-    <div class="root" data-theme={theme}>
+    <div class="root" data-theme={theme} dir={dir}>
       <div class="shell" data-cols={settings.columns}>
         <main class="feed">
           <header class="bar">

@@ -22,7 +22,11 @@ export type Settings = {
   volume: number;
   muted: boolean;
   dismissedSuggestions: string[];
-  taggerError: 'auth' | 'rate-limit' | null;
+  taggerError: 'auth' | 'rate-limit' | 'network' | 'other' | null;
+  /** The language X is used in; tags and new categories are written in it. */
+  language: string;
+  /** The X accounts that have been through the first-run setup. */
+  setupDone: string[];
   lastCaptureOk: number | null;
   lastCaptureError: number | null;
   onboardingDone: boolean;
@@ -42,6 +46,8 @@ export const DEFAULT_SETTINGS: Settings = {
   muted: false,
   dismissedSuggestions: [],
   taggerError: null,
+  language: 'en',
+  setupDone: [],
   lastCaptureOk: null,
   lastCaptureError: null,
   onboardingDone: false,

@@ -2,9 +2,11 @@ import { render } from 'preact';
 import { App, type Mode } from '@/components/App';
 import { createNativeButtons } from '@/components/native';
 import { styles } from '@/components/styles';
-import { setLocale } from '@/lib/i18n';
+import { currentAccount } from '@/lib/client';
+import { loadLocale } from '@/lib/locale';
 import { isBookmarksPath } from '@/lib/rpc';
 import { bookmarksTabSelected, isPostPath, themeFromBackground } from '@/lib/ui/model';
+import { createImport, type ImportOutcome } from '@/lib/x/import';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
 
 const HOST_ID = 'raf-host';
@@ -32,6 +34,43 @@ export default defineContentScript({
     let waiting: MutationObserver | null = null;
     let resize: ResizeObserver | null = null;
     const native = createNativeButtons(styles);
+
+    /** The import that is running, if any. It scrolls X's own list, which stays under the view. */
+    let job: ReturnType<typeof createImport> | null = null;
+    const toEnd = () => window.scrollTo(0, document.documentElement.scrollHeight);
+    const importer = {
+      run(): Promise<ImportOutcome> {
+        job?.stop();
+        const mine = createImport({
+          scroll: (nudge) => {
+            if (!nudge) return toEnd();
+            // X did not react: step back a little and arrive at the end again.
+            window.scrollTo(0, Math.max(0, document.documentElement.scrollHeight - 2000));
+            setTimeout(toEnd, 200);
+          },
+          listen: (onPage) => {
+            const onMessage = (event: MessageEvent) => {
+              if (event.source !== window || event.origin !== window.location.origin) return;
+              const data = event.data as InterceptorMessage | undefined;
+              if (!data || data.source !== 'raf-interceptor' || data.kind !== 'capture') return;
+              if (data.operation !== 'Bookmarks' && data.operation !== 'BookmarkFolderTimeline') return;
+              onPage({ status: data.status, empty: !data.responseText.includes('"tweet_results"') });
+            };
+            window.addEventListener('message', onMessage);
+            return () => window.removeEventListener('message', onMessage);
+          },
+          wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+        });
+        job = mine;
+        return mine.run().then((outcome) => {
+          if (job === mine) job = null;
+          // After a pause the list stays where it is, ready to carry on.
+          if (outcome !== 'paused') window.scrollTo(0, 0);
+          return outcome;
+        });
+      },
+      stop: () => job?.stop(),
+    };
 
     /** While the view covers the page it has its own scrollbar, so the page's is taken away. */
     const lockPageScroll = (on: boolean) => {
@@ -73,7 +112,10 @@ export default defineContentScript({
     const setHidden = (next: boolean) => {
       if (hidden === next) return;
       hidden = next;
-      if (next) for (const video of host?.shadowRoot?.querySelectorAll('video') ?? []) video.pause();
+      if (next) {
+        importer.stop();
+        for (const video of host?.shadowRoot?.querySelectorAll('video') ?? []) video.pause();
+      }
       place();
     };
 
@@ -83,6 +125,7 @@ export default defineContentScript({
       resize?.disconnect();
       resize = null;
       native.stop();
+      importer.stop();
       lockPageScroll(false);
       hidden = false;
       if (host) {
@@ -112,10 +155,9 @@ export default defineContentScript({
     const mount = (column: Element) => {
       // Inside X's own <main>, so X's dialogs and menus still open above the view.
       const parent = column.closest('main') ?? document.body;
-      host = document.createElement('div');
+      const mine = document.createElement('div');
+      host = mine;
       host.id = HOST_ID;
-      // Speak the language X itself is set to.
-      setLocale(document.documentElement.lang);
       const root = host.attachShadow({ mode: 'open' });
       const style = document.createElement('style');
       style.textContent = styles;
@@ -124,18 +166,27 @@ export default defineContentScript({
       place();
       resize = new ResizeObserver(place);
       resize.observe(document.documentElement);
-      render(
-        <App
-          theme={themeFromBackground(getComputedStyle(document.body).backgroundColor)}
-          onMode={(next) => {
-            mode = next;
-            place();
-          }}
-          onOpen={openPost}
-          onNative={native.update}
-        />,
-        root,
-      );
+      // Speak the language X itself is set to; a language other than English
+      // or Turkish is fetched first, which takes a moment the first time.
+      const language = document.documentElement.lang || 'en';
+      void loadLocale(language).then(() => {
+        if (host !== mine) return; // the user has already left
+        render(
+          <App
+            theme={themeFromBackground(getComputedStyle(document.body).backgroundColor)}
+            onMode={(next) => {
+              mode = next;
+              place();
+            }}
+            onOpen={openPost}
+            onNative={native.update}
+            account={currentAccount()}
+            language={language}
+            importer={importer}
+          />,
+          root,
+        );
+      });
     };
 
     const sync = () => {

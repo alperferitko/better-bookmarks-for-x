@@ -1,7 +1,7 @@
 import { browser } from 'wxt/browser';
 import { accountFromCookie } from './account-id';
 import type { RafApi } from './api';
-import { CHANGED_TYPE, RPC_TYPE, type RpcResult } from './rpc';
+import { CHANGED_TYPE, RPC_TYPE, type RpcResult, TAG_TYPE } from './rpc';
 import type { TableName } from './types';
 
 /** Calls the archive in the background from the interface on x.com. */
@@ -10,6 +10,14 @@ export async function call<K extends keyof RafApi>(method: K, ...args: Parameter
   if (!result) throw new Error('No response from the extension');
   if (!result.ok) throw new Error(result.error);
   return result.value as Awaited<ReturnType<RafApi[K]>>;
+}
+
+/** The X account signed in on this page. */
+export const currentAccount = (): string | null => accountFromCookie(document.cookie);
+
+/** Asks the background to tag and file the posts that are still waiting. */
+export function startTagging(): void {
+  void browser.runtime.sendMessage({ type: TAG_TYPE, account: currentAccount() }).catch(() => {});
 }
 
 export type Change = TableName | 'settings';
@@ -21,13 +29,8 @@ export function onChanged(listener: (changes: Change[]) => void): () => void {
       listener((message as { tables: Change[] }).tables);
     }
   };
-  const onStorage = (changes: Record<string, unknown>, area: string) => {
-    if (area === 'local' && 'settings' in changes) listener(['settings']);
-  };
   browser.runtime.onMessage.addListener(onMessage);
-  browser.storage.onChanged.addListener(onStorage);
   return () => {
     browser.runtime.onMessage.removeListener(onMessage);
-    browser.storage.onChanged.removeListener(onStorage);
   };
 }
