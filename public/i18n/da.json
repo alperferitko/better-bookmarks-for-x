@@ -153,5 +153,9 @@
   "ui.quote": "Citér",
   "ui.repostFailed": "X accepterede ikke repostet. Prøv igen fra selve opslaget.",
   "share.copyLong": "Kopiér det lange link (intet uploades)",
-  "share.shortFailed": "Det korte link kunne ikke oprettes, så det lange blev kopieret."
+  "share.shortFailed": "Det korte link kunne ikke oprettes, så det lange blev kopieret.",
+  "share.mine": "Korte links, du har oprettet",
+  "share.mineNote": "Når du fjerner et link, slettes dets liste fra tjenesten. Folk, der allerede har gemt kategorien, beholder deres kopi.",
+  "share.unshare": "Fjern link",
+  "share.unshareFailed": "Linket kunne ikke fjernes. Prøv igen om lidt."
 }

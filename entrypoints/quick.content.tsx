@@ -13,7 +13,7 @@ export default defineContentScript({
   matches: ['*://x.com/*', '*://twitter.com/*'],
   registration: 'runtime',
   main() {
-    const scope = globalThis as { __rafQuick?: (tweetId: string) => void };
+    const scope = globalThis as { __rafQuick?: (tweetId: string) => void; __rafQuickPending?: string };
     if (scope.__rafQuick) return;
 
     let host: HTMLElement | null = null;
@@ -53,7 +53,14 @@ export default defineContentScript({
             root,
           );
         })
-        .catch(() => {});
+        .catch((error) => console.error('[raf] could not show the quick window', error));
     };
+
+    // The bookmark that made this script load.
+    const pending = scope.__rafQuickPending;
+    if (pending) {
+      delete scope.__rafQuickPending;
+      scope.__rafQuick(pending);
+    }
   },
 });

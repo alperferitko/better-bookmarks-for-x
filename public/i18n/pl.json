@@ -153,5 +153,9 @@
   "ui.quote": "Cytuj",
   "ui.repostFailed": "X nie przyjął repostu. Spróbuj ponownie bezpośrednio z posta.",
   "share.copyLong": "Kopiuj długi link (nic nie jest przesyłane)",
-  "share.shortFailed": "Nie udało się utworzyć krótkiego linku, więc skopiowano długi."
+  "share.shortFailed": "Nie udało się utworzyć krótkiego linku, więc skopiowano długi.",
+  "share.mine": "Utworzone przez Ciebie krótkie linki",
+  "share.mineNote": "Usunięcie linku kasuje jego listę z usługi. Osoby, które już zapisały kategorię, zachowują własną kopię.",
+  "share.unshare": "Usuń link",
+  "share.unshareFailed": "Nie udało się usunąć linku. Spróbuj ponownie za chwilę."
 }

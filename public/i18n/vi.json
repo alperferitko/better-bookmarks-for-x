@@ -153,5 +153,9 @@
   "ui.quote": "Trích dẫn",
   "ui.repostFailed": "X không chấp nhận lượt đăng lại. Hãy thử lại từ chính bài đăng.",
   "share.copyLong": "Sao chép liên kết dài (không tải gì lên)",
-  "share.shortFailed": "Không thể tạo liên kết ngắn nên đã sao chép liên kết dài."
+  "share.shortFailed": "Không thể tạo liên kết ngắn nên đã sao chép liên kết dài.",
+  "share.mine": "Liên kết ngắn bạn đã tạo",
+  "share.mineNote": "Gỡ một liên kết sẽ xóa danh sách của nó khỏi dịch vụ. Những người đã lưu danh mục vẫn giữ bản sao của họ.",
+  "share.unshare": "Gỡ liên kết",
+  "share.unshareFailed": "Không thể gỡ liên kết. Hãy thử lại sau giây lát."
 }

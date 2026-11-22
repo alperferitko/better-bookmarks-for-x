@@ -153,5 +153,9 @@
   "ui.quote": "Citeren",
   "ui.repostFailed": "X heeft de repost niet geaccepteerd. Probeer het opnieuw vanaf de post zelf.",
   "share.copyLong": "Lange link kopiëren (er wordt niets geüpload)",
-  "share.shortFailed": "De korte link kon niet worden gemaakt, dus de lange link is gekopieerd."
+  "share.shortFailed": "De korte link kon niet worden gemaakt, dus de lange link is gekopieerd.",
+  "share.mine": "Korte links die je hebt gemaakt",
+  "share.mineNote": "Als je een link verwijdert, wordt de bijbehorende lijst uit de dienst gewist. Mensen die de categorie al hebben opgeslagen, houden hun eigen kopie.",
+  "share.unshare": "Link verwijderen",
+  "share.unshareFailed": "De link kon niet worden verwijderd. Probeer het zo meteen opnieuw."
 }

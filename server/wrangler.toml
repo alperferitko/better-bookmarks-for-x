@@ -9,6 +9,15 @@ binding = "SHARES"
 # Replace with the id printed by: npx wrangler kv namespace create SHARES
 id = "REPLACE_WITH_KV_NAMESPACE_ID"
 
+# At most this many new lists a minute from one address (counted per Cloudflare location).
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
 [vars]
 # Shown as the "Get the extension" button once the extension is in the store.
 STORE_URL = ""

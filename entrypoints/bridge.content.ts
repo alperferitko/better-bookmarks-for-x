@@ -42,10 +42,17 @@ export default defineContentScript({
       if (data.operation === 'CreateBookmark' && data.status === 200) {
         const tweetId = parseMutation(data.requestBody)?.tweetId;
         if (tweetId) {
-          void browser.runtime
-            .sendMessage({ type: INJECT_QUICK_TYPE })
-            .then(() => (globalThis as { __rafQuick?: (id: string) => void }).__rafQuick?.(tweetId))
-            .catch(() => {});
+          // The post is left where the small window's script finds it, in case that script
+          // is still starting when the answer below arrives.
+          const scope = globalThis as { __rafQuick?: (id: string) => void; __rafQuickPending?: string };
+          scope.__rafQuickPending = tweetId;
+          const show = () => {
+            const id = scope.__rafQuickPending;
+            if (!id || !scope.__rafQuick) return;
+            delete scope.__rafQuickPending;
+            scope.__rafQuick(id);
+          };
+          void browser.runtime.sendMessage({ type: INJECT_QUICK_TYPE }).then(show, show);
         }
       }
     });

@@ -153,5 +153,9 @@
   "ui.quote": "Luaigh",
   "ui.repostFailed": "Níor ghlac X leis an athphostáil. Bain triail eile as ón bpost féin.",
   "share.copyLong": "Cóipeáil nasc fada (ní uaslódálfar aon rud)",
-  "share.shortFailed": "Níorthig leis an nasc gearr a chruthú, mar sin cóipeáladh an nasc fada."
+  "share.shortFailed": "Níorthig leis an nasc gearr a chruthú, mar sin cóipeáladh an nasc fada.",
+  "share.mine": "Naisc ghearra a chruthaigh tú",
+  "share.mineNote": "Má bhaineann tú nasc, scriostar a liosta den tseirbhís. Coinníonn daoine a shábháil an chatagóir cheana a gcóip féin.",
+  "share.unshare": "Bain an nasc",
+  "share.unshareFailed": "Níorbh fhéidir an nasc a bhaint. Triail arís i gceann tamaill."
 }

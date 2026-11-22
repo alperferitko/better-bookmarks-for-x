@@ -57,6 +57,11 @@ export async function idOf(content) {
 const httpsUrl = (value, host) => (typeof value === 'string' && new RegExp(`^https://${host}/`).test(value) ? value : null);
 
 async function create(request, env) {
+  // Not exact (Cloudflare counts per location), but enough to stop one address filling the store.
+  if (env.LIMITER) {
+    const { success } = await env.LIMITER.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' });
+    if (!success) return json({ error: 'slow-down' }, 429, { 'retry-after': '60' });
+  }
   if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY) return json({ error: 'too-large' }, 413);
   const text = await request.text();
   if (text.length > MAX_BODY) return json({ error: 'too-large' }, 413);

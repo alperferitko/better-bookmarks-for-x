@@ -59,6 +59,16 @@ describe('saving a shared category', () => {
   });
 });
 
+describe('too many at once', () => {
+  it('is refused before anything is stored', async () => {
+    const e = env({ LIMITER: { limit: async () => ({ success: false }) } });
+    const response = await post(e, category);
+    expect(response.status).toBe(429);
+    expect(e.kept.size).toBe(0);
+    expect((await post(env({ LIMITER: { limit: async () => ({ success: true }) } }), category)).status).toBe(201);
+  });
+});
+
 describe('removing one', () => {
   it('needs the key that was given when it was saved', async () => {
     const e = env();

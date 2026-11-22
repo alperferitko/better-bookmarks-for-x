@@ -153,5 +153,9 @@
   "ui.quote": "Siter",
   "ui.repostFailed": "X godtok ikke repostingen. Prøv på nytt fra selve innlegget.",
   "share.copyLong": "Kopier den lange lenken (ingenting lastes opp)",
-  "share.shortFailed": "Den korte lenken kunne ikke lages, så den lange ble kopiert."
+  "share.shortFailed": "Den korte lenken kunne ikke lages, så den lange ble kopiert.",
+  "share.mine": "Korte lenker du har laget",
+  "share.mineNote": "Når du fjerner en lenke, slettes listen den peker til fra tjenesten. Folk som allerede har lagret kategorien, beholder sin egen kopi.",
+  "share.unshare": "Fjern lenken",
+  "share.unshareFailed": "Lenken kunne ikke fjernes. Prøv igjen om litt."
 }

@@ -153,5 +153,9 @@
   "ui.quote": "Idézés",
   "ui.repostFailed": "Az X nem fogadta el az újraposztolást. Próbáld újra magáról a bejegyzésről.",
   "share.copyLong": "Hosszú link másolása (semmi sem kerül feltöltésre)",
-  "share.shortFailed": "A rövid linket nem sikerült létrehozni, ezért a hosszút másoltuk ki."
+  "share.shortFailed": "A rövid linket nem sikerült létrehozni, ezért a hosszút másoltuk ki.",
+  "share.mine": "Általad létrehozott rövid linkek",
+  "share.mineNote": "A link eltávolításakor a listája törlődik a szolgáltatásból. Akik már mentették a kategóriát, megtartják a saját másolatukat.",
+  "share.unshare": "Link eltávolítása",
+  "share.unshareFailed": "A linket nem sikerült eltávolítani. Próbáld újra egy pillanat múlva."
 }

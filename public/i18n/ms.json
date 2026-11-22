@@ -153,5 +153,9 @@
   "ui.quote": "Petik",
   "ui.repostFailed": "X tidak menerima hantar semula itu. Cuba lagi daripada siaran itu sendiri.",
   "share.copyLong": "Salin pautan panjang (tiada apa dimuat naik)",
-  "share.shortFailed": "Pautan pendek tidak dapat dibuat, jadi pautan panjang disalin."
+  "share.shortFailed": "Pautan pendek tidak dapat dibuat, jadi pautan panjang disalin.",
+  "share.mine": "Pautan pendek yang anda buat",
+  "share.mineNote": "Mengalih keluar pautan memadam senarainya daripada perkhidmatan. Orang yang sudah menyimpan kategori itu kekal memiliki salinan mereka.",
+  "share.unshare": "Alih keluar pautan",
+  "share.unshareFailed": "Pautan tidak dapat dialih keluar. Cuba lagi sebentar nanti."
 }

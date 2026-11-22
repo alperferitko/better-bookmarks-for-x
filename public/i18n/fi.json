@@ -153,5 +153,9 @@
   "ui.quote": "Lainaa",
   "ui.repostFailed": "X ei hyväksynyt uudelleenjulkaisua. Yritä uudelleen itse julkaisusta.",
   "share.copyLong": "Kopioi pitkä linkki (mitään ei lähetetä)",
-  "share.shortFailed": "Lyhyttä linkkiä ei voitu luoda, joten pitkä linkki kopioitiin."
+  "share.shortFailed": "Lyhyttä linkkiä ei voitu luoda, joten pitkä linkki kopioitiin.",
+  "share.mine": "Luomasi lyhyet linkit",
+  "share.mineNote": "Linkin poistaminen poistaa sen luettelon palvelusta. Ne, jotka ovat jo tallentaneet kategorian, säilyttävät oman kopionsa.",
+  "share.unshare": "Poista linkki",
+  "share.unshareFailed": "Linkin poistaminen epäonnistui. Yritä hetken kuluttua uudelleen."
 }

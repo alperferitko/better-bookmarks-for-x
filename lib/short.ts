@@ -39,6 +39,17 @@ export async function createShort(category: SharedCategory, service: string | nu
   }
 }
 
+/** Removes a stored category with the key given when it was stored. True when it is gone, including when it already was. */
+export async function deleteShort(id: string, token: string, service: string | null = SHARE_SERVICE, del: Send = send): Promise<boolean> {
+  if (!service || !/^[0-9A-Za-z]{10}$/.test(id)) return false;
+  try {
+    const response = await del(`${service}/api/c/${id}`, { method: 'DELETE', headers: { authorization: `Bearer ${token}` } });
+    return response.ok || (response as { status?: number }).status === 404;
+  } catch {
+    return false;
+  }
+}
+
 /** Reads a stored category. What the service answers is trusted no more than a link is. */
 export async function fetchShort(id: string, service: string | null = SHARE_SERVICE, get: Send = send): Promise<SharedCategory | null> {
   if (!service || !/^[0-9A-Za-z]{10}$/.test(id)) return null;

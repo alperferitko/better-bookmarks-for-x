@@ -1,7 +1,7 @@
 import { db } from './db';
 import { touch } from './repo';
 import { decodeShare, type SavedShare, type SharedCategory, shareId, syndicationUrl, tweetFromSyndication } from './share';
-import { createShort, fetchShort, longLinkVia, SHARE_SERVICE, shortId, shortLink } from './short';
+import { createShort, deleteShort, fetchShort, longLinkVia, SHARE_SERVICE, shortId, shortLink } from './short';
 import type { Tweet } from './types';
 
 // Categories other people shared. Keeping one stores its link, nothing more:
@@ -32,11 +32,36 @@ export async function makeShortLink(category: SharedCategory): Promise<string | 
   if (!SHARE_SERVICE) return null;
   const made = await createShort(category);
   if (!made) return null;
-  if (made.token) {
-    const kept = ((await browser.storage.local.get(TOKENS))[TOKENS] ?? {}) as Record<string, string>;
-    await browser.storage.local.set({ [TOKENS]: { ...kept, [made.id]: made.token } });
-  }
+  if (made.token) await browser.storage.local.set({ [TOKENS]: { ...(await tokens()), [made.id]: { token: made.token, name: category.name, count: category.ids.length, at: Date.now() } } });
   return shortLink(made.id, SHARE_SERVICE);
+}
+
+type Kept = { token: string; name: string; count: number; at: number };
+async function tokens(): Promise<Record<string, Kept>> {
+  const all = ((await browser.storage.local.get(TOKENS))[TOKENS] ?? {}) as Record<string, unknown>;
+  // Only entries in today's shape; anything else cannot be removed with and is left out.
+  return Object.fromEntries(Object.entries(all).filter((entry): entry is [string, Kept] => typeof (entry[1] as Kept | null)?.token === 'string'));
+}
+
+export type MyLink = { id: string; link: string; name: string; count: number; at: number };
+
+/** The short links made in this browser that can still be removed, newest first. The keys themselves stay in the background. */
+export async function myLinks(): Promise<MyLink[]> {
+  const service = SHARE_SERVICE;
+  if (!service) return [];
+  return Object.entries(await tokens())
+    .map(([id, kept]) => ({ id, link: shortLink(id, service), name: kept.name, count: kept.count, at: kept.at }))
+    .sort((a, b) => b.at - a.at);
+}
+
+/** Deletes the list behind a short link from the service. Copies other people already kept are theirs. */
+export async function removeMyLink(id: string): Promise<boolean> {
+  const all = await tokens();
+  const kept = all[id];
+  if (!kept || !(await deleteShort(id, kept.token))) return false;
+  const { [id]: _gone, ...rest } = all;
+  await browser.storage.local.set({ [TOKENS]: rest });
+  return true;
 }
 
 /** A link that carries the whole list in itself. It goes through the service's page when there is one, else straight to X. */

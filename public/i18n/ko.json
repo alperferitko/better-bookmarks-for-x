@@ -153,5 +153,9 @@
   "ui.quote": "인용",
   "ui.repostFailed": "X가 리포스트를 받아들이지 않았어요. 게시물에서 직접 다시 시도해 주세요.",
   "share.copyLong": "긴 링크 복사 (아무것도 업로드되지 않음)",
-  "share.shortFailed": "짧은 링크를 만들지 못해 긴 링크를 복사했습니다."
+  "share.shortFailed": "짧은 링크를 만들지 못해 긴 링크를 복사했습니다.",
+  "share.mine": "내가 만든 짧은 링크",
+  "share.mineNote": "링크를 삭제하면 해당 목록이 서비스에서 삭제됩니다. 이미 카테고리를 저장한 사람들은 자신의 사본을 그대로 보관합니다.",
+  "share.unshare": "링크 삭제",
+  "share.unshareFailed": "링크를 삭제하지 못했습니다. 잠시 후 다시 시도해 주세요."
 }

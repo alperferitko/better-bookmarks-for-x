@@ -90,7 +90,9 @@ Only the following can, and each only as the direct result of something you do:
      was when you shared it and is not updated afterwards. The service keeps no
      account, sets no cookie and keeps no logs of its own; Cloudflare, as its
      host, processes the request like any web host does. A key to remove the
-     list again is kept in your browser.
+     list again is kept in your browser: the extension's settings list the
+     short links you made, each with a button that deletes its list from the
+     service.
    - **A long link** contains the whole list in the link itself and is not
      uploaded anywhere: it goes only where you paste it. It is always available
      from the category's menu.
@@ -127,7 +129,9 @@ under your control: you can view it in the extension, and delete it by removing
 the extension or clearing its data.
 
 A category shared with a short link is stored on the project's service until
-it is removed. To have one removed, contact the developer with its link.
+it is removed. You can remove it yourself from the extension's settings; if
+you no longer have the browser it was made in, contact the developer with its
+link.
 
 If you connect an AI service, your rights regarding what that service receives
 are exercised with that service, under its own policy.

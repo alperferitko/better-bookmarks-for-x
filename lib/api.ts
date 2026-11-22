@@ -20,7 +20,7 @@ import {
 import { isConnected, testConnection } from './ai/tagger';
 import { handleCapture } from './capture';
 import { getSettings, setSettings, type Settings } from './settings';
-import { listShared, makeShortLink, readShare, removeShared, saveShared, sharedPosts } from './shared';
+import { listShared, makeShortLink, myLinks, readShare, removeMyLink, removeShared, saveShared, sharedPosts } from './shared';
 import { SHARE_SERVICE } from './short';
 import { LOCALE_FILES } from './i18n';
 import type { Category } from './types';
@@ -56,6 +56,10 @@ export const api = {
   readShare,
   /** Stores a category on the project's service and gives its short link, or null. */
   makeShortLink,
+  /** The short links made in this browser. */
+  myLinks,
+  /** Deletes the list behind one of them from the service. */
+  removeMyLink,
   /** Whether this build can make short links at all. */
   shortLinks: async () => SHARE_SERVICE,
   saveShared,

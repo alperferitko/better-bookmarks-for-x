@@ -153,5 +153,9 @@
   "ui.quote": "Zitieren",
   "ui.repostFailed": "X hat den Repost nicht akzeptiert. Versuche es direkt am Post noch einmal.",
   "share.copyLong": "Langen Link kopieren (nichts wird hochgeladen)",
-  "share.shortFailed": "Der Kurzlink konnte nicht erstellt werden, daher wurde der lange Link kopiert."
+  "share.shortFailed": "Der Kurzlink konnte nicht erstellt werden, daher wurde der lange Link kopiert.",
+  "share.mine": "Von dir erstellte Kurzlinks",
+  "share.mineNote": "Beim Entfernen eines Links wird seine Liste aus dem Dienst gelöscht. Wer die Kategorie bereits gespeichert hat, behält seine Kopie.",
+  "share.unshare": "Link entfernen",
+  "share.unshareFailed": "Der Link konnte nicht entfernt werden. Versuche es gleich noch einmal."
 }

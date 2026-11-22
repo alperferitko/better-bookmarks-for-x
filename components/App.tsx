@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import type { RafApi } from '@/lib/api';
 import { call, onChanged, startTagging } from '@/lib/client';
 import { formatNumber, isRtl, t } from '@/lib/i18n';
+import type { MyLink } from '@/lib/shared';
 import type { Bookmark, Category } from '@/lib/types';
 import { distribute, type Theme, type View, viewFilter, viewTitleKey } from '@/lib/ui/model';
 import { encodeShare, MAX_SHARED, SHARE_VIEW, type SavedShare, shareId, shareLink, takeShare } from '@/lib/share';
@@ -111,6 +112,11 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
   const [setup, setSetup] = useState<{ step: SetupStep; first: boolean } | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [links, setLinks] = useState<MyLink[]>([]);
+  const loadLinks = useCallback(() => void call('myLinks').then(setLinks, () => {}), []);
+  useEffect(() => {
+    if (settingsOpen) loadLinks();
+  }, [settingsOpen, loadLinks]);
   const asked = useRef(false);
   /** Someone else's category, opened from a link or from the saved list. */
   const [share, setShare] = useState<OpenShare | null>(null);
@@ -554,6 +560,15 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
             setSetup({ step, first: false });
           }}
           onClose={() => setSettingsOpen(false)}
+          links={links}
+          onRemoveLink={(id) =>
+            run(
+              call('removeMyLink', id).then((gone) => {
+                if (!gone) setNotice(t('share.unshareFailed'));
+                loadLinks();
+              }),
+            )
+          }
         />
       )}
       {dialog}

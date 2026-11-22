@@ -153,5 +153,9 @@
   "ui.quote": "Citar",
   "ui.repostFailed": "X no aceptó el repost. Inténtalo de nuevo desde la propia publicación.",
   "share.copyLong": "Copiar enlace largo (no se sube nada)",
-  "share.shortFailed": "No se pudo crear el enlace corto, así que se copió el largo."
+  "share.shortFailed": "No se pudo crear el enlace corto, así que se copió el largo.",
+  "share.mine": "Enlaces cortos que has creado",
+  "share.mineNote": "Al quitar un enlace se borra su lista del servicio. Quienes ya guardaron la categoría conservan su copia.",
+  "share.unshare": "Quitar enlace",
+  "share.unshareFailed": "No se pudo quitar el enlace. Inténtalo de nuevo en un momento."
 }

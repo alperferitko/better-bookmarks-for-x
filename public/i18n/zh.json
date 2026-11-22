@@ -153,5 +153,9 @@
   "ui.quote": "引用",
   "ui.repostFailed": "X 没有接受这次转发。请直接从帖子上再试一次。",
   "share.copyLong": "复制长链接（不会上传任何内容）",
-  "share.shortFailed": "无法创建短链接，因此已复制长链接。"
+  "share.shortFailed": "无法创建短链接，因此已复制长链接。",
+  "share.mine": "你创建的短链接",
+  "share.mineNote": "移除链接会从服务中删除其列表。已经保存该分类的人仍会保留自己的副本。",
+  "share.unshare": "移除链接",
+  "share.unshareFailed": "无法移除链接，请稍后重试。"
 }

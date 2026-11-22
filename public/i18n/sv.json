@@ -153,5 +153,9 @@
   "ui.quote": "Citera",
   "ui.repostFailed": "X godtog inte repostningen. Försök igen från själva inlägget.",
   "share.copyLong": "Kopiera den långa länken (inget laddas upp)",
-  "share.shortFailed": "Den korta länken kunde inte skapas, så den långa kopierades."
+  "share.shortFailed": "Den korta länken kunde inte skapas, så den långa kopierades.",
+  "share.mine": "Korta länkar du har skapat",
+  "share.mineNote": "När du tar bort en länk raderas dess lista från tjänsten. Personer som redan sparat kategorin behåller sin egen kopia.",
+  "share.unshare": "Ta bort länk",
+  "share.unshareFailed": "Länken kunde inte tas bort. Försök igen om en stund."
 }

@@ -153,5 +153,9 @@
   "ui.quote": "Citer",
   "ui.repostFailed": "X n’a pas accepté le repost. Réessayez depuis le post lui-même.",
   "share.copyLong": "Copier le lien long (rien n'est envoyé)",
-  "share.shortFailed": "Le lien court n'a pas pu être créé, le lien long a donc été copié."
+  "share.shortFailed": "Le lien court n'a pas pu être créé, le lien long a donc été copié.",
+  "share.mine": "Liens courts que vous avez créés",
+  "share.mineNote": "Supprimer un lien efface sa liste du service. Les personnes qui ont déjà enregistré la catégorie en gardent leur copie.",
+  "share.unshare": "Supprimer le lien",
+  "share.unshareFailed": "Impossible de supprimer le lien. Réessayez dans un instant."
 }

@@ -153,5 +153,9 @@
   "ui.quote": "Citiraj",
   "ui.repostFailed": "X nije prihvatio ponovnu objavu. Pokušaj ponovno izravno s objave.",
   "share.copyLong": "Kopiraj dugu poveznicu (ništa se ne prenosi)",
-  "share.shortFailed": "Kratku poveznicu nije bilo moguće izraditi pa je kopirana duga."
+  "share.shortFailed": "Kratku poveznicu nije bilo moguće izraditi pa je kopirana duga.",
+  "share.mine": "Kratke veze koje ste izradili",
+  "share.mineNote": "Uklanjanjem veze briše se njezin popis iz usluge. Osobe koje su kategoriju već spremile zadržavaju svoju kopiju.",
+  "share.unshare": "Ukloni vezu",
+  "share.unshareFailed": "Vezu nije moguće ukloniti. Pokušajte ponovno za trenutak."
 }

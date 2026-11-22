@@ -153,5 +153,9 @@
   "ui.quote": "Aipatu",
   "ui.repostFailed": "X-k ez du berrargitalpena onartu. Saiatu berriro argitalpen beretik.",
   "share.copyLong": "Kopiatu esteka luzea (ez da ezer igotzen)",
-  "share.shortFailed": "Ezin izan da esteka laburra sortu, beraz luzea kopiatu da."
+  "share.shortFailed": "Ezin izan da esteka laburra sortu, beraz luzea kopiatu da.",
+  "share.mine": "Sortu dituzun esteka laburrak",
+  "share.mineNote": "Esteka bat kentzean, bere zerrenda zerbitzutik ezabatzen da. Kategoria lehendik gorde dutenek beren kopia gordetzen dute.",
+  "share.unshare": "Kendu esteka",
+  "share.unshareFailed": "Ezin izan da esteka kendu. Saiatu berriro une batean."
 }

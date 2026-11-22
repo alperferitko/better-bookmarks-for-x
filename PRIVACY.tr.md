@@ -94,7 +94,9 @@ sonucudur:
      hesap, çerez ya da servisin kendi tuttuğu bir kayıt (log) yoktur;
      Cloudflare, barındırıcı olarak isteği her web barındırıcısı gibi işler ve
      verileri yurt dışında işleyebilir. Listeyi yeniden kaldırmaya yarayan
-     anahtar tarayıcında tutulur.
+     anahtar tarayıcında tutulur: eklentinin ayarlarında oluşturduğun kısa
+     bağlantılar listelenir ve her birinin yanındaki düğme listesini servisten
+     siler.
    - **Uzun bağlantı**, listenin tamamını bağlantının kendisinde taşır ve
      hiçbir yere yüklenmez: yalnızca senin yapıştırdığın yere gider. Kategori
      menüsünden her zaman kullanılabilir.
@@ -139,7 +141,8 @@ Eklentide analiz, izleme, reklam ya da uzaktan yüklenen kod yoktur.
   doğrudan tarayıcından gönderilir; bu servis yurt dışında bulunabilir.
   Bu özelliği açmak tamamen isteğe bağlıdır ve her zaman kapatılabilir.
 - **Hakların (KVKK m. 11):** Kısa bağlantıyla paylaştığın kategori, kaldırılana
-  kadar projenin servisinde saklanır; kaldırılmasını istersen bağlantısıyla
+  kadar projenin servisinde saklanır; eklentinin ayarlarından kendin
+  kaldırabilirsin, oluşturduğun tarayıcıya artık erişemiyorsan bağlantısıyla
   birlikte geliştiriciye ulaşabilirsin. Bunun dışında geliştiricide sana ait
   hiçbir veri bulunmadığından,
   geliştirici tarafından sağlanabilecek, düzeltilebilecek ya da silinebilecek

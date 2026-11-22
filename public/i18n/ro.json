@@ -153,5 +153,9 @@
   "ui.quote": "Citează",
   "ui.repostFailed": "X nu a acceptat repostarea. Încearcă din nou chiar din postare.",
   "share.copyLong": "Copiază linkul lung (nu se încarcă nimic)",
-  "share.shortFailed": "Linkul scurt nu a putut fi creat, așa că a fost copiat cel lung."
+  "share.shortFailed": "Linkul scurt nu a putut fi creat, așa că a fost copiat cel lung.",
+  "share.mine": "Linkuri scurte create de tine",
+  "share.mineNote": "Eliminarea unui link șterge lista lui din serviciu. Cei care au salvat deja categoria își păstrează copia.",
+  "share.unshare": "Elimină linkul",
+  "share.unshareFailed": "Linkul nu a putut fi eliminat. Încearcă din nou peste puțin timp."
 }

@@ -153,5 +153,9 @@
   "ui.quote": "Citar",
   "ui.repostFailed": "X non aceptou a republicación. Téntao de novo desde a propia publicación.",
   "share.copyLong": "Copiar a ligazón longa (non se sube nada)",
-  "share.shortFailed": "Non se puido crear a ligazón curta, así que se copiou a longa."
+  "share.shortFailed": "Non se puido crear a ligazón curta, así que se copiou a longa.",
+  "share.mine": "Ligazóns curtas que creaches",
+  "share.mineNote": "Ao quitar unha ligazón bórrase a súa lista do servizo. Quen xa gardou a categoría conserva a súa copia.",
+  "share.unshare": "Quitar ligazón",
+  "share.unshareFailed": "Non se puido quitar a ligazón. Téntao de novo nun momento."
 }

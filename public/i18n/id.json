@@ -153,5 +153,9 @@
   "ui.quote": "Kutip",
   "ui.repostFailed": "X tidak menerima posting ulang. Coba lagi dari postingannya langsung.",
   "share.copyLong": "Salin tautan panjang (tidak ada yang diunggah)",
-  "share.shortFailed": "Tautan pendek tidak dapat dibuat, jadi tautan panjang yang disalin."
+  "share.shortFailed": "Tautan pendek tidak dapat dibuat, jadi tautan panjang yang disalin.",
+  "share.mine": "Tautan pendek yang Anda buat",
+  "share.mineNote": "Menghapus tautan akan menghapus daftarnya dari layanan. Orang yang sudah menyimpan kategori tetap memiliki salinannya.",
+  "share.unshare": "Hapus tautan",
+  "share.unshareFailed": "Tautan tidak dapat dihapus. Coba lagi sebentar lagi."
 }

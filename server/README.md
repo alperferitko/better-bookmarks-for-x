@@ -33,8 +33,9 @@ you deploy this Worker and build with its address:
    `WXT_SHARE_SERVICE=https://bbx-share.<your-subdomain>.workers.dev`
    and run `pnpm build`
 
-Cloudflare's free plan is enough for this. To limit abuse, add a rate-limiting
-rule for `POST /api/c` in the Cloudflare dashboard.
+Cloudflare's free plan is enough for this. `wrangler.toml` limits one address
+to ten new lists a minute; the limit is approximate, as Cloudflare counts it
+per location.
 
 The code that runs is the code in this folder, but nobody outside can verify
 that for a deployed service. If that matters to you, use long links: they are

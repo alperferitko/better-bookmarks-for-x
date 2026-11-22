@@ -153,5 +153,9 @@
   "ui.quote": "I-quote",
   "ui.repostFailed": "Hindi tinanggap ng X ang repost. Subukan ulit mula mismo sa post.",
   "share.copyLong": "Kopyahin ang mahabang link (walang ina-upload)",
-  "share.shortFailed": "Hindi nagawa ang maikling link, kaya ang mahaba ang nakopya."
+  "share.shortFailed": "Hindi nagawa ang maikling link, kaya ang mahaba ang nakopya.",
+  "share.mine": "Mga maikling link na ginawa mo",
+  "share.mineNote": "Kapag inalis ang isang link, made-delete ang listahan nito sa serbisyo. Ang mga nakapag-save na ng kategorya ay mananatili ang kanilang kopya.",
+  "share.unshare": "Alisin ang link",
+  "share.unshareFailed": "Hindi naalis ang link. Subukan muli sa ilang sandali."
 }

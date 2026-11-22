@@ -153,5 +153,9 @@
   "ui.quote": "Cita",
   "ui.repostFailed": "X no ha acceptat la republicació. Torna-ho a provar des de la mateixa publicació.",
   "share.copyLong": "Copia l'enllaç llarg (no es puja res)",
-  "share.shortFailed": "No s'ha pogut crear l'enllaç curt, així que s'ha copiat el llarg."
+  "share.shortFailed": "No s'ha pogut crear l'enllaç curt, així que s'ha copiat el llarg.",
+  "share.mine": "Enllaços curts que has creat",
+  "share.mineNote": "Si elimines un enllaç, se n'esborra la llista del servei. Qui ja ha desat la categoria en conserva la còpia.",
+  "share.unshare": "Elimina l'enllaç",
+  "share.unshareFailed": "No s'ha pogut eliminar l'enllaç. Torna-ho a provar d'aquí a un moment."
 }

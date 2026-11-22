@@ -153,5 +153,9 @@
   "ui.quote": "Citar",
   "ui.repostFailed": "O X não aceitou o repost. Tente de novo a partir do próprio post.",
   "share.copyLong": "Copiar link longo (nada é enviado)",
-  "share.shortFailed": "Não foi possível criar o link curto, então o longo foi copiado."
+  "share.shortFailed": "Não foi possível criar o link curto, então o longo foi copiado.",
+  "share.mine": "Links curtos que você criou",
+  "share.mineNote": "Remover um link apaga a lista dele do serviço. Quem já salvou a categoria continua com a própria cópia.",
+  "share.unshare": "Remover link",
+  "share.unshareFailed": "Não foi possível remover o link. Tente novamente em instantes."
 }

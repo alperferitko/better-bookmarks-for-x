@@ -153,5 +153,9 @@
   "ui.quote": "Citovať",
   "ui.repostFailed": "X repost neprijal. Skúste to znova priamo z príspevku.",
   "share.copyLong": "Kopírovať dlhý odkaz (nič sa nenahráva)",
-  "share.shortFailed": "Krátky odkaz sa nepodarilo vytvoriť, preto bol skopírovaný dlhý."
+  "share.shortFailed": "Krátky odkaz sa nepodarilo vytvoriť, preto bol skopírovaný dlhý.",
+  "share.mine": "Krátke odkazy, ktoré ste vytvorili",
+  "share.mineNote": "Odstránením odkazu sa jeho zoznam vymaže zo služby. Ľudia, ktorí kategóriu už uložili, si ponechajú svoju kópiu.",
+  "share.unshare": "Odstrániť odkaz",
+  "share.unshareFailed": "Odkaz sa nepodarilo odstrániť. Skúste to o chvíľu znova."
 }

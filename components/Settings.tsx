@@ -1,8 +1,9 @@
 import { useEffect } from 'preact/hooks';
 import type { RafApi } from '@/lib/api';
+import type { MyLink } from '@/lib/shared';
 import { t } from '@/lib/i18n';
 import type { Columns } from '@/lib/types';
-import { CheckIcon, ChevronRight, CloseIcon } from './icons';
+import { CheckIcon, ChevronRight, CloseIcon, TrashIcon } from './icons';
 import type { SetupStep } from './Setup';
 
 type Settings = Awaited<ReturnType<RafApi['getSettings']>>;
@@ -19,10 +20,13 @@ type Props = {
   /** Opens one of the longer screens: import, AI, privacy. */
   onStep: (step: SetupStep) => void;
   onClose: () => void;
+  /** The short links made in this browser. */
+  links: MyLink[];
+  onRemoveLink: (id: string) => void;
 };
 
 /** Every setting in one window that takes the room it needs, so nothing hides below a fold. */
-export function Settings({ settings, onSet, onStep, onClose }: Props) {
+export function Settings({ settings, onSet, onStep, onClose, links, onRemoveLink }: Props) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey, true);
@@ -79,6 +83,26 @@ export function Settings({ settings, onSet, onStep, onClose }: Props) {
               </span>
             </button>
           </div>
+
+          {links.length > 0 && (
+            <>
+              <h3 class="set-head">{t('share.mine')}</h3>
+              <p class="note">{t('share.mineNote')}</p>
+              <ul class="links">
+                {links.map((link) => (
+                  <li key={link.id}>
+                    <span class="item-label">
+                      {link.name}
+                      <small>{link.link.replace(/^https:\/\//, '')}</small>
+                    </span>
+                    <button class="mini" type="button" aria-label={`${t('share.unshare')}: ${link.name}`} title={t('share.unshare')} onClick={() => onRemoveLink(link.id)}>
+                      <TrashIcon />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </div>
     </div>
