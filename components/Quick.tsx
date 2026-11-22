@@ -55,6 +55,19 @@ export function Quick({ tweetId, theme, categories: given, initial, onClose }: P
     };
   }, [onClose]);
 
+  // The wheel moves the list from anywhere on the window, and never the page behind it.
+  useEffect(() => {
+    const box = ref.current;
+    if (!box) return;
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const list = box.querySelector('.quick-list');
+      if (list) list.scrollTop += event.deltaMode === 1 ? event.deltaY * 32 : event.deltaY;
+    };
+    box.addEventListener('wheel', onWheel, { passive: false });
+    return () => box.removeEventListener('wheel', onWheel);
+  }, []);
+
   const toggle = (categoryId: string) => {
     const on = !chosen.includes(categoryId);
     setChosen(on ? [...chosen, categoryId] : chosen.filter((c) => c !== categoryId));

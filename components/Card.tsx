@@ -122,9 +122,9 @@ function RichText({ text }: { text: string }) {
   );
 }
 
-type StatProps = { icon: preact.ComponentChildren; count: number | null; label: string; on?: 'liked' | 'reposted' | false | undefined; onClick?: (() => void) | undefined };
+type StatProps = { icon: preact.ComponentChildren; count: number | null; label: string; kind?: string; on?: 'liked' | 'reposted' | false | undefined; onClick?: (() => void) | undefined };
 
-function Stat({ icon, count, label, on, onClick }: StatProps) {
+function Stat({ icon, count, label, kind, on, onClick }: StatProps) {
   if (count === null) return null;
   if (onClick)
     return (
@@ -134,7 +134,7 @@ function Stat({ icon, count, label, on, onClick }: StatProps) {
       </button>
     );
   return (
-    <span class="stat" data-on={on || undefined} title={label} aria-label={`${label}: ${count}`}>
+    <span class={kind ? `stat ${kind}` : 'stat'} data-on={on || undefined} title={label} aria-label={`${label}: ${count}`}>
       {icon}
       <span>{formatCount(count, getLocale())}</span>
     </span>
@@ -299,7 +299,7 @@ export function Card({ bookmark, categories, onTag, onSelectCategory, onOpen, re
               on={stats.liked && 'liked'}
               onClick={readOnly || !handlers.onLike ? undefined : () => handlers.onLike?.(bookmark.id, !stats.liked)}
             />
-            <Stat icon={<ViewsIcon />} count={stats.views} label={t('ui.views')} />
+            <Stat icon={<ViewsIcon />} count={stats.views} label={t('ui.views')} kind="views" />
           </div>
         )}
         {!readOnly && <PostActions bookmark={bookmark} categories={categories} {...handlers} />}

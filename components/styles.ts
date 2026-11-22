@@ -147,8 +147,8 @@ svg { flex: none; }
 .seek:hover::-webkit-slider-thumb, .seek:focus-visible::-webkit-slider-thumb { opacity: 1; }
 
 /* --- the row under a post --- */
-.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; margin: 0 -8px -4px; min-height: 36px; cursor: default; }
-.stats { display: flex; align-items: center; gap: 4px 16px; min-width: 0; min-height: 28px; padding-left: 8px; color: var(--sub); font-size: 13px; }
+.foot { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 0 8px; margin: 0 -8px -4px; min-height: 36px; cursor: default; }
+.stats { display: flex; flex: 0 1 auto; align-items: center; gap: 4px 16px; min-width: 0; min-height: 28px; padding-left: 8px; color: var(--sub); font-size: 13px; }
 .stat { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .stat.act { margin: 0 -6px; padding: 4px 6px; border-radius: 999px; color: inherit; cursor: pointer; }
 .stats .pop .stat.act:hover { color: var(--reposted); background: color-mix(in srgb, var(--reposted) 12%, transparent); }
@@ -159,7 +159,11 @@ svg { flex: none; }
 .stat[data-on="liked"] { color: var(--liked); }
 .stat[data-on="liked"] svg { fill: currentColor; }
 .stat[data-on="reposted"] { color: var(--reposted); }
-.actions { display: flex; align-items: center; margin-left: auto; }
+.actions { display: flex; flex: none; align-items: center; margin-left: auto; }
+/* A narrow card keeps the one line by giving up room, then the view count. */
+@container (max-width: 360px) { .stats { gap: 4px 10px; } .actions .icon { min-width: 32px; padding: 0 7px; } }
+@container (max-width: 310px) { .stat.views { display: none; } }
+@container (max-width: 250px) { .stats { gap: 4px 6px; } .actions .icon { min-width: 28px; padding: 0 5px; } }
 
 
 .icon { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 36px; height: 36px; padding: 0 9px; border-radius: 999px; color: var(--sub); }
@@ -238,15 +242,20 @@ svg { flex: none; }
 .toast { position: absolute; left: 50%; bottom: 24px; z-index: 40; display: flex; align-items: center; gap: 12px; transform: translateX(-50%); max-width: min(420px, 90%); padding: 12px 16px; border-radius: 8px; background: var(--accent); color: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35); }
 
 /* --- the small window shown after bookmarking a post --- */
-.quick { position: relative; display: flex; flex-direction: column; width: 320px; max-width: calc(100vw - 48px); max-height: min(520px, calc(100vh - 96px)); border-radius: 16px; background: var(--bg); box-shadow: var(--shadow); overflow: hidden; }
-.quick-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 8px; font-size: 17px; }
-.quick-list { overflow-y: auto; padding-bottom: 10px; }
-.quick-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 16px; text-align: left; }
+.quick { position: relative; display: flex; flex-direction: column; width: 264px; max-width: calc(100vw - 16px); max-height: min(336px, calc(100vh - 16px)); animation: quick-in 90ms ease-out; border-radius: 16px; background: var(--bg); box-shadow: var(--shadow); overflow: hidden; }
+@keyframes quick-in { from { opacity: 0; transform: scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .quick { animation: none; } }
+.quick-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 6px; font-size: 15px; }
+.quick .tick { width: 20px; height: 20px; }
+.quick .tick svg { width: 12px; height: 12px; }
+.quick-list { overflow-y: auto; overscroll-behavior: contain; padding-bottom: 6px; }
+.quick-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 5px 12px; text-align: left; font-size: 14px; }
 .quick-row:hover, .quick-row:focus-visible { background: var(--hover); outline: none; }
-.quick-thumb { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; background: var(--card); color: var(--sub); font-size: 22px; line-height: 1; object-fit: cover; }
+.quick-thumb { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: var(--card); color: var(--sub); font-size: 17px; line-height: 1; object-fit: cover; }
 .quick-thumb.accent { background: var(--accent-soft); color: var(--accent); }
 .quick-name { flex: 1; min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.quick-name small { display: block; font-weight: 400; font-size: 13px; color: var(--sub); }
+.quick-name small { display: block; font-weight: 400; font-size: 12px; color: var(--sub); }
+.quick-thumb svg { width: 18px; height: 18px; }
 .tick { flex: none; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 2px solid var(--sub); border-radius: 999px; color: #fff; }
 .tick[data-on="true"] { background: var(--accent); border-color: var(--accent); }
 .tick svg { width: 14px; height: 14px; stroke-width: 3; }

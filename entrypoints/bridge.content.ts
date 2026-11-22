@@ -40,29 +40,65 @@ export default defineContentScript({
       });
     };
 
+    // The small "add to a category" window. It opens as soon as X sends the bookmark,
+    // next to the button that was pressed, and goes away again if X refuses.
+    type Scope = {
+      __rafQuick?: (id: string) => void;
+      __rafQuickClose?: () => void;
+      __rafQuickPending?: string;
+      __rafQuickAnchor?: { left: number; top: number; right: number; bottom: number; at: number };
+    };
+    const scope = globalThis as Scope;
+    let offered: string | null = null;
+    const loadQuick = () => (scope.__rafQuick ? Promise.resolve() : tell({ type: INJECT_QUICK_TYPE }).then(() => {}, () => {}));
+    const offer = (tweetId: string) => {
+      if (offered === tweetId) return;
+      offered = tweetId;
+      // Left where the window's script finds it, in case that script is still starting.
+      scope.__rafQuickPending = tweetId;
+      void loadQuick().then(() => {
+        const id = scope.__rafQuickPending;
+        if (!id || !scope.__rafQuick) return;
+        delete scope.__rafQuickPending;
+        scope.__rafQuick(id);
+      });
+    };
+
+    // A press on X's bookmark button: remember where it is, and have the window's script ready.
+    window.addEventListener(
+      'pointerdown',
+      (event) => {
+        const button = (event.target as Element | null)?.closest?.('[data-testid="bookmark"]');
+        if (!button) return;
+        const { left, top, right, bottom } = button.getBoundingClientRect();
+        scope.__rafQuickAnchor = { left, top, right, bottom, at: Date.now() };
+        void loadQuick();
+      },
+      { capture: true, passive: true },
+    );
+
     window.addEventListener('message', (event) => {
       if (event.source !== window || event.origin !== window.location.origin) return;
       const data = event.data as InterceptorMessage | undefined;
       if (!data || data.source !== 'raf-interceptor') return;
       if (data.kind === 'route') return maybeLoadUi(data.path);
+      if (data.kind === 'saving') {
+        const tweetId = parseMutation(data.requestBody)?.tweetId;
+        if (tweetId) offer(tweetId);
+        return;
+      }
       if (data.kind !== 'capture') return;
       bridge.handle(data);
-      // The user just bookmarked a post: offer its categories in a small window.
-      if (data.operation === 'CreateBookmark' && data.status === 200) {
+      if (data.operation === 'CreateBookmark') {
         const tweetId = parseMutation(data.requestBody)?.tweetId;
-        if (tweetId) {
-          // The post is left where the small window's script finds it, in case that script
-          // is still starting when the answer below arrives.
-          const scope = globalThis as { __rafQuick?: (id: string) => void; __rafQuickPending?: string };
-          scope.__rafQuickPending = tweetId;
-          const show = () => {
-            const id = scope.__rafQuickPending;
-            if (!id || !scope.__rafQuick) return;
-            delete scope.__rafQuickPending;
-            scope.__rafQuick(id);
-          };
-          void tell({ type: INJECT_QUICK_TYPE }).then(show, show);
+        if (!tweetId) return;
+        if (data.status === 200) offer(tweetId);
+        else if (offered === tweetId) {
+          // X did not save it after all.
+          delete scope.__rafQuickPending;
+          scope.__rafQuickClose?.();
         }
+        if (offered === tweetId) offered = null;
       }
     });
 

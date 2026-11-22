@@ -12,6 +12,8 @@ export type InterceptorMessage =
       responseText: string;
     }
   | { source: 'raf-interceptor'; kind: 'route'; path: string }
+  /** X has just sent the request that bookmarks a post; its answer follows as a capture. */
+  | { source: 'raf-interceptor'; kind: 'saving'; requestBody: string | null }
   /** The outcome of a command, matched to it by `id`. */
   | { source: 'raf-interceptor'; kind: 'result'; id: string; ok: boolean };
 
@@ -55,6 +57,7 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
       const operation = classifyRequest(url);
       if (operation) {
         const requestBody = typeof init?.body === 'string' ? init.body : null;
+        if (operation === 'CreateBookmark') safePost({ source: 'raf-interceptor', kind: 'saving', requestBody });
         promise
           .then((response) =>
             response
@@ -116,6 +119,7 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
     const info = tracked.get(this);
     if (info) {
       const requestBody = typeof body === 'string' ? body : null;
+      if (info.operation === 'CreateBookmark') safePost({ source: 'raf-interceptor', kind: 'saving', requestBody });
       this.addEventListener('load', () => {
         try {
           if (this.responseType !== '' && this.responseType !== 'text') return;

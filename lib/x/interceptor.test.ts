@@ -87,7 +87,9 @@ describe('installInterceptor', () => {
     });
     await flush();
 
-    expect(posted[0]).toMatchObject({
+    // Said at once, before X answers, so the category window can open without waiting.
+    expect(posted[0]).toEqual({ source: 'raf-interceptor', kind: 'saving', requestBody: '{"variables":{"tweet_id":"1"}}' });
+    expect(posted[1]).toMatchObject({
       operation: 'CreateBookmark',
       requestBody: '{"variables":{"tweet_id":"1"}}',
     });
