@@ -15,6 +15,9 @@ function changed(...tables: TableName[]): void {
   for (const listener of listeners) listener(tables);
 }
 
+/** Tells every open view that something it shows has changed. */
+export const touch = changed;
+
 // --- helpers --------------------------------------------------------------
 
 /** Comparison form of a category name: case and spacing do not make a new category. */

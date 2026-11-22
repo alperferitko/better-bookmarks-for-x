@@ -125,5 +125,17 @@
   "setup.effortMedium": "Közepes",
   "setup.effortHigh": "Magas",
   "ui.copyLinks": "Összes link másolása",
-  "ui.linksCopied": "{n} link kimásolva"
+  "ui.linksCopied": "{n} link kimásolva",
+  "share.copy": "Kategória megosztása",
+  "share.copied": "A kategória linkje kimásolva. Bárki megnyithatja, akinek megvan a Better Bookmarks for X.",
+  "share.tooMany": "A link kimásolva az első {n} bejegyzéssel. Egy linkbe ennél több nem fér.",
+  "share.by": "Megosztotta: {name}",
+  "share.save": "Kategória mentése",
+  "share.saved": "Elmentve a listádba",
+  "share.remove": "Eltávolítás a listámról",
+  "share.note": "Mentéskor a kategória a listádban marad. A bejegyzései nem kerülnek a saját könyvjelzőid közé.",
+  "share.heading": "Mások által mentett",
+  "share.loading": "Bejegyzések betöltése…",
+  "share.missing": "{n} bejegyzést nem sikerült betölteni. Lehet, hogy törölték vagy priváttá tették őket.",
+  "share.invalid": "A kategória linkjét nem sikerült beolvasni."
 }

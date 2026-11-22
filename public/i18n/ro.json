@@ -125,5 +125,17 @@
   "setup.effortMedium": "Mediu",
   "setup.effortHigh": "Ridicat",
   "ui.copyLinks": "Copiază toate linkurile",
-  "ui.linksCopied": "{n} linkuri copiate"
+  "ui.linksCopied": "{n} linkuri copiate",
+  "share.copy": "Partajează această categorie",
+  "share.copied": "Linkul categoriei a fost copiat. Îl poate deschide oricine are Better Bookmarks for X.",
+  "share.tooMany": "Linkul a fost copiat cu primele {n} postări. Mai multe nu încap într-un link.",
+  "share.by": "Partajată de {name}",
+  "share.save": "Salvează categoria",
+  "share.saved": "Salvată în lista ta",
+  "share.remove": "Elimină din lista mea",
+  "share.note": "Prin salvare, categoria rămâne în lista ta. Postările ei nu se adaugă la marcajele tale.",
+  "share.heading": "Salvate de la alții",
+  "share.loading": "Se încarcă postările…",
+  "share.missing": "{n} postări nu au putut fi încărcate. Este posibil să fi fost șterse sau făcute private.",
+  "share.invalid": "Linkul acestei categorii nu a putut fi citit."
 }

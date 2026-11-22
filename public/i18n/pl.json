@@ -125,5 +125,17 @@
   "setup.effortMedium": "Średni",
   "setup.effortHigh": "Wysoki",
   "ui.copyLinks": "Kopiuj wszystkie linki",
-  "ui.linksCopied": "Skopiowano linki: {n}"
+  "ui.linksCopied": "Skopiowano linki: {n}",
+  "share.copy": "Udostępnij tę kategorię",
+  "share.copied": "Link do kategorii skopiowany. Każdy, kto ma Better Bookmarks for X, może go otworzyć.",
+  "share.tooMany": "Link skopiowany z pierwszymi {n} postami. Więcej nie mieści się w linku.",
+  "share.by": "Udostępnia: {name}",
+  "share.save": "Zapisz kategorię",
+  "share.saved": "Zapisano na twojej liście",
+  "share.remove": "Usuń z mojej listy",
+  "share.note": "Zapisanie zostawia tę kategorię na twojej liście. Jej posty nie są dodawane do twoich zakładek.",
+  "share.heading": "Zapisane od innych",
+  "share.loading": "Wczytywanie postów…",
+  "share.missing": "Nie udało się wczytać postów: {n}. Mogły zostać usunięte lub ustawione jako prywatne.",
+  "share.invalid": "Nie udało się odczytać linku do tej kategorii."
 }

@@ -59,6 +59,16 @@ afterEach(() => {
 });
 
 describe('Card', () => {
+  it('only shows a post from someone else’s list: no filing, pinning or removing', () => {
+    const onOpen = vi.fn();
+    const root = mount(bookmark({ categoryIds: ['c1'] }), { readOnly: true, onOpen });
+    expect(root.querySelector('.who')!.textContent).toContain('Some One');
+    expect(root.querySelector('.foot button')).toBeNull();
+    expect(root.querySelector('.tags')).toBeNull();
+    click(root.querySelector('.who'));
+    expect(onOpen).toHaveBeenCalledWith('https://x.com/someone/status/1');
+  });
+
   it('shows the author and renders the text as text, never as markup', () => {
     const root = mount(bookmark());
     expect(root.querySelector('.who')!.textContent).toContain('Some One');

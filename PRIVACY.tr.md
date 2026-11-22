@@ -30,6 +30,7 @@ Aşağıdakilerin tamamı, cihazındaki tarayıcının kendi depolama alanında 
 | Ayarların | Yerleşim, dil, ses düzeyi vb. |
 | Girdiysen yapay zeka API anahtarın | Seçtiğin servise istek gönderebilmek için |
 | Kullandığın her X hesabının sayısal kimliği | Hesapların yer işaretlerini birbirinden ayrı tutmak için |
+| Kaydettiğin paylaşılan kategoriler ve içlerindeki herkese açık gönderiler | X'e her seferinde sormadan yeniden gösterebilmek için |
 
 Yer işaretlerinin kopyası, sen x.com'dayken X'in tarayıcına kendiliğinden
 gönderdiği yer işareti sayfaları okunarak oluşturulur. Tek seferlik "tümünü içe
@@ -41,7 +42,7 @@ eklenti ayarlarından da temizleyebilirsin.
 
 ## Tarayıcından ne çıkar
 
-Yalnızca iki şey çıkabilir; ikisi de doğrudan senin yaptığın bir işlemin
+Yalnızca aşağıdakiler çıkabilir; her biri doğrudan senin yaptığın bir işlemin
 sonucudur:
 
 1. **Bir yer işaretini "tamamen kaldırmak".** Bunu seçtiğinde eklenti, X'in
@@ -61,12 +62,28 @@ sonucudur:
    önce bu metinleri okumanı öneririz. Otomatik kategorilendirmeyi dilediğin
    zaman eklenti ayarlarından kapatabilir, anahtarını silebilirsin.
 
+3. **Bir kategoriyi paylaşmak.** "Bu kategoriyi paylaş" düğmesine bastığında
+   panona bir bağlantı kopyalanır. Bağlantının kendisi kategorinin adını,
+   emojisini, X kullanıcı adını ve görünen adını, bir de içindeki gönderilerin
+   kimliklerini taşır. Hiçbir yere yüklenmez: yalnızca senin yapıştırdığın yere
+   gider ve bağlantıya sahip olan herkes o listeyi okuyabilir. Diğer
+   kategorilerin ve yer işaretlerin bağlantıda yer almaz.
+4. **Birinin paylaştığı kategoriyi açmak.** Gönderileri gösterebilmek için
+   eklenti, X'in herkese açık "gömülü gönderi" servisinden
+   (cdn.syndication.twimg.com) her gönderiyi kimliğiyle ister. Bu isteklerde
+   çerez ya da giriş bilgisi bulunmaz. Gönderiler sana gösterilir, yer
+   işaretlerine eklenmez; kategoriyi kaydetmek yalnızca bağlantısını listende
+   tutar.
+
 Eklentide analiz, izleme, reklam ya da uzaktan yüklenen kod yoktur.
 
 ## İzinler ve ne işe yaradıkları
 
 - **x.com ve twitter.com erişimi**: arayüzü yer işaretleri sayfasına eklemek ve
   X'in tarayıcına gönderdiği yer işareti sayfalarını okumak için.
+- **cdn.syndication.twimg.com erişimi**: X'in gömülü gönderiler için herkese
+  açık servisi; yalnızca seninle paylaşılan bir kategorinin gönderilerini
+  göstermek için kullanılır.
 - **Depolama**: yukarıda anlatılan arşivi ve ayarları cihazında tutmak için.
 - **Betik çalıştırma (scripting)**: arayüzü her sayfada değil, yalnızca yer
   işaretlerini açtığında yüklemek için.

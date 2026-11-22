@@ -249,6 +249,13 @@ svg { flex: none; }
 @keyframes coach-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* --- the first-run window and the settings windows --- */
+.shared-head { display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.shared-text { flex: 1; min-width: 0; }
+.shared-text p { margin: 0 0 2px; }
+.pill svg { width: 16px; height: 16px; }
+.pill.ghost[aria-pressed="true"] { font-weight: 700; }
+.nav .label small { color: var(--sub); font-weight: 400; }
+.bar h1 .cat-icon { vertical-align: -3px; }
 .more { height: 1px; }
 .modal-back { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: rgba(91, 112, 131, 0.4); }
 .modal { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 560px; max-height: 100%; overflow: hidden; border-radius: 16px; background: var(--bg); box-shadow: var(--shadow); }

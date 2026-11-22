@@ -125,5 +125,17 @@
   "setup.effortMedium": "中",
   "setup.effortHigh": "高",
   "ui.copyLinks": "复制所有链接",
-  "ui.linksCopied": "已复制 {n} 个链接"
+  "ui.linksCopied": "已复制 {n} 个链接",
+  "share.copy": "分享此分类",
+  "share.copied": "已复制分类链接。任何安装了 Better Bookmarks for X 的人都能打开。",
+  "share.tooMany": "已复制链接，包含前 {n} 条帖子。更多帖子放不进一个链接。",
+  "share.by": "由 {name} 分享",
+  "share.save": "保存分类",
+  "share.saved": "已保存到你的列表",
+  "share.remove": "从我的列表中移除",
+  "share.note": "保存后，此分类会留在你的列表中。其中的帖子不会被加入你自己的书签。",
+  "share.heading": "保存自他人",
+  "share.loading": "正在加载帖子…",
+  "share.missing": "有 {n} 条帖子无法加载。它们可能已被删除或设为私密。",
+  "share.invalid": "无法读取此分类链接。"
 }

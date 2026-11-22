@@ -125,5 +125,17 @@
   "setup.effortMedium": "Ertaina",
   "setup.effortHigh": "Handia",
   "ui.copyLinks": "Kopiatu esteka guztiak",
-  "ui.linksCopied": "{n} esteka kopiatu dira"
+  "ui.linksCopied": "{n} esteka kopiatu dira",
+  "share.copy": "Partekatu kategoria hau",
+  "share.copied": "Kategoriaren esteka kopiatu da. Better Bookmarks for X duen edonork ireki dezake.",
+  "share.tooMany": "Esteka kopiatu da, lehen {n} argitalpenekin. Gehiago ez dira esteka batean sartzen.",
+  "share.by": "Partekatzailea: {name}",
+  "share.save": "Gorde kategoria",
+  "share.saved": "Zure zerrendan gorde da",
+  "share.remove": "Kendu nire zerrendatik",
+  "share.note": "Gordetzean, kategoria zure zerrendan geratzen da. Bere argitalpenak ez dira zure laster-marketara gehitzen.",
+  "share.heading": "Besteengandik gordeak",
+  "share.loading": "Argitalpenak kargatzen…",
+  "share.missing": "{n} argitalpen ezin izan dira kargatu. Agian ezabatu dituzte edo pribatu bihurtu dituzte.",
+  "share.invalid": "Ezin izan da kategoria honen esteka irakurri."
 }

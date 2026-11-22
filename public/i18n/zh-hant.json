@@ -125,5 +125,17 @@
   "setup.effortMedium": "中",
   "setup.effortHigh": "高",
   "ui.copyLinks": "複製所有連結",
-  "ui.linksCopied": "已複製 {n} 個連結"
+  "ui.linksCopied": "已複製 {n} 個連結",
+  "share.copy": "分享此分類",
+  "share.copied": "已複製分類連結。任何安裝了 Better Bookmarks for X 的人都能開啟。",
+  "share.tooMany": "已複製連結，包含前 {n} 則貼文。更多貼文放不進一個連結。",
+  "share.by": "由 {name} 分享",
+  "share.save": "儲存分類",
+  "share.saved": "已儲存到你的清單",
+  "share.remove": "從我的清單中移除",
+  "share.note": "儲存後，此分類會留在你的清單中。其中的貼文不會被加入你自己的書籤。",
+  "share.heading": "儲存自他人",
+  "share.loading": "正在載入貼文…",
+  "share.missing": "有 {n} 則貼文無法載入。它們可能已被刪除或設為私人。",
+  "share.invalid": "無法讀取此分類連結。"
 }

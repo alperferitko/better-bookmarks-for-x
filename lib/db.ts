@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
-import type { Bookmark, Category } from './types';
+import type { SavedShare } from './share';
+import type { Bookmark, Category, Tweet } from './types';
 
 /**
  * The archive. It lives in the extension's own storage, not in x.com's: X's
@@ -10,6 +11,10 @@ class RafDatabase extends Dexie {
   categories!: Table<Category, string>;
   /** Bookmarks the user deleted from the archive, so a later capture does not bring them back. */
   removed!: Table<{ id: string }, string>;
+  /** Categories other people shared that the user kept in their list. */
+  shared!: Table<SavedShare, string>;
+  /** The content of posts in shared categories, as X's public service gave it. Not the user's bookmarks. */
+  sharedPosts!: Table<Tweet, string>;
 
   constructor(name: string) {
     super(name);
@@ -30,6 +35,7 @@ class RafDatabase extends Dexie {
             delete bookmark.categoryId;
           }),
       );
+    this.version(4).stores({ shared: 'id', sharedPosts: 'id' });
   }
 }
 

@@ -125,5 +125,17 @@
   "setup.effortMedium": "Sederhana",
   "setup.effortHigh": "Tinggi",
   "ui.copyLinks": "Salin semua pautan",
-  "ui.linksCopied": "{n} pautan disalin"
+  "ui.linksCopied": "{n} pautan disalin",
+  "share.copy": "Kongsi kategori ini",
+  "share.copied": "Pautan kategori disalin. Sesiapa yang ada Better Bookmarks for X boleh membukanya.",
+  "share.tooMany": "Pautan disalin dengan {n} hantaran pertama. Lebih daripada itu tidak muat dalam satu pautan.",
+  "share.by": "Dikongsi oleh {name}",
+  "share.save": "Simpan kategori",
+  "share.saved": "Disimpan dalam senarai anda",
+  "share.remove": "Alih keluar daripada senarai saya",
+  "share.note": "Dengan menyimpan, kategori ini kekal dalam senarai anda. Hantarannya tidak ditambah ke tanda buku anda sendiri.",
+  "share.heading": "Disimpan daripada orang lain",
+  "share.loading": "Memuatkan hantaran…",
+  "share.missing": "{n} hantaran tidak dapat dimuatkan. Mungkin ia telah dipadam atau dijadikan peribadi.",
+  "share.invalid": "Pautan kategori ini tidak dapat dibaca."
 }

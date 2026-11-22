@@ -125,5 +125,17 @@
   "setup.effortMedium": "Srednja",
   "setup.effortHigh": "Visoka",
   "ui.copyLinks": "Kopiraj sve poveznice",
-  "ui.linksCopied": "Kopirano poveznica: {n}"
+  "ui.linksCopied": "Kopirano poveznica: {n}",
+  "share.copy": "Podijeli ovu kategoriju",
+  "share.copied": "Poveznica kategorije je kopirana. Može ju otvoriti svatko tko ima Better Bookmarks for X.",
+  "share.tooMany": "Poveznica je kopirana s prvih {n} objava. Više ih ne stane u poveznicu.",
+  "share.by": "Podijeljeno od: {name}",
+  "share.save": "Spremi kategoriju",
+  "share.saved": "Spremljeno na tvoj popis",
+  "share.remove": "Ukloni s mog popisa",
+  "share.note": "Spremanjem kategorija ostaje na tvom popisu. Njezine objave ne dodaju se tvojim oznakama.",
+  "share.heading": "Spremljeno od drugih",
+  "share.loading": "Učitavanje objava…",
+  "share.missing": "Nije moguće učitati objave: {n}. Možda su izbrisane ili postavljene kao privatne.",
+  "share.invalid": "Poveznicu ove kategorije nije moguće pročitati."
 }

@@ -125,5 +125,17 @@
   "setup.effortMedium": "Middels",
   "setup.effortHigh": "Høy",
   "ui.copyLinks": "Kopier alle lenker",
-  "ui.linksCopied": "{n} lenker kopiert"
+  "ui.linksCopied": "{n} lenker kopiert",
+  "share.copy": "Del denne kategorien",
+  "share.copied": "Kategorilenken er kopiert. Alle som har Better Bookmarks for X, kan åpne den.",
+  "share.tooMany": "Lenken er kopiert med de første {n} innleggene. Flere får ikke plass i en lenke.",
+  "share.by": "Delt av {name}",
+  "share.save": "Lagre kategori",
+  "share.saved": "Lagret i listen din",
+  "share.remove": "Fjern fra listen min",
+  "share.note": "Når du lagrer, blir kategorien værende i listen din. Innleggene i den legges ikke til i dine egne bokmerker.",
+  "share.heading": "Lagret fra andre",
+  "share.loading": "Laster innlegg …",
+  "share.missing": "Kunne ikke laste {n} innlegg. De kan være slettet eller gjort private.",
+  "share.invalid": "Kunne ikke lese lenken til kategorien."
 }

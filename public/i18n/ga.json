@@ -125,5 +125,17 @@
   "setup.effortMedium": "Meánach",
   "setup.effortHigh": "Ard",
   "ui.copyLinks": "Cóipeáil gach nasc",
-  "ui.linksCopied": "{n} nasc cóipeáilte"
+  "ui.linksCopied": "{n} nasc cóipeáilte",
+  "share.copy": "Roinn an chatagóir seo",
+  "share.copied": "Cóipeáladh nasc na catagóire. Is féidir le gach duine a bhfuil Better Bookmarks for X aige é a oscailt.",
+  "share.tooMany": "Cóipeáladh an nasc leis na chéad {n} postáil. Ní fhéadfaí níos mó a chur i nasc.",
+  "share.by": "Roinnte ag {name}",
+  "share.save": "Sábháil an chatagóir",
+  "share.saved": "Sábháilte i do liosta",
+  "share.remove": "Bain de mo liosta",
+  "share.note": "Má shábhálann tú í, fanann an chatagóir seo i do liosta. Ní chuirtear a postálacha le do leabharmharcanna féin.",
+  "share.heading": "Sábháilte ó dhaoine eile",
+  "share.loading": "Postálacha á luchtú…",
+  "share.missing": "Níorbh fhéidir {n} postáil a luchtú. B'fhéidir gur scriosadh iad nó gur déanadh príobháideach iad.",
+  "share.invalid": "Níorbh fhéidir nasc na catagóire seo a léamh."
 }

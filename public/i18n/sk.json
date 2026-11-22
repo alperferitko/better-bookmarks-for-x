@@ -125,5 +125,17 @@
   "setup.effortMedium": "Stredná",
   "setup.effortHigh": "Vysoká",
   "ui.copyLinks": "Kopírovať všetky odkazy",
-  "ui.linksCopied": "Skopírované odkazy: {n}"
+  "ui.linksCopied": "Skopírované odkazy: {n}",
+  "share.copy": "Zdieľať túto kategóriu",
+  "share.copied": "Odkaz na kategóriu je skopírovaný. Otvoriť ho môže každý, kto má Better Bookmarks for X.",
+  "share.tooMany": "Odkaz je skopírovaný s prvými {n} príspevkami. Viac sa do odkazu nezmestí.",
+  "share.by": "Zdieľa {name}",
+  "share.save": "Uložiť kategóriu",
+  "share.saved": "Uložené do vášho zoznamu",
+  "share.remove": "Odstrániť z môjho zoznamu",
+  "share.note": "Uložením zostane táto kategória vo vašom zozname. Jej príspevky sa nepridajú do vašich záložiek.",
+  "share.heading": "Uložené od iných",
+  "share.loading": "Načítavanie príspevkov…",
+  "share.missing": "Nepodarilo sa načítať príspevky: {n}. Možno boli odstránené alebo nastavené ako súkromné.",
+  "share.invalid": "Odkaz na túto kategóriu sa nepodarilo prečítať."
 }

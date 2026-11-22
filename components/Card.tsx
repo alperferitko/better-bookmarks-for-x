@@ -93,6 +93,8 @@ type Props = PostHandlers & {
   onSelectCategory: (categoryId: string) => void;
   /** Opens a post on X without leaving the page. */
   onOpen: (url: string) => void;
+  /** A post that is only shown (someone else's list): no filing, pinning or removing. */
+  readOnly?: boolean;
 };
 
 const LONG_TEXT = 280;
@@ -147,7 +149,7 @@ function Quoted({ tweet, onOpen }: { tweet: Tweet; onOpen: (url: string) => void
   );
 }
 
-export function Card({ bookmark, categories, onTag, onSelectCategory, onOpen, ...handlers }: Props) {
+export function Card({ bookmark, categories, onTag, onSelectCategory, onOpen, readOnly = false, ...handlers }: Props) {
   const [expanded, setExpanded] = useState(false);
   const [original, setOriginal] = useState(false);
 
@@ -208,7 +210,7 @@ export function Card({ bookmark, categories, onTag, onSelectCategory, onOpen, ..
       {bookmark.quoted && <Quoted tweet={bookmark.quoted} onOpen={onOpen} />}
       {bookmark.removedOnX && <p class="note">{t('ui.removedOnX')}</p>}
 
-      {(mine.length > 0 || bookmark.tags.length > 0) && (
+      {!readOnly && (mine.length > 0 || bookmark.tags.length > 0) && (
         <div class="tags">
           {mine.map((category) => (
             <button key={category.id} class="label" type="button" onClick={() => onSelectCategory(category.id)}>
@@ -233,7 +235,7 @@ export function Card({ bookmark, categories, onTag, onSelectCategory, onOpen, ..
             <Stat icon={<ViewsIcon />} count={stats.views} label={t('ui.views')} />
           </div>
         )}
-        <PostActions bookmark={bookmark} categories={categories} {...handlers} />
+        {!readOnly && <PostActions bookmark={bookmark} categories={categories} {...handlers} />}
       </footer>
     </article>
   );

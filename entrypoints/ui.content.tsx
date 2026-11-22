@@ -35,6 +35,14 @@ export default defineContentScript({
     let resize: ResizeObserver | null = null;
     const native = createNativeButtons(styles);
 
+    /** Who is signed in, read from X's own menu: a shared category is signed with it. */
+    const owner = () => {
+      const handle = document.querySelector('a[data-testid="AppTabBar_Profile_Link"]')?.getAttribute('href')?.slice(1) ?? '';
+      if (!/^\w{1,15}$/.test(handle)) return null;
+      const label = document.querySelector('[data-testid="SideNav_AccountSwitcher_Button"]')?.textContent ?? '';
+      return { handle, name: label.split('@')[0]?.trim() || handle };
+    };
+
     /** The import that is running, if any. It scrolls X's own list, which stays under the view. */
     let job: ReturnType<typeof createImport> | null = null;
     const toEnd = () => window.scrollTo(0, document.documentElement.scrollHeight);
@@ -183,6 +191,7 @@ export default defineContentScript({
             account={currentAccount()}
             language={language}
             importer={importer}
+            owner={owner}
           />,
           root,
         );

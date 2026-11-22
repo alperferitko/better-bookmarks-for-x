@@ -4,13 +4,15 @@ import { call, onChanged, startTagging } from '@/lib/client';
 import { formatNumber, isRtl, t } from '@/lib/i18n';
 import type { Bookmark, Category, Columns } from '@/lib/types';
 import { distribute, type Theme, type View, viewFilter, viewTitleKey } from '@/lib/ui/model';
+import { decodeShare, encodeShare, MAX_SHARED, payloadFromHash, SHARE_VIEW, type SavedShare, shareId, shareLink } from '@/lib/share';
 import { unbookmarkOnX } from '@/lib/x/command';
 import { Card, type PostHandlers } from './Card';
 import { Coach, TOUR } from './Coach';
-import { CheckIcon, CloseIcon, EditIcon, GearIcon, ImageIcon, LinkIcon, Logo } from './icons';
+import { CheckIcon, CloseIcon, EditIcon, GearIcon, ImageIcon, LinkIcon, Logo, ShareIcon } from './icons';
 import { initAudio } from './Media';
 import { CategoryIcon, Popover } from './Popover';
 import { type Importer, Setup, type SetupStep } from './Setup';
+import { type OpenShare, SharedView } from './Shared';
 
 type Data = {
   bookmarks: Bookmark[];
@@ -21,6 +23,8 @@ type Data = {
   settings: Awaited<ReturnType<RafApi['getSettings']>>;
   /** How far the automatic sorting has got. */
   progress: Awaited<ReturnType<RafApi['tagProgress']>>;
+  /** Categories other people shared that the user kept. */
+  shared: SavedShare[];
 };
 
 /**
@@ -44,6 +48,8 @@ type Props = {
   /** The language X is set to. */
   language: string;
   importer: Importer;
+  /** The signed-in user's handle and name as X shows them, to sign a shared category with. */
+  owner: () => { handle: string; name: string } | null;
 };
 
 /** Sorting is retried by itself after these, but not after a rejected key or a wrong model name. */
@@ -72,7 +78,7 @@ async function pictureToIcon(file: File): Promise<string> {
   return canvas.toDataURL('image/webp', 0.85);
 }
 
-export function App({ theme, onMode, onOpen, onNative, account, language, importer }: Props) {
+export function App({ theme, onMode, onOpen, onNative, account, language, importer, owner }: Props) {
   const [view, setView] = useState<View>('all');
   const [tag, setTag] = useState<string | null>(null);
   const [data, setData] = useState<Data | null>(null);
@@ -82,6 +88,8 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
   const [setup, setSetup] = useState<{ step: SetupStep; first: boolean } | null>(null);
   const asked = useRef(false);
+  /** Someone else's category, opened from a link or from the saved list. */
+  const [share, setShare] = useState<OpenShare | null>(null);
   const [limit, setLimit] = useState(PAGE);
   const more = useRef<HTMLDivElement>(null);
   const request = useRef(0);
@@ -89,18 +97,20 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const load = useCallback(async () => {
     const mine = ++request.current;
     try {
-      const [all, categories, counts, settings, progress] = await Promise.all([
+      const [all, categories, counts, settings, progress, shared] = await Promise.all([
         call('listBookmarks'),
         call('listCategories'),
         call('counts'),
         call('getSettings'),
         call('tagProgress'),
+        call('listShared'),
       ]);
       const filter = viewFilter(view, tag);
-      const bookmarks = 'categoryId' in filter || 'tag' in filter ? await call('listBookmarks', filter) : all;
+      // A shared category is not part of the archive; its posts are loaded by its own view.
+      const bookmarks = view.startsWith(SHARE_VIEW) ? [] : 'categoryId' in filter || 'tag' in filter ? await call('listBookmarks', filter) : all;
       if (mine !== request.current) return; // a newer request is already on its way
       initAudio(settings);
-      setData({ bookmarks, byId: new Map(all.map((b) => [b.id, b])), categories, counts, settings, progress });
+      setData({ bookmarks, byId: new Map(all.map((b) => [b.id, b])), categories, counts, settings, progress, shared });
       setFailed(false);
     } catch {
       if (mine === request.current) setFailed(true);
@@ -119,6 +129,27 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
       stop();
     };
   }, [load]);
+
+  const openShare = useCallback((next: OpenShare) => {
+    setShare(next);
+    setView(SHARE_VIEW + next.id);
+    setTag(null);
+  }, []);
+
+  // A link to a shared category carries the whole list after its #.
+  useEffect(() => {
+    const read = () => {
+      const payload = payloadFromHash(window.location.hash);
+      if (!payload) return;
+      void decodeShare(payload).then((category) => {
+        if (category) openShare({ id: shareId(payload), payload, category });
+        else setNotice(t('share.invalid'));
+      });
+    };
+    read();
+    window.addEventListener('hashchange', read);
+    return () => window.removeEventListener('hashchange', read);
+  }, [openShare]);
 
   // A new view starts from the top again.
   useEffect(() => setLimit(PAGE), [view, tag]);
@@ -151,7 +182,8 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   );
 
   // The list layout is X's own page; a category or a tag can only be shown by us.
-  const mode: Mode = !data ? 'full' : data.settings.classicView ? 'fab' : data.settings.columns === 1 && view === 'all' && tag === null ? 'panel' : 'full';
+  const sharing = share !== null && view === SHARE_VIEW + share.id;
+  const mode: Mode = !data ? 'full' : data.settings.classicView && !sharing ? 'fab' : data.settings.columns === 1 && view === 'all' && tag === null ? 'panel' : 'full';
   useEffect(() => onMode(mode), [mode, onMode]);
   useEffect(() => {
     onNative(data && mode === 'panel' ? { bookmarks: data.byId, categories: data.categories, theme, handlers } : null);
@@ -160,7 +192,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
 
   // A category that was deleted elsewhere cannot stay selected.
   useEffect(() => {
-    if (data && view !== 'all' && view !== 'inbox' && !data.categories.some((c) => c.id === view)) setView('all');
+    if (data && view !== 'all' && view !== 'inbox' && !view.startsWith(SHARE_VIEW) && !data.categories.some((c) => c.id === view)) setView('all');
   }, [data, view]);
 
   useEffect(() => {
@@ -260,6 +292,18 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   /** Puts the address of every post in this view on the clipboard, one per line. */
   const copyLinks = () =>
     run(navigator.clipboard.writeText(bookmarks.map((b) => b.url).join('\n')).then(() => setNotice(t('ui.linksCopied', { n: formatNumber(bookmarks.length) }))));
+
+  const mine = categories.find((c) => c.id === view);
+  /** Copies a link that carries this category: its name, its emoji, who made it and its posts. */
+  const shareCategory = () => {
+    if (!mine) return;
+    const ids = bookmarks.filter((b) => !b.incomplete).map((b) => b.id);
+    run(
+      encodeShare({ name: mine.name, ...(mine.icon ? { icon: mine.icon } : {}), ...(owner() ? { by: owner()! } : {}), ids })
+        .then((payload) => navigator.clipboard.writeText(shareLink(payload)))
+        .then(() => setNotice(ids.length > MAX_SHARED ? t('share.tooMany', { n: formatNumber(MAX_SHARED) }) : t('share.copied'))),
+    );
+  };
 
   const finishEdit = (event?: Event) => {
     event?.preventDefault();
@@ -429,6 +473,22 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
             onInput={(e) => setAdding(e.currentTarget.value)}
           />
         </form>
+        {data.shared.length > 0 && <h3>{t('share.heading')}</h3>}
+        {data.shared.map((saved) => (
+          <div class="row" key={saved.id}>
+            <button class="nav" type="button" aria-current={view === SHARE_VIEW + saved.id} onClick={() => openShare({ id: saved.id, payload: saved.payload, category: saved })}>
+              <CategoryIcon icon={saved.icon} />
+              <span class="label">
+                {saved.name}
+                {saved.by && <small> @{saved.by.handle}</small>}
+              </span>
+              <span class="count">{saved.ids.length}</span>
+            </button>
+            <button class="mini" type="button" aria-label={`${t('share.remove')}: ${saved.name}`} title={t('share.remove')} onClick={() => run(call('removeShared', saved.id))}>
+              <CloseIcon />
+            </button>
+          </div>
+        ))}
         {sorting && (
           <p class="status" aria-live="polite">
             {t('ui.sortingStatus', { done: formatNumber(progress.done), total: formatNumber(progress.done + progress.pending) })}
@@ -470,6 +530,16 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   return (
     <div class="root" data-theme={theme} dir={dir}>
       <div class="shell" data-cols={settings.columns}>
+        {sharing && share ? (
+          <SharedView
+            share={share}
+            saved={data.shared.some((s) => s.id === share.id)}
+            columns={settings.columns}
+            categories={categories}
+            onOpen={onOpen}
+            onFail={() => setFailed(true)}
+          />
+        ) : (
         <main class="feed">
           <header class="bar">
             <h1>
@@ -479,6 +549,11 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
             {tag !== null && (
               <button class="chip" type="button" aria-label={t('ui.clearTag')} title={t('ui.clearTag')} onClick={() => setTag(null)}>
                 #{tag} <CloseIcon />
+              </button>
+            )}
+            {mine && tag === null && bookmarks.length > 0 && (
+              <button class="mini" type="button" aria-label={t('share.copy')} title={t('share.copy')} onClick={shareCategory}>
+                <ShareIcon />
               </button>
             )}
             {bookmarks.length > 0 && (
@@ -503,6 +578,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
             </>
           )}
         </main>
+        )}
         {side}
       </div>
       {tour}

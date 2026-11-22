@@ -125,5 +125,17 @@
   "setup.effortMedium": "Sedang",
   "setup.effortHigh": "Tinggi",
   "ui.copyLinks": "Salin semua tautan",
-  "ui.linksCopied": "{n} tautan disalin"
+  "ui.linksCopied": "{n} tautan disalin",
+  "share.copy": "Bagikan kategori ini",
+  "share.copied": "Tautan kategori disalin. Siapa pun yang punya Better Bookmarks for X bisa membukanya.",
+  "share.tooMany": "Tautan disalin dengan {n} postingan pertama. Lebih dari itu tidak muat dalam satu tautan.",
+  "share.by": "Dibagikan oleh {name}",
+  "share.save": "Simpan kategori",
+  "share.saved": "Tersimpan di daftarmu",
+  "share.remove": "Hapus dari daftarku",
+  "share.note": "Dengan menyimpan, kategori ini tetap ada di daftarmu. Postingannya tidak ditambahkan ke markah milikmu sendiri.",
+  "share.heading": "Disimpan dari orang lain",
+  "share.loading": "Memuat postingan…",
+  "share.missing": "{n} postingan tidak bisa dimuat. Mungkin sudah dihapus atau dibuat privat.",
+  "share.invalid": "Tautan kategori ini tidak bisa dibaca."
 }

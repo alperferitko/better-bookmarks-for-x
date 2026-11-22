@@ -125,5 +125,17 @@
   "setup.effortMedium": "Medio",
   "setup.effortHigh": "Alto",
   "ui.copyLinks": "Copiar todas as ligazóns",
-  "ui.linksCopied": "{n} ligazóns copiadas"
+  "ui.linksCopied": "{n} ligazóns copiadas",
+  "share.copy": "Compartir esta categoría",
+  "share.copied": "Copiouse a ligazón da categoría. Calquera persoa con Better Bookmarks for X pode abrila.",
+  "share.tooMany": "Copiouse a ligazón coas primeiras {n} publicacións. Non caben máis nunha ligazón.",
+  "share.by": "Compartida por {name}",
+  "share.save": "Gardar categoría",
+  "share.saved": "Gardada na túa lista",
+  "share.remove": "Quitar da miña lista",
+  "share.note": "Ao gardala, a categoría queda na túa lista. As súas publicacións non se engaden aos teus marcadores.",
+  "share.heading": "Gardadas doutras persoas",
+  "share.loading": "Cargando publicacións…",
+  "share.missing": "Non se puideron cargar {n} publicacións. Quizais se eliminasen ou se fixesen privadas.",
+  "share.invalid": "Non se puido ler a ligazón desta categoría."
 }

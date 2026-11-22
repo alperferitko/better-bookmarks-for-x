@@ -125,5 +125,17 @@
   "setup.effortMedium": "Médio",
   "setup.effortHigh": "Alto",
   "ui.copyLinks": "Copiar todos os links",
-  "ui.linksCopied": "{n} links copiados"
+  "ui.linksCopied": "{n} links copiados",
+  "share.copy": "Compartilhar esta categoria",
+  "share.copied": "Link da categoria copiado. Qualquer pessoa com o Better Bookmarks for X pode abri-lo.",
+  "share.tooMany": "Link copiado com os primeiros {n} posts. Não cabem mais que isso em um link.",
+  "share.by": "Compartilhada por {name}",
+  "share.save": "Salvar categoria",
+  "share.saved": "Salva na sua lista",
+  "share.remove": "Remover da minha lista",
+  "share.note": "Ao salvar, a categoria fica na sua lista. Os posts dela não são adicionados aos seus próprios itens salvos.",
+  "share.heading": "Salvas de outras pessoas",
+  "share.loading": "Carregando posts…",
+  "share.missing": "Não foi possível carregar {n} posts. Eles podem ter sido excluídos ou tornados privados.",
+  "share.invalid": "Não foi possível ler o link desta categoria."
 }

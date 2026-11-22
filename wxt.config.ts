@@ -15,7 +15,8 @@ export default defineConfig({
     description: '__MSG_app_description__',
     default_locale: 'en',
     permissions: ['storage', 'unlimitedStorage', 'alarms', 'scripting'],
-    host_permissions: ['*://x.com/*', '*://twitter.com/*'],
+    // The last one is X's public "embedded post" service: it shows the posts of a category someone shared.
+    host_permissions: ['*://x.com/*', '*://twitter.com/*', 'https://cdn.syndication.twimg.com/*'],
     optional_host_permissions: [
       'https://api.anthropic.com/*',
       'https://api.openai.com/*',

@@ -125,5 +125,17 @@
   "setup.effortMedium": "Gemiddeld",
   "setup.effortHigh": "Hoog",
   "ui.copyLinks": "Alle links kopiëren",
-  "ui.linksCopied": "{n} links gekopieerd"
+  "ui.linksCopied": "{n} links gekopieerd",
+  "share.copy": "Deze categorie delen",
+  "share.copied": "Categorielink gekopieerd. Iedereen met Better Bookmarks for X kan hem openen.",
+  "share.tooMany": "Link gekopieerd met de eerste {n} posts. Meer past er niet in een link.",
+  "share.by": "Gedeeld door {name}",
+  "share.save": "Categorie opslaan",
+  "share.saved": "Opgeslagen in je lijst",
+  "share.remove": "Uit mijn lijst verwijderen",
+  "share.note": "Door op te slaan blijft deze categorie in je lijst staan. De posts ervan worden niet aan je eigen bladwijzers toegevoegd.",
+  "share.heading": "Opgeslagen van anderen",
+  "share.loading": "Posts laden…",
+  "share.missing": "{n} posts konden niet worden geladen. Misschien zijn ze verwijderd of privé gemaakt.",
+  "share.invalid": "Deze categorielink kon niet worden gelezen."
 }

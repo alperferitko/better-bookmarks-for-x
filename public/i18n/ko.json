@@ -125,5 +125,17 @@
   "setup.effortMedium": "보통",
   "setup.effortHigh": "높음",
   "ui.copyLinks": "모든 링크 복사",
-  "ui.linksCopied": "링크 {n}개 복사됨"
+  "ui.linksCopied": "링크 {n}개 복사됨",
+  "share.copy": "이 카테고리 공유",
+  "share.copied": "카테고리 링크를 복사했습니다. Better Bookmarks for X를 사용하는 사람은 누구나 열 수 있습니다.",
+  "share.tooMany": "처음 {n}개 게시물과 함께 링크를 복사했습니다. 그 이상은 링크 하나에 담을 수 없습니다.",
+  "share.by": "{name}님이 공유함",
+  "share.save": "카테고리 저장",
+  "share.saved": "내 목록에 저장됨",
+  "share.remove": "내 목록에서 삭제",
+  "share.note": "저장하면 이 카테고리가 내 목록에 유지됩니다. 포함된 게시물은 내 북마크에 추가되지 않습니다.",
+  "share.heading": "다른 사람에게서 저장함",
+  "share.loading": "게시물 불러오는 중…",
+  "share.missing": "게시물 {n}개를 불러오지 못했습니다. 삭제되었거나 비공개로 전환되었을 수 있습니다.",
+  "share.invalid": "이 카테고리 링크를 읽을 수 없습니다."
 }

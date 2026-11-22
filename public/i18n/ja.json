@@ -125,5 +125,17 @@
   "setup.effortMedium": "中",
   "setup.effortHigh": "高",
   "ui.copyLinks": "すべてのリンクをコピー",
-  "ui.linksCopied": "{n}件のリンクをコピーしました"
+  "ui.linksCopied": "{n}件のリンクをコピーしました",
+  "share.copy": "このカテゴリを共有",
+  "share.copied": "カテゴリのリンクをコピーしました。Better Bookmarks for X を使っている人なら誰でも開けます。",
+  "share.tooMany": "最初の{n}件のポストを含むリンクをコピーしました。これ以上は1つのリンクに収まりません。",
+  "share.by": "{name}さんが共有",
+  "share.save": "カテゴリを保存",
+  "share.saved": "リストに保存しました",
+  "share.remove": "マイリストから削除",
+  "share.note": "保存すると、このカテゴリがあなたのリストに残ります。含まれるポストは、あなた自身のブックマークには追加されません。",
+  "share.heading": "他の人から保存",
+  "share.loading": "ポストを読み込み中…",
+  "share.missing": "{n}件のポストを読み込めませんでした。削除されたか、非公開になった可能性があります。",
+  "share.invalid": "このカテゴリのリンクを読み取れませんでした。"
 }

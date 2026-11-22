@@ -125,5 +125,17 @@
   "setup.effortMedium": "Trung bình",
   "setup.effortHigh": "Cao",
   "ui.copyLinks": "Sao chép tất cả liên kết",
-  "ui.linksCopied": "Đã sao chép {n} liên kết"
+  "ui.linksCopied": "Đã sao chép {n} liên kết",
+  "share.copy": "Chia sẻ danh mục này",
+  "share.copied": "Đã sao chép liên kết danh mục. Ai có Better Bookmarks for X đều có thể mở.",
+  "share.tooMany": "Đã sao chép liên kết kèm {n} bài đăng đầu tiên. Một liên kết không chứa được nhiều hơn.",
+  "share.by": "Được chia sẻ bởi {name}",
+  "share.save": "Lưu danh mục",
+  "share.saved": "Đã lưu vào danh sách của bạn",
+  "share.remove": "Xóa khỏi danh sách của tôi",
+  "share.note": "Khi lưu, danh mục này sẽ nằm trong danh sách của bạn. Các bài đăng trong đó không được thêm vào dấu trang của bạn.",
+  "share.heading": "Đã lưu từ người khác",
+  "share.loading": "Đang tải bài đăng…",
+  "share.missing": "Không thể tải {n} bài đăng. Có thể chúng đã bị xóa hoặc chuyển sang riêng tư.",
+  "share.invalid": "Không đọc được liên kết danh mục này."
 }

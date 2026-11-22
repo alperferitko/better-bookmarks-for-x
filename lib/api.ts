@@ -18,6 +18,7 @@ import {
 import { isConnected, testConnection } from './ai/tagger';
 import { handleCapture } from './capture';
 import { getSettings, setSettings, type Settings } from './settings';
+import { listShared, removeShared, saveShared, sharedPosts } from './shared';
 import { LOCALE_FILES } from './i18n';
 import type { Category } from './types';
 import { cardMedia } from './ui/model';
@@ -45,6 +46,11 @@ export const api = {
     return { ...rest, hasApiKey: Boolean(apiKey), aiConnected: isConnected(settings) };
   },
   tagProgress,
+  listShared,
+  saveShared,
+  removeShared,
+  /** The content of up to twenty posts of a shared category. */
+  sharedPosts: (ids: string[]) => sharedPosts(ids),
   /** The interface text of one language, from the extension's own files. */
   async messages(code: string): Promise<Record<string, unknown>> {
     if (!(LOCALE_FILES as readonly string[]).includes(code)) throw new Error('Unknown language');

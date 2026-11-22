@@ -125,5 +125,17 @@
   "setup.effortMedium": "Mitjà",
   "setup.effortHigh": "Alt",
   "ui.copyLinks": "Copia tots els enllaços",
-  "ui.linksCopied": "{n} enllaços copiats"
+  "ui.linksCopied": "{n} enllaços copiats",
+  "share.copy": "Comparteix aquesta categoria",
+  "share.copied": "S'ha copiat l'enllaç de la categoria. Qualsevol persona amb Better Bookmarks for X pot obrir-lo.",
+  "share.tooMany": "S'ha copiat l'enllaç amb les primeres {n} publicacions. No en caben més en un enllaç.",
+  "share.by": "Compartida per {name}",
+  "share.save": "Desa la categoria",
+  "share.saved": "Desada a la teva llista",
+  "share.remove": "Treu-la de la meva llista",
+  "share.note": "En desar-la, la categoria es queda a la teva llista. Les seves publicacions no s'afegeixen als teus marcadors.",
+  "share.heading": "Desades d'altres persones",
+  "share.loading": "Carregant publicacions…",
+  "share.missing": "No s'han pogut carregar {n} publicacions. Potser s'han eliminat o s'han fet privades.",
+  "share.invalid": "No s'ha pogut llegir l'enllaç d'aquesta categoria."
 }

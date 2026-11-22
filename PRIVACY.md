@@ -30,6 +30,7 @@ All of this is kept in your browser's own storage on your device:
 | Your settings | Layout, language, sound level and so on |
 | Your AI API key, if you enter one | To call the AI service you chose |
 | The numeric ID of each X account you use | To keep each account's bookmarks apart |
+| Shared categories you saved, and the public posts in them | To show them again without asking X each time |
 
 The copy of your bookmarks is made by reading the bookmark pages X itself sends
 to your browser while you are on x.com. The one-time "import all" step simply
@@ -40,7 +41,7 @@ browser's settings for extensions at any time.
 
 ## What leaves your browser
 
-Only two things can, and each only as the direct result of something you do:
+Only the following can, and each only as the direct result of something you do:
 
 1. **Removing a bookmark "completely".** When you choose this, the extension
    asks X to remove that bookmark, from your own x.com page, exactly as X's own
@@ -60,6 +61,18 @@ Only two things can, and each only as the direct result of something you do:
    connecting it. You can switch automatic sorting off, or delete your key, at
    any time in the extension's settings.
 
+3. **Sharing a category.** When you press "Share this category", a link is
+   copied to your clipboard. The link itself contains the category's name, its
+   emoji, your X handle and display name, and the IDs of the posts in it. It is
+   not uploaded anywhere: it goes only where you paste it, and anyone who has
+   the link can read that list. Your other categories and bookmarks are not in
+   it.
+4. **Opening a category someone shared.** To show its posts, the extension asks
+   X's public "embedded post" service (cdn.syndication.twimg.com) for each
+   post by its ID. These requests carry no cookies and no login. The posts are
+   shown to you and are not added to your bookmarks; saving the category keeps
+   only its link in your list.
+
 The extension contains no analytics, no tracking, no advertising and no remote
 code.
 
@@ -67,6 +80,8 @@ code.
 
 - **Access to x.com and twitter.com**: to add the interface to the bookmarks
   page and to read the bookmark pages X sends to your browser.
+- **Access to cdn.syndication.twimg.com**: X's public service for embedded
+  posts, used only to show the posts of a category someone shared with you.
 - **Storage**: to keep the archive and settings described above on your device.
 - **Scripting**: to load the interface only when you open your bookmarks,
   instead of on every page.

@@ -130,6 +130,18 @@ const en = {
   'setup.effortHigh': 'High',
   'ui.copyLinks': 'Copy all links',
   'ui.linksCopied': '{n} links copied',
+  'share.copy': 'Share this category',
+  'share.copied': 'Category link copied. Anyone with Better Bookmarks for X can open it.',
+  'share.tooMany': 'Link copied with the first {n} posts. More do not fit in a link.',
+  'share.by': 'Shared by {name}',
+  'share.save': 'Save category',
+  'share.saved': 'Saved to your list',
+  'share.remove': 'Remove from my list',
+  'share.note': 'Saving keeps this category in your list. Its posts are not added to your own bookmarks.',
+  'share.heading': 'Saved from others',
+  'share.loading': 'Loading posts…',
+  'share.missing': '{n} posts could not be loaded. They may have been deleted or made private.',
+  'share.invalid': 'This category link could not be read.',
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -262,6 +274,18 @@ const tr: Record<MessageKey, string> = {
   'setup.effortHigh': 'Yüksek',
   'ui.copyLinks': 'Tüm bağlantıları kopyala',
   'ui.linksCopied': '{n} bağlantı kopyalandı',
+  'share.copy': 'Bu kategoriyi paylaş',
+  'share.copied': 'Kategori bağlantısı kopyalandı. Better Bookmarks for X kullanan herkes açabilir.',
+  'share.tooMany': 'Bağlantı ilk {n} gönderiyle kopyalandı. Daha fazlası bir bağlantıya sığmıyor.',
+  'share.by': '{name} paylaştı',
+  'share.save': 'Kategoriyi kaydet',
+  'share.saved': 'Listene kaydedildi',
+  'share.remove': 'Listemden kaldır',
+  'share.note': 'Kaydetmek bu kategoriyi listende tutar. İçindeki gönderiler kendi yer işaretlerine eklenmez.',
+  'share.heading': 'Başkalarından kaydedilenler',
+  'share.loading': 'Gönderiler yükleniyor…',
+  'share.missing': '{n} gönderi yüklenemedi. Silinmiş ya da gizlenmiş olabilirler.',
+  'share.invalid': 'Bu kategori bağlantısı okunamadı.',
 };
 
 const messages: Record<string, Partial<Record<MessageKey, string>>> = { en, tr };

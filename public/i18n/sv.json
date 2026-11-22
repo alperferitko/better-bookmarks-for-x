@@ -125,5 +125,17 @@
   "setup.effortMedium": "Medel",
   "setup.effortHigh": "Hög",
   "ui.copyLinks": "Kopiera alla länkar",
-  "ui.linksCopied": "{n} länkar kopierade"
+  "ui.linksCopied": "{n} länkar kopierade",
+  "share.copy": "Dela den här kategorin",
+  "share.copied": "Kategorilänken har kopierats. Alla som har Better Bookmarks for X kan öppna den.",
+  "share.tooMany": "Länken har kopierats med de första {n} inläggen. Fler får inte plats i en länk.",
+  "share.by": "Delad av {name}",
+  "share.save": "Spara kategori",
+  "share.saved": "Sparad i din lista",
+  "share.remove": "Ta bort från min lista",
+  "share.note": "När du sparar finns kategorin kvar i din lista. Inläggen i den läggs inte till bland dina egna bokmärken.",
+  "share.heading": "Sparat från andra",
+  "share.loading": "Hämtar inlägg…",
+  "share.missing": "{n} inlägg kunde inte hämtas. De kan ha tagits bort eller gjorts privata.",
+  "share.invalid": "Länken till den här kategorin kunde inte läsas."
 }

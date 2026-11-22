@@ -125,5 +125,17 @@
   "setup.effortMedium": "Moyen",
   "setup.effortHigh": "Élevé",
   "ui.copyLinks": "Copier tous les liens",
-  "ui.linksCopied": "{n} liens copiés"
+  "ui.linksCopied": "{n} liens copiés",
+  "share.copy": "Partager cette catégorie",
+  "share.copied": "Lien de la catégorie copié. Toute personne disposant de Better Bookmarks for X peut l'ouvrir.",
+  "share.tooMany": "Lien copié avec les {n} premiers posts. Un lien ne peut pas en contenir davantage.",
+  "share.by": "Partagée par {name}",
+  "share.save": "Enregistrer la catégorie",
+  "share.saved": "Enregistrée dans votre liste",
+  "share.remove": "Retirer de ma liste",
+  "share.note": "En l'enregistrant, vous gardez cette catégorie dans votre liste. Ses posts ne sont pas ajoutés à vos propres favoris.",
+  "share.heading": "Enregistrées depuis d'autres personnes",
+  "share.loading": "Chargement des posts…",
+  "share.missing": "{n} posts n'ont pas pu être chargés. Ils ont peut-être été supprimés ou rendus privés.",
+  "share.invalid": "Le lien de cette catégorie n'a pas pu être lu."
 }

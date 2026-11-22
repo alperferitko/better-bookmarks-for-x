@@ -125,5 +125,17 @@
   "setup.effortMedium": "Middel",
   "setup.effortHigh": "Høj",
   "ui.copyLinks": "Kopiér alle links",
-  "ui.linksCopied": "{n} links kopieret"
+  "ui.linksCopied": "{n} links kopieret",
+  "share.copy": "Del denne kategori",
+  "share.copied": "Kategoriens link er kopieret. Alle med Better Bookmarks for X kan åbne det.",
+  "share.tooMany": "Linket er kopieret med de første {n} opslag. Flere kan der ikke være i et link.",
+  "share.by": "Delt af {name}",
+  "share.save": "Gem kategori",
+  "share.saved": "Gemt på din liste",
+  "share.remove": "Fjern fra min liste",
+  "share.note": "Når du gemmer, bliver kategorien på din liste. Dens opslag føjes ikke til dine egne bogmærker.",
+  "share.heading": "Gemt fra andre",
+  "share.loading": "Indlæser opslag…",
+  "share.missing": "{n} opslag kunne ikke indlæses. De er måske slettet eller gjort private.",
+  "share.invalid": "Linket til kategorien kunne ikke læses."
 }

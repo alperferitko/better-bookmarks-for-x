@@ -125,5 +125,17 @@
   "setup.effortMedium": "Mittel",
   "setup.effortHigh": "Hoch",
   "ui.copyLinks": "Alle Links kopieren",
-  "ui.linksCopied": "{n} Links kopiert"
+  "ui.linksCopied": "{n} Links kopiert",
+  "share.copy": "Diese Kategorie teilen",
+  "share.copied": "Kategorie-Link kopiert. Jeder mit Better Bookmarks for X kann ihn öffnen.",
+  "share.tooMany": "Link mit den ersten {n} Beiträgen kopiert. Mehr passt nicht in einen Link.",
+  "share.by": "Geteilt von {name}",
+  "share.save": "Kategorie speichern",
+  "share.saved": "In deiner Liste gespeichert",
+  "share.remove": "Aus meiner Liste entfernen",
+  "share.note": "Beim Speichern bleibt diese Kategorie in deiner Liste. Ihre Beiträge werden nicht zu deinen eigenen Lesezeichen hinzugefügt.",
+  "share.heading": "Von anderen gespeichert",
+  "share.loading": "Beiträge werden geladen …",
+  "share.missing": "{n} Beiträge konnten nicht geladen werden. Vielleicht wurden sie gelöscht oder auf privat gestellt.",
+  "share.invalid": "Dieser Kategorie-Link konnte nicht gelesen werden."
 }

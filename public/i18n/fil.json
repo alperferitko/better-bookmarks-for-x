@@ -125,5 +125,17 @@
   "setup.effortMedium": "Katamtaman",
   "setup.effortHigh": "Mataas",
   "ui.copyLinks": "Kopyahin ang lahat ng link",
-  "ui.linksCopied": "{n} link ang nakopya"
+  "ui.linksCopied": "{n} link ang nakopya",
+  "share.copy": "I-share ang kategoryang ito",
+  "share.copied": "Nakopya na ang link ng kategorya. Mabubuksan ito ng sinumang may Better Bookmarks for X.",
+  "share.tooMany": "Nakopya ang link kasama ang unang {n} post. Hindi na kasya ang iba pa sa isang link.",
+  "share.by": "Ibinahagi ni {name}",
+  "share.save": "I-save ang kategorya",
+  "share.saved": "Naka-save sa listahan mo",
+  "share.remove": "Alisin sa listahan ko",
+  "share.note": "Pinananatili ng pag-save ang kategoryang ito sa listahan mo. Hindi idinadagdag ang mga post nito sa sarili mong mga bookmark.",
+  "share.heading": "Mga na-save mula sa iba",
+  "share.loading": "Nilo-load ang mga post…",
+  "share.missing": "Hindi na-load ang {n} post. Maaaring natanggal o ginawang pribado ang mga ito.",
+  "share.invalid": "Hindi mabasa ang link ng kategoryang ito."
 }

@@ -125,5 +125,17 @@
   "setup.effortMedium": "Střední",
   "setup.effortHigh": "Vysoká",
   "ui.copyLinks": "Kopírovat všechny odkazy",
-  "ui.linksCopied": "Zkopírované odkazy: {n}"
+  "ui.linksCopied": "Zkopírované odkazy: {n}",
+  "share.copy": "Sdílet tuto kategorii",
+  "share.copied": "Odkaz na kategorii byl zkopírován. Otevřít ho může každý, kdo má Better Bookmarks for X.",
+  "share.tooMany": "Odkaz byl zkopírován s prvními {n} příspěvky. Víc se do odkazu nevejde.",
+  "share.by": "Sdílí {name}",
+  "share.save": "Uložit kategorii",
+  "share.saved": "Uloženo do tvého seznamu",
+  "share.remove": "Odebrat z mého seznamu",
+  "share.note": "Uložením zůstane tato kategorie ve tvém seznamu. Její příspěvky se do tvých záložek nepřidají.",
+  "share.heading": "Uloženo od ostatních",
+  "share.loading": "Načítání příspěvků…",
+  "share.missing": "{n} příspěvků se nepodařilo načíst. Možná byly smazány nebo skryty.",
+  "share.invalid": "Odkaz na kategorii se nepodařilo přečíst."
 }
