@@ -13,6 +13,7 @@ import {
   addToCategory,
   removeFromCategory,
   normalizeName,
+  pruneEmptyCategories,
   renameCategory,
   setCategoryIcon,
   reorder,
@@ -396,5 +397,45 @@ describe('the category for adult content', () => {
     const names = (await listCategories()).map((c) => c.name);
     expect(names).toHaveLength(3);
     expect(names.at(-1)).toBe('NSFW');
+  });
+});
+
+describe('a category left empty', () => {
+  const age = (id: string, ms: number) => db.categories.update(id, { createdAt: Date.now() - ms });
+
+  it('closes when its last post is taken out or deleted', async () => {
+    const travel = await createCategory('Travel');
+    const food = await createCategory('Food');
+    await upsertBookmarks([tweet('a'), tweet('b')], { position: 'top' });
+    await addToCategory(['a'], travel.id, 'manual');
+    await addToCategory(['b'], food.id, 'manual');
+    await age(travel.id, 60 * 60_000);
+    await age(food.id, 60 * 60_000);
+    await removeFromCategory(['a'], travel.id);
+    await deleteBookmark('b');
+    expect(await listCategories()).toEqual([]);
+  });
+
+  it('stays while it still holds a post, or while it is new', async () => {
+    const travel = await createCategory('Travel');
+    await upsertBookmarks([tweet('a'), tweet('b')], { position: 'top' });
+    await addToCategory(['a', 'b'], travel.id, 'manual');
+    await age(travel.id, 60 * 60_000);
+    await removeFromCategory(['a'], travel.id);
+    expect((await listCategories()).map((c) => c.name)).toEqual(['Travel']);
+
+    // Just made, then emptied again at once: kept, it is about to be filled.
+    const fresh = await createCategory('Fresh');
+    await addToCategory(['a'], fresh.id, 'manual');
+    await removeFromCategory(['a'], fresh.id);
+    expect((await listCategories()).map((c) => c.name)).toContain('Fresh');
+  });
+
+  it('left empty from before is closed after a day', async () => {
+    const old = await createCategory('Old');
+    const today = await createCategory('Today');
+    await age(old.id, 2 * 86_400_000);
+    await pruneEmptyCategories();
+    expect((await listCategories()).map((c) => c.name)).toEqual(['Today']);
   });
 });

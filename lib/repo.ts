@@ -252,6 +252,29 @@ export async function addToCategory(ids: string[], categoryId: string, source: '
   if (wrote) changed('bookmarks');
 }
 
+/** A category this new, or filed into this recently, is left alone even while empty: it is about to be filled. */
+const FRESH_MS = 10 * 60_000;
+/** An empty category that was never filled is closed once it is this old. */
+const UNUSED_MS = 86_400_000;
+
+/** Closes the categories among these that no longer hold any post. */
+async function dropIfEmpty(categoryIds: Iterable<string>, olderThan = FRESH_MS): Promise<void> {
+  let dropped = false;
+  for (const id of new Set(categoryIds)) {
+    const category = await db.categories.get(id);
+    if (!category || Date.now() - (category.usedAt ?? category.createdAt) < olderThan) continue;
+    if ((await db.bookmarks.where('categoryIds').equals(id).count()) > 0) continue;
+    await db.categories.delete(id);
+    dropped = true;
+  }
+  if (dropped) changed('categories');
+}
+
+/** Closes every category that has been empty for a while, such as one emptied before this rule existed. */
+export async function pruneEmptyCategories(): Promise<void> {
+  await dropIfEmpty((await db.categories.toArray()).map((c) => c.id), UNUSED_MS);
+}
+
 export async function removeFromCategory(ids: string[], categoryId: string): Promise<void> {
   let wrote = false;
   for (const id of ids) {
@@ -262,6 +285,8 @@ export async function removeFromCategory(ids: string[], categoryId: string): Pro
     wrote = true;
   }
   if (wrote) changed('bookmarks');
+  // A category whose last post was taken out closes.
+  if (wrote) await dropIfEmpty([categoryId]);
 }
 
 export async function reorder(id: string, beforeId: string | null, afterId: string | null): Promise<void> {
@@ -280,11 +305,13 @@ export async function setTags(id: string, tags: string[], by: 'manual' | 'ai'): 
 
 /** Removes a bookmark from the archive and remembers that, so it does not reappear on the next capture. */
 export async function deleteBookmark(id: string): Promise<void> {
+  const categoryIds = (await db.bookmarks.get(id))?.categoryIds ?? [];
   await db.transaction('rw', db.bookmarks, db.removed, async () => {
     await db.bookmarks.delete(id);
     await db.removed.put({ id });
   });
   changed('bookmarks');
+  await dropIfEmpty(categoryIds);
 }
 
 // --- categories -----------------------------------------------------------

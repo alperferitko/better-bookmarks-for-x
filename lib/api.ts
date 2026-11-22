@@ -1,5 +1,6 @@
 import {
   counts,
+  pruneEmptyCategories,
   createCategory,
   deleteBookmark,
   deleteCategory,
@@ -30,7 +31,11 @@ import { cardMedia } from './ui/model';
 export const api = {
   listBookmarks,
   listCategories,
-  counts,
+  /** The numbers beside each category. Empty categories left from before are closed first. */
+  async counts() {
+    await pruneEmptyCategories();
+    return counts();
+  },
   addToCategory,
   removeFromCategory,
   reorder,
