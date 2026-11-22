@@ -72,10 +72,16 @@ describe('handleCapture', () => {
     expect(await inboxIds()).toEqual(['a']);
   });
 
-  it('keeps a bookmark removed on X and marks it', async () => {
-    await handleCapture({ kind: 'bookmarks', tweets: [tweet('a')] });
+  it('takes a bookmark removed on X out of the archive and every category', async () => {
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('a'), tweet('b')] });
+    const design = await createCategory('design');
+    await addToCategory(['a', 'b'], design.id, 'manual');
     await handleCapture({ kind: 'deleted', tweetId: 'a' });
-    expect(await get('a')).toMatchObject({ removedOnX: true });
+    expect(await get('a')).toBeUndefined();
+    expect((await get('b'))?.categoryIds).toEqual([design.id]);
+    // Bookmarked again on X, it is back.
+    await handleCapture({ kind: 'created', tweetId: 'a', tweet: tweet('a') });
+    expect(await get('a')).toBeDefined();
   });
 
   it('turns the user’s X folders into categories without asking', async () => {

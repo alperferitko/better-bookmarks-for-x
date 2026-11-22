@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 import { db } from './db';
-import { addIncomplete, createCategory, listCategories, markRemovedOnX, addToCategory, setThread, upsertBookmarks } from './repo';
+import { addIncomplete, createCategory, deleteBookmark, listCategories, addToCategory, setThread, upsertBookmarks } from './repo';
 import { setSettings } from './settings';
 import type { CaptureEvent, Tweet } from './types';
 
@@ -64,7 +64,8 @@ export async function handleCapture(event: CaptureEvent): Promise<{ added: strin
       return { added: [] };
 
     case 'deleted':
-      await markRemovedOnX(event.tweetId);
+      // Taken off X's bookmarks: it leaves every category too. Bookmarking it again on X brings it back.
+      await deleteBookmark(event.tweetId);
       return { added: [] };
 
     case 'folders':
