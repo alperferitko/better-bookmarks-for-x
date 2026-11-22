@@ -26,19 +26,20 @@ export const classify: Classify = (settings, request) => {
   if (!provider || (!settings.apiKey && provider !== 'custom')) return Promise.reject(new AiError('auth'));
   const model = settings.model || DEFAULT_MODELS[provider];
   if (!model) return Promise.reject(new AiError('other', 'No model chosen'));
-  return CLIENTS[provider]({ apiKey: settings.apiKey ?? '', model, baseUrl: provider === 'custom' ? settings.customBaseUrl : null }, request);
+  return CLIENTS[provider]({ apiKey: settings.apiKey ?? '', model, baseUrl: provider === 'custom' ? settings.customBaseUrl : null, effort: settings.effort }, request);
 };
 
 export const isConnected = (settings: Settings): boolean =>
   settings.provider !== null && (Boolean(settings.apiKey) || (settings.provider === 'custom' && Boolean(settings.customBaseUrl)));
 
 /** Checks the connection with one tiny request, so a wrong key is found before a long run. */
-export async function testConnection(run: Classify = classify): Promise<'ok' | AiErrorKind> {
+export async function testConnection(run: Classify = classify): Promise<{ result: 'ok' | AiErrorKind; detail: string | null }> {
   try {
     await run(await getSettings(), { posts: [{ id: '1', author: 'test', text: 'A quick test post about typography.' }], categories: [], language: 'en' });
-    return 'ok';
+    return { result: 'ok', detail: null };
   } catch (error) {
-    return error instanceof AiError ? error.kind : 'other';
+    if (error instanceof AiError) return { result: error.kind, detail: error.message === error.kind ? null : error.message };
+    return { result: 'other', detail: error instanceof Error ? error.message : String(error) };
   }
 }
 
@@ -111,11 +112,11 @@ export function createTagger(scope: Scope, run: Classify = classify) {
           await scope(account, () => setTagStatus(ids, 'skipped'));
           continue;
         }
-        await setSettings({ taggerError: kind });
+        await setSettings({ taggerError: kind, taggerDetail: error instanceof Error && error.message !== kind ? error.message.slice(0, 300) : null });
         return;
       }
       await scope(account, () => applyResults(ids, results));
-      if (settings.taggerError !== null) await setSettings({ taggerError: null });
+      if (settings.taggerError !== null) await setSettings({ taggerError: null, taggerDetail: null });
     }
   }
 

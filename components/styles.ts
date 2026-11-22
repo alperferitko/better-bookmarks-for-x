@@ -3,11 +3,11 @@
 // interface so the view reads as part of the site.
 export const styles = /* css */ `
 :host { all: initial; }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--scroll) transparent; }
 
 .root {
   --bg: #000; --text: #e7e9ea; --sub: #71767b; --line: #2f3336; --card: #16181c; --hover: rgba(231, 233, 234, 0.1);
-  --accent: #1d9bf0; --accent-soft: rgba(29, 155, 240, 0.1);
+  --accent: #1d9bf0; --accent-soft: rgba(29, 155, 240, 0.1); --scroll: #3e4144; --liked: #f91880; --reposted: #00ba7c;
   --shadow: rgba(255, 255, 255, 0.2) 0 0 15px, rgba(255, 255, 255, 0.15) 0 0 3px 1px;
   font: 15px/20px TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--text);
@@ -15,10 +15,12 @@ export const styles = /* css */ `
 }
 .root[data-theme="light"] {
   color-scheme: light;
+  --scroll: #b9cad3;
   --bg: #fff; --text: #0f1419; --sub: #536471; --line: #eff3f4; --card: #f7f9f9; --hover: rgba(15, 20, 25, 0.1);
   --shadow: rgba(101, 119, 134, 0.2) 0 0 15px, rgba(101, 119, 134, 0.15) 0 0 3px 1px;
 }
 .root[data-theme="dim"] {
+  --scroll: #5c6e7e;
   --bg: #15202b; --text: #f7f9f9; --sub: #8b98a5; --line: #38444d; --card: #1e2732; --hover: rgba(247, 249, 249, 0.1);
   --shadow: rgba(136, 153, 166, 0.2) 0 0 15px, rgba(136, 153, 166, 0.15) 0 0 3px 1px;
 }
@@ -32,13 +34,12 @@ svg { flex: none; }
 
 /* --- layout: posts in the middle, categories on the right, like X itself --- */
 .root.inline { display: inline-flex; }
-.shell { position: absolute; inset: 0; display: flex; background: var(--bg); border-left: 1px solid var(--line); overflow-y: auto; }
+.shell { position: absolute; inset: 0; display: flex; background: var(--bg); overflow-y: auto; }
 .feed { flex: 1; min-width: 0; min-height: 100%; height: max-content; border-right: 1px solid var(--line); }
 .shell[data-cols="1"] .feed { flex: 0 0 600px; }
 .side { flex: 0 0 350px; padding: 12px 24px 24px; position: sticky; top: 0; align-self: flex-start; max-height: 100%; overflow-y: auto; }
 @media (max-width: 1280px) { .side { flex-basis: 290px; padding-inline: 16px; } }
 /* List layout: X shows its own page; only this panel is ours. */
-.shell.panel-only { border-left: 0; }
 .shell.panel-only .side { flex: 1; padding-left: 0; }
 
 .bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; height: 53px; padding: 0 16px;
@@ -145,6 +146,9 @@ svg { flex: none; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px; margin: 0 -8px -4px; min-height: 36px; cursor: default; }
 .stats { display: flex; align-items: center; gap: 4px 16px; min-width: 0; min-height: 28px; padding-left: 8px; color: var(--sub); font-size: 13px; }
 .stat { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.stat[data-on="liked"] { color: var(--liked); }
+.stat[data-on="liked"] svg { fill: currentColor; }
+.stat[data-on="reposted"] { color: var(--reposted); }
 .actions { display: flex; align-items: center; margin-left: auto; }
 
 
@@ -245,12 +249,20 @@ svg { flex: none; }
 @keyframes coach-run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* --- the first-run window and the settings windows --- */
+.more { height: 1px; }
 .modal-back { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: rgba(91, 112, 131, 0.4); }
-.modal { position: relative; width: 100%; max-width: 560px; max-height: 100%; overflow-y: auto; padding: 28px 32px 24px; border-radius: 16px; background: var(--bg); box-shadow: var(--shadow); }
+.modal { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 560px; max-height: 100%; overflow: hidden; border-radius: 16px; background: var(--bg); box-shadow: var(--shadow); }
+.modal-body { min-height: 0; overflow-y: auto; padding: 28px 32px 24px; }
+.field.secret { -webkit-text-security: disc; }
+.segmented.flat { margin: 0; }
+.warn small { display: block; margin-top: 4px; color: var(--sub); font-size: 13px; line-height: 16px; overflow-wrap: anywhere; }
 .modal h2 { margin: 0 0 12px; padding-inline-end: 32px; font-size: 23px; line-height: 28px; font-weight: 800; }
 .modal h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
 .modal p { margin: 0 0 12px; }
 .modal .big { font-size: 17px; line-height: 24px; font-weight: 700; }
+.bar .mini, .modal-close { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; }
+.bar .mini:hover, .modal-close:hover { background: var(--hover); }
+.modal-close { z-index: 1; background: var(--bg); }
 .modal-close { position: absolute; top: 16px; inset-inline-end: 16px; }
 .facts, .privacy ul { margin: 0 0 16px; padding-inline-start: 20px; }
 .facts li, .privacy li { margin-bottom: 6px; }

@@ -10,6 +10,8 @@ export type Settings = {
   apiKey: string | null;
   customBaseUrl: string | null;
   model: string | null;
+  /** How hard the model is asked to think: more is slower and costs more. */
+  effort: 'low' | 'medium' | 'high';
   autoTag: boolean;
   quickToast: boolean;
   /** Show X's own bookmark list instead of the grid. */
@@ -24,6 +26,8 @@ export type Settings = {
   dismissedSuggestions: string[];
   taggerError: 'auth' | 'rate-limit' | 'network' | 'other' | null;
   /** The language X is used in; tags and new categories are written in it. */
+  /** What the service said the last time sorting stopped, as it said it. */
+  taggerDetail: string | null;
   language: string;
   /** The X accounts that have been through the first-run setup. */
   setupDone: string[];
@@ -37,6 +41,7 @@ export const DEFAULT_SETTINGS: Settings = {
   apiKey: null,
   customBaseUrl: null,
   model: null,
+  effort: 'medium',
   autoTag: true,
   quickToast: true,
   classicView: false,
@@ -46,6 +51,7 @@ export const DEFAULT_SETTINGS: Settings = {
   muted: false,
   dismissedSuggestions: [],
   taggerError: null,
+  taggerDetail: null,
   language: 'en',
   setupDone: [],
   lastCaptureOk: null,

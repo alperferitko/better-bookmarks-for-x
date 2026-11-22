@@ -119,5 +119,11 @@
   "setup.privacy1": "Alt bliver i denne browser. Udvidelsen har ingen server, og dens udvikler modtager ingenting.",
   "setup.privacy2": "Der bliver ikke bedt om loginoplysninger. Ingen AI-tjeneste bruges nogensinde bag din ryg: kun den, du forbinder, med din egen nøgle.",
   "setup.privacy3": "Intet deles med nogen, sælges eller bruges til reklamer eller statistik.",
-  "setup.privacy4": "Hvis du forbinder en AI-tjeneste, behandler den tjeneste det, den modtager, efter sine egne privatlivsvilkår."
+  "setup.privacy4": "Hvis du forbinder en AI-tjeneste, behandler den tjeneste det, den modtager, efter sine egne privatlivsvilkår.",
+  "setup.effort": "Tænkeindsats",
+  "setup.effortLow": "Lav",
+  "setup.effortMedium": "Middel",
+  "setup.effortHigh": "Høj",
+  "ui.copyLinks": "Kopiér alle links",
+  "ui.linksCopied": "{n} links kopieret"
 }

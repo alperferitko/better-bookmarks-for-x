@@ -119,5 +119,11 @@
   "setup.privacy1": "Sve ostaje u ovom pregledniku. Proširenje nema poslužitelj i njegov razvojni programer ne prima ništa.",
   "setup.privacy2": "Ne traže se podaci za prijavu. AI usluga nikad se ne koristi iza tvojih leđa: samo ona koju povežeš, s vlastitim ključem.",
   "setup.privacy3": "Ništa se ne dijeli ni s kim, ne prodaje i ne koristi za oglase ili statistiku.",
-  "setup.privacy4": "Ako povežeš AI uslugu, ta usluga postupa s primljenim podacima prema vlastitim uvjetima privatnosti."
+  "setup.privacy4": "Ako povežeš AI uslugu, ta usluga postupa s primljenim podacima prema vlastitim uvjetima privatnosti.",
+  "setup.effort": "Razina razmišljanja",
+  "setup.effortLow": "Niska",
+  "setup.effortMedium": "Srednja",
+  "setup.effortHigh": "Visoka",
+  "ui.copyLinks": "Kopiraj sve poveznice",
+  "ui.linksCopied": "Kopirano poveznica: {n}"
 }

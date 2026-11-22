@@ -171,6 +171,16 @@ describe('stats and translation', () => {
     });
   });
 
+  it('remembers that the user liked or reposted a post', () => {
+    const doc = clone(bookmarks);
+    result(doc, 0).legacy.favorited = true;
+    result(doc, 0).legacy.retweeted = true;
+    const stats = parseTweets(doc)[0]!.stats!;
+    expect(stats.liked).toBe(true);
+    expect(stats.reposted).toBe(true);
+    expect(tweets[0]!.stats!.liked).toBeUndefined();
+  });
+
   it('leaves views empty when X does not report them', () => {
     const doc = clone(bookmarks);
     delete result(doc, 0).views;

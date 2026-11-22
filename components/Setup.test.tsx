@@ -69,6 +69,17 @@ describe('Setup', () => {
     expect(host.querySelector('input[type="password"]')).toBeNull();
   });
 
+  it('never shows the browser a password field, so the key is not offered to the password manager', () => {
+    const { host } = show('ai', false);
+    const select = host.querySelector('select')!;
+    act(() => {
+      select.value = 'openai';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    expect(host.querySelector('input[type="password"]')).toBeNull();
+    expect(host.querySelector('input.secret')!.getAttribute('autocomplete')).toBe('off');
+  });
+
   it('started again from the settings, it imports straight away and reports the result', async () => {
     let finish!: (outcome: ImportOutcome) => void;
     const { host, spies, click, button } = show('intro', false, new Promise((resolve) => (finish = resolve)));

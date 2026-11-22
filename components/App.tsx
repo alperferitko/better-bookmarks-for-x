@@ -7,7 +7,7 @@ import { distribute, type Theme, type View, viewFilter, viewTitleKey } from '@/l
 import { unbookmarkOnX } from '@/lib/x/command';
 import { Card, type PostHandlers } from './Card';
 import { Coach, TOUR } from './Coach';
-import { CheckIcon, CloseIcon, EditIcon, GearIcon, ImageIcon, Logo } from './icons';
+import { CheckIcon, CloseIcon, EditIcon, GearIcon, ImageIcon, LinkIcon, Logo } from './icons';
 import { initAudio } from './Media';
 import { CategoryIcon, Popover } from './Popover';
 import { type Importer, Setup, type SetupStep } from './Setup';
@@ -49,6 +49,8 @@ type Props = {
 /** Sorting is retried by itself after these, but not after a rejected key or a wrong model name. */
 const RETRY_AFTER: unknown[] = [null, 'rate-limit', 'network'];
 const RETRY_MS = 45_000;
+/** Posts are drawn a screenful at a time, so a large archive costs no more than a small one. */
+const PAGE = 60;
 
 const LAYOUTS: { columns: Columns; key: 'ui.layout1' | 'ui.layout2' | 'ui.layout3' }[] = [
   { columns: 1, key: 'ui.layout1' },
@@ -80,6 +82,8 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
   const [setup, setSetup] = useState<{ step: SetupStep; first: boolean } | null>(null);
   const asked = useRef(false);
+  const [limit, setLimit] = useState(PAGE);
+  const more = useRef<HTMLDivElement>(null);
   const request = useRef(0);
 
   const load = useCallback(async () => {
@@ -115,6 +119,17 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
       stop();
     };
   }, [load]);
+
+  // A new view starts from the top again.
+  useEffect(() => setLimit(PAGE), [view, tag]);
+  const total = data?.bookmarks.length ?? 0;
+  useEffect(() => {
+    const mark = more.current;
+    if (!mark || limit >= total) return;
+    const observer = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setLimit((n) => n + PAGE), { rootMargin: '1200px' });
+    observer.observe(mark);
+    return () => observer.disconnect();
+  }, [limit, total, data === null]);
 
   const run = useCallback((action: Promise<unknown>) => void action.catch(() => setFailed(true)), []);
 
@@ -227,7 +242,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const titleKey = viewTitleKey(view);
   const title = titleKey ? t(titleKey) : (categories.find((c) => c.id === view)?.name ?? '');
   const pinned = bookmarks.filter((b) => b.pinned);
-  const rest = bookmarks.filter((b) => !b.pinned);
+  const rest = bookmarks.filter((b) => !b.pinned).slice(0, Math.max(0, limit - pinned.length));
 
   const select = (next: View) => {
     setView(next);
@@ -241,6 +256,10 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
     setAdding('');
     run(call('createCategory', name));
   };
+
+  /** Puts the address of every post in this view on the clipboard, one per line. */
+  const copyLinks = () =>
+    run(navigator.clipboard.writeText(bookmarks.map((b) => b.url).join('\n')).then(() => setNotice(t('ui.linksCopied', { n: formatNumber(bookmarks.length) }))));
 
   const finishEdit = (event?: Event) => {
     event?.preventDefault();
@@ -462,6 +481,11 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
                 #{tag} <CloseIcon />
               </button>
             )}
+            {bookmarks.length > 0 && (
+              <button class="mini" type="button" aria-label={t('ui.copyLinks')} title={t('ui.copyLinks')} onClick={copyLinks}>
+                <LinkIcon />
+              </button>
+            )}
           </header>
 
           {bookmarks.length === 0 ? (
@@ -475,6 +499,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
                 </section>
               )}
               {rest.length > 0 && <section class="section">{columns(rest)}</section>}
+              {limit < bookmarks.length && <div ref={more} class="more" />}
             </>
           )}
         </main>

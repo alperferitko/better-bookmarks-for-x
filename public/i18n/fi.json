@@ -119,5 +119,11 @@
   "setup.privacy1": "Kaikki pysyy tässä selaimessa. Laajennuksella ei ole palvelinta, eikä sen kehittäjä saa mitään.",
   "setup.privacy2": "Kirjautumistietoja ei pyydetä. Tekoälypalvelua ei koskaan käytetä selkäsi takana: vain sitä, jonka yhdistät omalla avaimellasi.",
   "setup.privacy3": "Mitään ei jaeta kenenkään kanssa, myydä tai käytetä mainontaan tai tilastoihin.",
-  "setup.privacy4": "Jos yhdistät tekoälypalvelun, kyseinen palvelu käsittelee saamansa tiedot omien tietosuojaehtojensa mukaisesti."
+  "setup.privacy4": "Jos yhdistät tekoälypalvelun, kyseinen palvelu käsittelee saamansa tiedot omien tietosuojaehtojensa mukaisesti.",
+  "setup.effort": "Ajattelun taso",
+  "setup.effortLow": "Matala",
+  "setup.effortMedium": "Keskitaso",
+  "setup.effortHigh": "Korkea",
+  "ui.copyLinks": "Kopioi kaikki linkit",
+  "ui.linksCopied": "{n} linkkiä kopioitu"
 }

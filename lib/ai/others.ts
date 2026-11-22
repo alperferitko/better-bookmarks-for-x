@@ -1,39 +1,70 @@
-import { AiError, type Classifier, errorForStatus, readResults, SYSTEM, userMessage } from './prompt';
+import { AiError, type Classifier, readResults, SYSTEM, userMessage } from './prompt';
 
 // Clients for the other services a user can connect. Each request goes straight
 // from this browser to the chosen service with the user's own key.
 
-async function post(url: string, headers: Record<string, string>, body: unknown): Promise<unknown> {
+type Reply = { status: number; json: unknown; text: string };
+
+async function post(url: string, headers: Record<string, string>, body: unknown): Promise<Reply> {
   let response: Response;
   try {
     response = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
-  } catch {
-    throw new AiError('network');
+  } catch (error) {
+    throw new AiError('network', error instanceof Error ? error.message : undefined);
   }
-  if (!response.ok) throw errorForStatus(response.status);
+  const text = await response.text().catch(() => '');
+  let json: unknown = null;
   try {
-    return await response.json();
+    json = JSON.parse(text);
   } catch {
-    throw new AiError('other', 'The AI service did not answer with JSON');
+    // Left as text; the caller decides what that means.
   }
+  return { status: response.status, json, text };
+}
+
+/** Turns a refusal by the service to answer at all into the matching error. */
+function check(reply: Reply): unknown {
+  if (reply.status >= 200 && reply.status < 300) {
+    if (reply.json === null) throw new AiError('other', 'The AI service did not answer with JSON');
+    return reply.json;
+  }
+  const said = (reply.json as { error?: { message?: unknown } } | null)?.error?.message;
+  const detail = `${reply.status} ${typeof said === 'string' ? said : reply.text}`.trim().slice(0, 300);
+  if (reply.status === 401 || reply.status === 403) throw new AiError('auth', detail);
+  if (reply.status === 429) throw new AiError('rate-limit', detail);
+  throw new AiError('other', detail);
+}
+
+/**
+ * Sends the request with its optional extras; if the service says the request
+ * itself is wrong (a model that does not know an extra), tries once without them.
+ */
+async function send(url: string, headers: Record<string, string>, body: object, extras: object): Promise<unknown> {
+  const first = await post(url, headers, { ...body, ...extras });
+  if (first.status !== 400 || Object.keys(extras).length === 0) return check(first);
+  return check(await post(url, headers, body));
 }
 
 export const OPENAI_BASE = 'https://api.openai.com/v1';
 
-/** OpenAI, and any service that speaks the same chat-completions protocol (a local model server, for example). */
-export const classifyWithOpenAi: Classifier = async ({ apiKey, model, baseUrl }, request) => {
+/**
+ * OpenAI, and any service that speaks the same chat-completions protocol:
+ * a local model server, or a hosted one such as Baseten, Groq or OpenRouter.
+ */
+export const classifyWithOpenAi: Classifier = async ({ apiKey, model, baseUrl, effort }, request) => {
   const base = (baseUrl ?? OPENAI_BASE).replace(/\/+$/, '');
-  const answer = (await post(
+  const answer = (await send(
     `${base}/chat/completions`,
     apiKey ? { authorization: `Bearer ${apiKey}` } : {},
     {
       model,
-      response_format: { type: 'json_object' },
       messages: [
         { role: 'system', content: SYSTEM },
         { role: 'user', content: userMessage(request) },
       ],
     },
+    // Not every compatible service knows these two; they are dropped if refused.
+    { response_format: { type: 'json_object' }, ...(baseUrl ? {} : { reasoning_effort: effort }) },
   )) as { choices?: { message?: { content?: unknown; refusal?: unknown } }[] };
   const message = answer.choices?.[0]?.message;
   if (message?.refusal) throw new AiError('refused');
@@ -43,8 +74,8 @@ export const classifyWithOpenAi: Classifier = async ({ apiKey, model, baseUrl },
   );
 };
 
-export const classifyWithGemini: Classifier = async ({ apiKey, model }, request) => {
-  const answer = (await post(
+export const classifyWithGemini: Classifier = async ({ apiKey, model, effort }, request) => {
+  const answer = (await send(
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
     { 'x-goog-api-key': apiKey },
     {
@@ -52,10 +83,14 @@ export const classifyWithGemini: Classifier = async ({ apiKey, model }, request)
       contents: [{ role: 'user', parts: [{ text: userMessage(request) }] }],
       generationConfig: { responseMimeType: 'application/json' },
     },
-  )) as { candidates?: { content?: { parts?: { text?: unknown }[] } }[]; promptFeedback?: { blockReason?: unknown } };
+    { generationConfig: { responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: effort } } },
+  )) as { candidates?: { content?: { parts?: { text?: unknown; thought?: unknown }[] } }[]; promptFeedback?: { blockReason?: unknown } };
   if (answer.promptFeedback?.blockReason) throw new AiError('refused');
+  // The answer is the last part that is not the model thinking aloud.
+  const parts = answer.candidates?.[0]?.content?.parts ?? [];
+  const text = [...parts].reverse().find((part) => !part.thought && typeof part.text === 'string')?.text;
   return readResults(
-    answer.candidates?.[0]?.content?.parts?.[0]?.text,
+    text,
     request.posts.map((p) => p.id),
   );
 };

@@ -25,7 +25,16 @@ export type Tweet = {
   translation?: { text: string; from: string; to: string };
 };
 
-export type TweetStats = { replies: number; reposts: number; likes: number; bookmarks: number; views: number | null };
+export type TweetStats = {
+  replies: number;
+  reposts: number;
+  likes: number;
+  bookmarks: number;
+  views: number | null;
+  /** The signed-in user liked or reposted this post, as X last reported it. */
+  liked?: boolean;
+  reposted?: boolean;
+};
 
 /** Who put a bookmark in its category. `manual` placements are never changed automatically. */
 export type CategorySource = 'manual' | 'ai' | null;

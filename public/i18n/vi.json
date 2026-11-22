@@ -119,5 +119,11 @@
   "setup.privacy1": "Mọi thứ đều nằm trong trình duyệt này. Tiện ích không có máy chủ và nhà phát triển không nhận được gì.",
   "setup.privacy2": "Không yêu cầu thông tin đăng nhập. Không bao giờ có dịch vụ AI nào được dùng sau lưng bạn: chỉ dịch vụ bạn kết nối, với khóa của chính bạn.",
   "setup.privacy3": "Không có gì được chia sẻ với ai, bán đi hay dùng cho quảng cáo hoặc thống kê.",
-  "setup.privacy4": "Nếu bạn kết nối dịch vụ AI, dịch vụ đó xử lý những gì nhận được theo điều khoản quyền riêng tư của chính họ."
+  "setup.privacy4": "Nếu bạn kết nối dịch vụ AI, dịch vụ đó xử lý những gì nhận được theo điều khoản quyền riêng tư của chính họ.",
+  "setup.effort": "Mức độ suy nghĩ",
+  "setup.effortLow": "Thấp",
+  "setup.effortMedium": "Trung bình",
+  "setup.effortHigh": "Cao",
+  "ui.copyLinks": "Sao chép tất cả liên kết",
+  "ui.linksCopied": "Đã sao chép {n} liên kết"
 }

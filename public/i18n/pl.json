@@ -119,5 +119,11 @@
   "setup.privacy1": "Wszystko zostaje w tej przeglądarce. Rozszerzenie nie ma serwera, a jego twórca niczego nie otrzymuje.",
   "setup.privacy2": "Nie są wymagane żadne dane logowania. Żadna usługa AI nigdy nie jest używana za Twoimi plecami: tylko ta, którą połączysz, z Twoim własnym kluczem.",
   "setup.privacy3": "Nic nie jest nikomu udostępniane, sprzedawane ani wykorzystywane do reklam czy statystyk.",
-  "setup.privacy4": "Jeśli połączysz usługę AI, będzie ona przetwarzać otrzymane dane zgodnie z własnymi zasadami prywatności."
+  "setup.privacy4": "Jeśli połączysz usługę AI, będzie ona przetwarzać otrzymane dane zgodnie z własnymi zasadami prywatności.",
+  "setup.effort": "Poziom namysłu",
+  "setup.effortLow": "Niski",
+  "setup.effortMedium": "Średni",
+  "setup.effortHigh": "Wysoki",
+  "ui.copyLinks": "Kopiuj wszystkie linki",
+  "ui.linksCopied": "Skopiowano linki: {n}"
 }

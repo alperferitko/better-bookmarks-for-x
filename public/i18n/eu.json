@@ -119,5 +119,11 @@
   "setup.privacy1": "Dena nabigatzaile honetan geratzen da. Luzapenak ez du zerbitzaririk, eta bere garatzaileak ez du ezer jasotzen.",
   "setup.privacy2": "Ez da saio-hasierako daturik eskatzen. Ez da inoiz AA zerbitzurik erabiltzen zure bizkar atzean: zuk konektatzen duzuna bakarrik, zure gako propioarekin.",
   "setup.privacy3": "Ez da ezer inorekin partekatzen, saltzen, ez eta iragarkietarako edo estatistiketarako erabiltzen ere.",
-  "setup.privacy4": "AA zerbitzu bat konektatzen baduzu, zerbitzu horrek jasotzen duena bere pribatutasun-baldintzen arabera tratatzen du."
+  "setup.privacy4": "AA zerbitzu bat konektatzen baduzu, zerbitzu horrek jasotzen duena bere pribatutasun-baldintzen arabera tratatzen du.",
+  "setup.effort": "Pentsatzeko ahalegina",
+  "setup.effortLow": "Txikia",
+  "setup.effortMedium": "Ertaina",
+  "setup.effortHigh": "Handia",
+  "ui.copyLinks": "Kopiatu esteka guztiak",
+  "ui.linksCopied": "{n} esteka kopiatu dira"
 }

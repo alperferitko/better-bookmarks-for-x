@@ -119,5 +119,11 @@
   "setup.privacy1": "Všetko zostáva v tomto prehliadači. Rozšírenie nemá server a jeho vývojár nedostáva nič.",
   "setup.privacy2": "Nežiadajú sa žiadne prihlasovacie údaje. Žiadna služba AI sa nikdy nepoužíva za vaším chrbtom: iba tá, ktorú pripojíte, s vaším vlastným kľúčom.",
   "setup.privacy3": "Nič sa s nikým nezdieľa, nepredáva ani nepoužíva na reklamu či štatistiky.",
-  "setup.privacy4": "Ak pripojíte službu AI, tá spracúva to, čo dostane, podľa vlastných zásad ochrany súkromia."
+  "setup.privacy4": "Ak pripojíte službu AI, tá spracúva to, čo dostane, podľa vlastných zásad ochrany súkromia.",
+  "setup.effort": "Intenzita premýšľania",
+  "setup.effortLow": "Nízka",
+  "setup.effortMedium": "Stredná",
+  "setup.effortHigh": "Vysoká",
+  "ui.copyLinks": "Kopírovať všetky odkazy",
+  "ui.linksCopied": "Skopírované odkazy: {n}"
 }

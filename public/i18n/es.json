@@ -119,5 +119,11 @@
   "setup.privacy1": "Todo se queda en este navegador. La extensión no tiene servidor y su desarrollador no recibe nada.",
   "setup.privacy2": "No se piden datos de inicio de sesión. Nunca se usa un servicio de IA a tus espaldas: solo el que conectes, con tu propia clave.",
   "setup.privacy3": "No se comparte nada con nadie, no se vende ni se usa para anuncios o estadísticas.",
-  "setup.privacy4": "Si conectas un servicio de IA, ese servicio trata lo que recibe conforme a sus propios términos de privacidad."
+  "setup.privacy4": "Si conectas un servicio de IA, ese servicio trata lo que recibe conforme a sus propios términos de privacidad.",
+  "setup.effort": "Esfuerzo de razonamiento",
+  "setup.effortLow": "Bajo",
+  "setup.effortMedium": "Medio",
+  "setup.effortHigh": "Alto",
+  "ui.copyLinks": "Copiar todos los enlaces",
+  "ui.linksCopied": "{n} enlaces copiados"
 }

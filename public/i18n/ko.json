@@ -119,5 +119,11 @@
   "setup.privacy1": "모든 것이 이 브라우저 안에만 있어요. 이 확장 프로그램에는 서버가 없고, 개발자는 아무것도 받지 않아요.",
   "setup.privacy2": "로그인 정보는 요구하지 않아요. AI 서비스는 몰래 사용되는 일이 절대 없어요. 내가 내 키로 연결한 서비스만 사용돼요.",
   "setup.privacy3": "누구와도 공유하지 않고, 판매하지 않으며, 광고나 통계에도 사용하지 않아요.",
-  "setup.privacy4": "AI 서비스를 연결하면, 해당 서비스가 받은 내용을 자체 개인정보 처리 약관에 따라 처리해요."
+  "setup.privacy4": "AI 서비스를 연결하면, 해당 서비스가 받은 내용을 자체 개인정보 처리 약관에 따라 처리해요.",
+  "setup.effort": "사고 강도",
+  "setup.effortLow": "낮음",
+  "setup.effortMedium": "보통",
+  "setup.effortHigh": "높음",
+  "ui.copyLinks": "모든 링크 복사",
+  "ui.linksCopied": "링크 {n}개 복사됨"
 }

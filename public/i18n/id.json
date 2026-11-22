@@ -119,5 +119,11 @@
   "setup.privacy1": "Semuanya tetap berada di browser ini. Ekstensi ini tidak punya server dan pengembangnya tidak menerima apa pun.",
   "setup.privacy2": "Tidak ada detail login yang diminta. Layanan AI tidak pernah digunakan di belakangmu: hanya yang kamu hubungkan, dengan kuncimu sendiri.",
   "setup.privacy3": "Tidak ada yang dibagikan kepada siapa pun, dijual, atau digunakan untuk iklan maupun statistik.",
-  "setup.privacy4": "Jika kamu menghubungkan layanan AI, layanan itu menangani apa yang diterimanya sesuai ketentuan privasinya sendiri."
+  "setup.privacy4": "Jika kamu menghubungkan layanan AI, layanan itu menangani apa yang diterimanya sesuai ketentuan privasinya sendiri.",
+  "setup.effort": "Tingkat berpikir",
+  "setup.effortLow": "Rendah",
+  "setup.effortMedium": "Sedang",
+  "setup.effortHigh": "Tinggi",
+  "ui.copyLinks": "Salin semua tautan",
+  "ui.linksCopied": "{n} tautan disalin"
 }

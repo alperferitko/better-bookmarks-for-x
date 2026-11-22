@@ -126,6 +126,8 @@ function toTweet(raw: unknown, allowQuote = true): Tweet | null {
       likes: count(legacy.favorite_count),
       bookmarks: count(legacy.bookmark_count),
       views: result.views?.count === undefined ? null : count(result.views.count),
+      ...(legacy.favorited === true ? { liked: true } : {}),
+      ...(legacy.retweeted === true ? { reposted: true } : {}),
     };
     const translated = result.grok_translated_post_with_availability;
     if (isObject(translated) && translated.is_available !== false && isObject(translated.data)) {

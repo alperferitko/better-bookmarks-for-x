@@ -119,5 +119,11 @@
   "setup.privacy1": "Totul rămâne în acest browser. Extensia nu are server, iar dezvoltatorul ei nu primește nimic.",
   "setup.privacy2": "Nu se cer date de autentificare. Niciun serviciu AI nu este folosit pe la spatele tale: doar cel pe care îl conectezi, cu propria ta cheie.",
   "setup.privacy3": "Nimic nu este partajat cu nimeni, vândut sau folosit pentru reclame ori statistici.",
-  "setup.privacy4": "Dacă conectezi un serviciu AI, acel serviciu prelucrează ce primește conform propriilor condiții de confidențialitate."
+  "setup.privacy4": "Dacă conectezi un serviciu AI, acel serviciu prelucrează ce primește conform propriilor condiții de confidențialitate.",
+  "setup.effort": "Efort de gândire",
+  "setup.effortLow": "Scăzut",
+  "setup.effortMedium": "Mediu",
+  "setup.effortHigh": "Ridicat",
+  "ui.copyLinks": "Copiază toate linkurile",
+  "ui.linksCopied": "{n} linkuri copiate"
 }

@@ -119,5 +119,11 @@
   "setup.privacy1": "Allt stannar i den här webbläsaren. Tillägget har ingen server och utvecklaren får ingenting.",
   "setup.privacy2": "Inga inloggningsuppgifter efterfrågas. Ingen AI-tjänst används någonsin bakom din rygg: bara den du själv kopplar, med din egen nyckel.",
   "setup.privacy3": "Ingenting delas med någon, säljs eller används för annonser eller statistik.",
-  "setup.privacy4": "Om du kopplar en AI-tjänst hanterar tjänsten det den får enligt sina egna integritetsvillkor."
+  "setup.privacy4": "Om du kopplar en AI-tjänst hanterar tjänsten det den får enligt sina egna integritetsvillkor.",
+  "setup.effort": "Tänkandenivå",
+  "setup.effortLow": "Låg",
+  "setup.effortMedium": "Medel",
+  "setup.effortHigh": "Hög",
+  "ui.copyLinks": "Kopiera alla länkar",
+  "ui.linksCopied": "{n} länkar kopierade"
 }

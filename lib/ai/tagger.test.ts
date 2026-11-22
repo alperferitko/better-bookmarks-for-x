@@ -144,6 +144,7 @@ describe('tagger', () => {
       throw new AiError('auth');
     }).start('1');
     expect((await getSettings()).taggerError).toBe('auth');
+    expect((await getSettings()).taggerDetail).toBeNull();
     expect((await tagProgress()).pending).toBe(1);
   });
 
@@ -161,11 +162,11 @@ describe('tagger', () => {
 describe('testConnection', () => {
   it('reports ok or the kind of failure', async () => {
     await connect();
-    expect(await testConnection(async () => [])).toBe('ok');
+    expect(await testConnection(async () => [])).toEqual({ result: 'ok', detail: null });
     expect(
       await testConnection(async () => {
-        throw new AiError('rate-limit');
+        throw new AiError('other', '400 model not found');
       }),
-    ).toBe('rate-limit');
+    ).toEqual({ result: 'other', detail: '400 model not found' });
   });
 });

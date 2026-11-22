@@ -119,5 +119,11 @@
   "setup.privacy1": "Fanann gach rud sa bhrabhsálaí seo. Níl aon fhreastalaí ag an mbreiseán agus ní fhaigheann a fhorbróir aon rud.",
   "setup.privacy2": "Ní iarrtar aon sonraí logála isteach. Ní úsáidtear seirbhís AI choíche taobh thiar de do dhroim: ach amháin an ceann a nascann tú, le d’eochair féin.",
   "setup.privacy3": "Ní roinntear aon rud le héinne, ní dhíoltar é, agus ní úsáidtear é le haghaidh fógraí ná staitisticí.",
-  "setup.privacy4": "Má nascann tú seirbhís AI, láimhseálann an tseirbhís sin an méid a fhaigheann sí faoina téarmaí príobháideachta féin."
+  "setup.privacy4": "Má nascann tú seirbhís AI, láimhseálann an tseirbhís sin an méid a fhaigheann sí faoina téarmaí príobháideachta féin.",
+  "setup.effort": "Iarracht smaointeoireachta",
+  "setup.effortLow": "Íseal",
+  "setup.effortMedium": "Meánach",
+  "setup.effortHigh": "Ard",
+  "ui.copyLinks": "Cóipeáil gach nasc",
+  "ui.linksCopied": "{n} nasc cóipeáilte"
 }

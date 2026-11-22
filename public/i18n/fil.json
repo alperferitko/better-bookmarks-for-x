@@ -119,5 +119,11 @@
   "setup.privacy1": "Lahat ay nananatili sa browser na ito. Walang server ang extension at walang natatanggap ang developer nito.",
   "setup.privacy2": "Walang hinihinging detalye ng login. Hindi kailanman gagamit ng AI service nang patago: ang ikokonekta mo lang, gamit ang sarili mong key.",
   "setup.privacy3": "Walang ibinabahagi kaninuman, ibinebenta, o ginagamit para sa mga ad o istatistika.",
-  "setup.privacy4": "Kapag nagkonekta ka ng AI service, ang service na iyon ang magpoproseso sa natatanggap nito ayon sa sarili nitong mga tuntunin sa privacy."
+  "setup.privacy4": "Kapag nagkonekta ka ng AI service, ang service na iyon ang magpoproseso sa natatanggap nito ayon sa sarili nitong mga tuntunin sa privacy.",
+  "setup.effort": "Lawak ng pag-iisip",
+  "setup.effortLow": "Mababa",
+  "setup.effortMedium": "Katamtaman",
+  "setup.effortHigh": "Mataas",
+  "ui.copyLinks": "Kopyahin ang lahat ng link",
+  "ui.linksCopied": "{n} link ang nakopya"
 }

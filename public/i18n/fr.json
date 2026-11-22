@@ -119,5 +119,11 @@
   "setup.privacy1": "Tout reste dans ce navigateur. L’extension n’a pas de serveur et son développeur ne reçoit rien.",
   "setup.privacy2": "Aucun identifiant de connexion n’est demandé. Aucun service d’IA n’est jamais utilisé dans votre dos : seulement celui que vous connectez, avec votre propre clé.",
   "setup.privacy3": "Rien n’est partagé avec qui que ce soit, vendu, ni utilisé pour de la publicité ou des statistiques.",
-  "setup.privacy4": "Si vous connectez un service d’IA, ce service traite ce qu’il reçoit selon ses propres conditions de confidentialité."
+  "setup.privacy4": "Si vous connectez un service d’IA, ce service traite ce qu’il reçoit selon ses propres conditions de confidentialité.",
+  "setup.effort": "Effort de réflexion",
+  "setup.effortLow": "Faible",
+  "setup.effortMedium": "Moyen",
+  "setup.effortHigh": "Élevé",
+  "ui.copyLinks": "Copier tous les liens",
+  "ui.linksCopied": "{n} liens copiés"
 }

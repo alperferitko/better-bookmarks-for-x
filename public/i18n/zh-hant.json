@@ -119,5 +119,11 @@
   "setup.privacy1": "所有內容都保存在此瀏覽器中。此擴充功能沒有伺服器，開發者不會收到任何內容。",
   "setup.privacy2": "不會索取登入資訊。絕不會在你不知情的情況下使用任何 AI 服務：只會使用你自己連結的那一個，並使用你自己的金鑰。",
   "setup.privacy3": "不會與任何人分享，不會出售，也不會用於廣告或統計。",
-  "setup.privacy4": "如果你連結了 AI 服務，該服務會依照其自身的隱私條款處理它收到的內容。"
+  "setup.privacy4": "如果你連結了 AI 服務，該服務會依照其自身的隱私條款處理它收到的內容。",
+  "setup.effort": "思考強度",
+  "setup.effortLow": "低",
+  "setup.effortMedium": "中",
+  "setup.effortHigh": "高",
+  "ui.copyLinks": "複製所有連結",
+  "ui.linksCopied": "已複製 {n} 個連結"
 }

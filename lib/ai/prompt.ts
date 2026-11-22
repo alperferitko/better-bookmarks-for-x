@@ -3,6 +3,9 @@ export type AiPost = { id: string; author: string; text: string };
 export type AiRequest = { posts: AiPost[]; categories: string[]; language: string };
 export type AiResult = { id: string; tags: string[]; category: string };
 
+/** How hard the model is asked to think about each batch. */
+export type Effort = 'low' | 'medium' | 'high';
+
 export type AiErrorKind = 'auth' | 'rate-limit' | 'refused' | 'network' | 'other';
 
 export class AiError extends Error {
@@ -15,7 +18,7 @@ export class AiError extends Error {
 }
 
 /** What a provider client is: text in, results out. It throws `AiError` when it cannot answer. */
-export type Classifier = (config: { apiKey: string; model: string; baseUrl: string | null }, request: AiRequest) => Promise<AiResult[]>;
+export type Classifier = (config: { apiKey: string; model: string; baseUrl: string | null; effort: Effort }, request: AiRequest) => Promise<AiResult[]>;
 
 export const MAX_TEXT = 600;
 export const MAX_TAGS = 4;
@@ -39,24 +42,6 @@ export function userMessage(request: AiRequest): string {
     posts: request.posts.map((post) => ({ id: post.id, author: post.author, text: post.text.slice(0, MAX_TEXT) })),
   });
 }
-
-/** JSON Schema of the answer, for services that can be held to one. */
-export const RESULT_SCHEMA = {
-  type: 'object',
-  properties: {
-    results: {
-      type: 'array',
-      items: {
-        type: 'object',
-        properties: { id: { type: 'string' }, tags: { type: 'array', items: { type: 'string' } }, category: { type: 'string' } },
-        required: ['id', 'tags', 'category'],
-        additionalProperties: false,
-      },
-    },
-  },
-  required: ['results'],
-  additionalProperties: false,
-} as const;
 
 /**
  * Reads a service's answer defensively: only entries for posts that were
@@ -95,8 +80,3 @@ export function readResults(answer: unknown, ids: string[]): AiResult[] {
   return out;
 }
 
-export function errorForStatus(status: number): AiError {
-  if (status === 401 || status === 403) return new AiError('auth');
-  if (status === 429) return new AiError('rate-limit');
-  return new AiError('other', `The AI service answered with status ${status}`);
-}

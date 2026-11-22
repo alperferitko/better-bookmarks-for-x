@@ -119,5 +119,11 @@
   "setup.privacy1": "Alles bleibt in diesem Browser. Die Erweiterung hat keinen Server, und ihr Entwickler erhält nichts.",
   "setup.privacy2": "Es werden keine Zugangsdaten verlangt. Es wird nie heimlich ein KI-Dienst genutzt: nur der, den du verbindest, mit deinem eigenen Schlüssel.",
   "setup.privacy3": "Nichts wird mit jemandem geteilt, verkauft oder für Werbung oder Statistiken verwendet.",
-  "setup.privacy4": "Wenn du einen KI-Dienst verbindest, verarbeitet dieser Dienst die erhaltenen Daten nach seinen eigenen Datenschutzbestimmungen."
+  "setup.privacy4": "Wenn du einen KI-Dienst verbindest, verarbeitet dieser Dienst die erhaltenen Daten nach seinen eigenen Datenschutzbestimmungen.",
+  "setup.effort": "Denkaufwand",
+  "setup.effortLow": "Niedrig",
+  "setup.effortMedium": "Mittel",
+  "setup.effortHigh": "Hoch",
+  "ui.copyLinks": "Alle Links kopieren",
+  "ui.linksCopied": "{n} Links kopiert"
 }

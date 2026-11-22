@@ -119,5 +119,11 @@
   "setup.privacy1": "Everything stays in this browser. The extension has no server and its developer receives nothing.",
   "setup.privacy2": "No login details are asked for. No AI service is ever used behind your back: only the one you connect, with your own key.",
   "setup.privacy3": "Nothing is shared with anyone, sold, or used for ads or statistics.",
-  "setup.privacy4": "If you connect an AI service, that service handles what it receives under its own privacy terms."
+  "setup.privacy4": "If you connect an AI service, that service handles what it receives under its own privacy terms.",
+  "setup.effort": "Thinking effort",
+  "setup.effortLow": "Low",
+  "setup.effortMedium": "Medium",
+  "setup.effortHigh": "High",
+  "ui.copyLinks": "Copy all links",
+  "ui.linksCopied": "{n} links copied"
 }

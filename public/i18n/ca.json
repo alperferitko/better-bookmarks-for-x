@@ -119,5 +119,11 @@
   "setup.privacy1": "Tot es queda en aquest navegador. L'extensió no té servidor i el seu desenvolupador no rep res.",
   "setup.privacy2": "No es demanen dades d'inici de sessió. Mai no s'utilitza un servei d'IA d'amagat: només el que connectes, amb la teva pròpia clau.",
   "setup.privacy3": "No es comparteix res amb ningú, ni es ven, ni s'utilitza per a anuncis o estadístiques.",
-  "setup.privacy4": "Si connectes un servei d'IA, aquest servei tracta el que rep d'acord amb els seus propis termes de privadesa."
+  "setup.privacy4": "Si connectes un servei d'IA, aquest servei tracta el que rep d'acord amb els seus propis termes de privadesa.",
+  "setup.effort": "Esforç de raonament",
+  "setup.effortLow": "Baix",
+  "setup.effortMedium": "Mitjà",
+  "setup.effortHigh": "Alt",
+  "ui.copyLinks": "Copia tots els enllaços",
+  "ui.linksCopied": "{n} enllaços copiats"
 }

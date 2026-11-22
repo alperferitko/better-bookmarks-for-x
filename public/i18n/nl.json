@@ -119,5 +119,11 @@
   "setup.privacy1": "Alles blijft in deze browser. De extensie heeft geen server en de ontwikkelaar ontvangt niets.",
   "setup.privacy2": "Er wordt niet om inloggegevens gevraagd. Er wordt nooit achter je rug om een AI-dienst gebruikt: alleen de dienst die jij koppelt, met je eigen sleutel.",
   "setup.privacy3": "Er wordt niets met iemand gedeeld, verkocht of gebruikt voor advertenties of statistieken.",
-  "setup.privacy4": "Als je een AI-dienst koppelt, verwerkt die dienst wat hij ontvangt volgens zijn eigen privacyvoorwaarden."
+  "setup.privacy4": "Als je een AI-dienst koppelt, verwerkt die dienst wat hij ontvangt volgens zijn eigen privacyvoorwaarden.",
+  "setup.effort": "Denkinspanning",
+  "setup.effortLow": "Laag",
+  "setup.effortMedium": "Gemiddeld",
+  "setup.effortHigh": "Hoog",
+  "ui.copyLinks": "Alle links kopiëren",
+  "ui.linksCopied": "{n} links gekopieerd"
 }

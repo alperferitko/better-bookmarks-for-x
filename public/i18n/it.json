@@ -119,5 +119,11 @@
   "setup.privacy1": "Tutto resta in questo browser. L’estensione non ha un server e il suo sviluppatore non riceve nulla.",
   "setup.privacy2": "Non vengono richiesti dati di accesso. Nessun servizio AI viene mai usato a tua insaputa: solo quello che colleghi tu, con la tua chiave.",
   "setup.privacy3": "Nulla viene condiviso con nessuno, venduto o usato per pubblicità o statistiche.",
-  "setup.privacy4": "Se colleghi un servizio AI, quel servizio tratta ciò che riceve secondo le proprie condizioni sulla privacy."
+  "setup.privacy4": "Se colleghi un servizio AI, quel servizio tratta ciò che riceve secondo le proprie condizioni sulla privacy.",
+  "setup.effort": "Livello di ragionamento",
+  "setup.effortLow": "Basso",
+  "setup.effortMedium": "Medio",
+  "setup.effortHigh": "Alto",
+  "ui.copyLinks": "Copia tutti i link",
+  "ui.linksCopied": "{n} link copiati"
 }

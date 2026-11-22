@@ -119,5 +119,11 @@
   "setup.privacy1": "Alt blir i denne nettleseren. Utvidelsen har ingen server, og utvikleren mottar ingenting.",
   "setup.privacy2": "Det blir ikke bedt om innloggingsdetaljer. Ingen KI-tjeneste brukes noen gang bak ryggen din: bare den du selv kobler til, med din egen nøkkel.",
   "setup.privacy3": "Ingenting deles med noen, selges, eller brukes til annonser eller statistikk.",
-  "setup.privacy4": "Hvis du kobler til en KI-tjeneste, behandler den tjenesten det den mottar i henhold til sine egne personvernvilkår."
+  "setup.privacy4": "Hvis du kobler til en KI-tjeneste, behandler den tjenesten det den mottar i henhold til sine egne personvernvilkår.",
+  "setup.effort": "Tenkeinnsats",
+  "setup.effortLow": "Lav",
+  "setup.effortMedium": "Middels",
+  "setup.effortHigh": "Høy",
+  "ui.copyLinks": "Kopier alle lenker",
+  "ui.linksCopied": "{n} lenker kopiert"
 }

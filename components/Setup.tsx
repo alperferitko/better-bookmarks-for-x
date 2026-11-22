@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { ANTHROPIC_MODELS, DEFAULT_MODELS, PROVIDER_NAMES } from '@/lib/ai/models';
+import { ANTHROPIC_MODELS, DEFAULT_MODELS, EFFORTS, PROVIDER_NAMES } from '@/lib/ai/models';
 import type { RafApi } from '@/lib/api';
 import { call, startTagging } from '@/lib/client';
 import { formatNumber, type MessageKey, t } from '@/lib/i18n';
-import type { Provider } from '@/lib/settings';
+import type { Provider, Settings } from '@/lib/settings';
 import type { ImportOutcome } from '@/lib/x/import';
 import { CloseIcon } from './icons';
 
@@ -27,6 +27,7 @@ type Props = {
 };
 
 const ERRORS: Record<string, MessageKey> = { auth: 'setup.errAuth', 'rate-limit': 'setup.errRate', network: 'setup.errNetwork', other: 'setup.errOther' };
+const EFFORT_LABELS: Record<Settings['effort'], MessageKey> = { low: 'setup.effortLow', medium: 'setup.effortMedium', high: 'setup.effortHigh' };
 const PRIVACY: MessageKey[] = ['setup.privacy1', 'setup.privacy2', 'setup.privacy3', 'setup.privacy4'];
 
 function Privacy() {
@@ -48,6 +49,9 @@ export function Setup({ step: start, first, settings, total, progress, importer,
   const [key, setKey] = useState('');
   const [model, setModel] = useState(settings.model ?? '');
   const [baseUrl, setBaseUrl] = useState(settings.customBaseUrl ?? '');
+  const [effort, setEffort] = useState(settings.effort);
+  /** What the service itself said, shown under our own explanation. */
+  const [detail, setDetail] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<MessageKey | null>(null);
   /** null while the import runs. */
@@ -77,20 +81,24 @@ export function Setup({ step: start, first, settings, total, progress, importer,
     if (busy) return;
     setBusy(true);
     setError(null);
+    setDetail(null);
     try {
       await call('setSettings', {
         provider: provider || null,
         model: model.trim() || null,
         customBaseUrl: provider === 'custom' ? baseUrl.trim() || null : null,
+        effort,
         autoTag: Boolean(provider),
         taggerError: null,
+        taggerDetail: null,
         // Choosing no service also forgets the key.
         ...(provider ? (key.trim() ? { apiKey: key.trim() } : {}) : { apiKey: null }),
       });
       if (provider) {
-        const result = await call('testAi');
-        if (result === 'auth' || result === 'network' || result === 'other') {
-          setError(ERRORS[result]!);
+        const test = await call('testAi');
+        if (test.result === 'auth' || test.result === 'network' || test.result === 'other') {
+          setError(ERRORS[test.result]!);
+          setDetail(test.detail);
           return;
         }
         startTagging();
@@ -118,6 +126,7 @@ export function Setup({ step: start, first, settings, total, progress, importer,
           </button>
         )}
 
+        <div class="modal-body">
         {step === 'intro' && (
           <>
             <h2 id="setup-title">{t('setup.title')}</h2>
@@ -159,7 +168,7 @@ export function Setup({ step: start, first, settings, total, progress, importer,
         )}
 
         {step === 'ai' && (
-          <form onSubmit={saveAi}>
+          <form onSubmit={saveAi} autocomplete="off">
             <h2 id="setup-title">{t('setup.aiTitle')}</h2>
             <p>{t('setup.aiWhat')}</p>
             <ul class="facts">
@@ -190,18 +199,25 @@ export function Setup({ step: start, first, settings, total, progress, importer,
             {provider === 'custom' && (
               <label class="form-row">
                 <span>{t('setup.baseUrl')}</span>
-                <input class="field" type="url" value={baseUrl} placeholder="http://localhost:11434/v1" spellcheck={false} onInput={(e) => setBaseUrl(e.currentTarget.value)} />
+                <input class="field" type="url" value={baseUrl} placeholder="https://…/v1" spellcheck={false} onInput={(e) => setBaseUrl(e.currentTarget.value)} />
               </label>
             )}
             {provider && (
               <>
                 <label class="form-row">
                   <span>{t('setup.apiKey')}</span>
+                  {/* Not a password field: the browser must not offer to save the key as the X password. */}
                   <input
-                    class="field"
-                    type="password"
+                    class="field secret"
+                    type="text"
+                    name="bbx-service-key"
                     value={key}
                     autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    data-1p-ignore
+                    data-lpignore="true"
+                    data-form-type="other"
                     spellcheck={false}
                     placeholder={settings.hasApiKey && settings.provider === provider ? t('setup.keySaved') : ''}
                     onInput={(e) => setKey(e.currentTarget.value)}
@@ -227,12 +243,23 @@ export function Setup({ step: start, first, settings, total, progress, importer,
                     />
                   )}
                 </label>
+                <div class="form-row">
+                  <span>{t('setup.effort')}</span>
+                  <div class="segmented flat" role="radiogroup" aria-label={t('setup.effort')}>
+                    {EFFORTS.map((level) => (
+                      <button key={level} type="button" role="radio" aria-checked={effort === level} onClick={() => setEffort(level)}>
+                        {t(EFFORT_LABELS[level])}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </>
             )}
             {busy && provider && <p class="note">{t('setup.testing')}</p>}
             {error && (
               <p class="warn" role="alert">
                 {t(error)}
+                {detail && <small>{detail}</small>}
               </p>
             )}
             <div class="modal-actions">
@@ -268,6 +295,7 @@ export function Setup({ step: start, first, settings, total, progress, importer,
             {settings.taggerError && (
               <p class="warn" role="alert">
                 {t(ERRORS[settings.taggerError] ?? 'setup.errOther')}
+                {settings.taggerDetail && <small>{settings.taggerDetail}</small>}
               </p>
             )}
             <div class="modal-actions">
@@ -302,6 +330,7 @@ export function Setup({ step: start, first, settings, total, progress, importer,
             </div>
           </>
         )}
+        </div>
       </div>
     </div>
   );

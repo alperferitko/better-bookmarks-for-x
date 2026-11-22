@@ -116,10 +116,10 @@ function RichText({ text }: { text: string }) {
   );
 }
 
-function Stat({ icon, count, label }: { icon: preact.ComponentChildren; count: number | null; label: string }) {
+function Stat({ icon, count, label, on }: { icon: preact.ComponentChildren; count: number | null; label: string; on?: 'liked' | 'reposted' | false }) {
   if (count === null) return null;
   return (
-    <span class="stat" title={label} aria-label={`${label}: ${count}`}>
+    <span class="stat" data-on={on || undefined} title={label} aria-label={`${label}: ${count}`}>
       {icon}
       <span>{formatCount(count, getLocale())}</span>
     </span>
@@ -228,8 +228,8 @@ export function Card({ bookmark, categories, onTag, onSelectCategory, onOpen, ..
         {stats && (
           <div class="stats">
             <Stat icon={<ReplyIcon />} count={stats.replies} label={t('ui.replies')} />
-            <Stat icon={<RepostIcon />} count={stats.reposts} label={t('ui.reposts')} />
-            <Stat icon={<LikeIcon />} count={stats.likes} label={t('ui.likes')} />
+            <Stat icon={<RepostIcon />} count={stats.reposts} label={t('ui.reposts')} on={stats.reposted && 'reposted'} />
+            <Stat icon={<LikeIcon />} count={stats.likes} label={t('ui.likes')} on={stats.liked && 'liked'} />
             <Stat icon={<ViewsIcon />} count={stats.views} label={t('ui.views')} />
           </div>
         )}

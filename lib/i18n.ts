@@ -124,6 +124,12 @@ const en = {
   'setup.privacy2': 'No login details are asked for. No AI service is ever used behind your back: only the one you connect, with your own key.',
   'setup.privacy3': 'Nothing is shared with anyone, sold, or used for ads or statistics.',
   'setup.privacy4': 'If you connect an AI service, that service handles what it receives under its own privacy terms.',
+  'setup.effort': 'Thinking effort',
+  'setup.effortLow': 'Low',
+  'setup.effortMedium': 'Medium',
+  'setup.effortHigh': 'High',
+  'ui.copyLinks': 'Copy all links',
+  'ui.linksCopied': '{n} links copied',
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -250,6 +256,12 @@ const tr: Record<MessageKey, string> = {
   'setup.privacy2': 'Hiçbir giriş bilgisi istenmez. Hiçbir yapay zeka servisi arkadan kullanılmaz: yalnızca senin bağladığın servis, senin anahtarınla çalışır.',
   'setup.privacy3': 'Hiçbir şey kimseyle paylaşılmaz, satılmaz; reklam ya da istatistik için kullanılmaz.',
   'setup.privacy4': 'Bir yapay zeka servisi bağlarsan, o servis kendisine gönderileni kendi gizlilik koşullarına göre işler.',
+  'setup.effort': 'Düşünme düzeyi',
+  'setup.effortLow': 'Düşük',
+  'setup.effortMedium': 'Orta',
+  'setup.effortHigh': 'Yüksek',
+  'ui.copyLinks': 'Tüm bağlantıları kopyala',
+  'ui.linksCopied': '{n} bağlantı kopyalandı',
 };
 
 const messages: Record<string, Partial<Record<MessageKey, string>>> = { en, tr };

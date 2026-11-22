@@ -119,5 +119,11 @@
   "setup.privacy1": "所有内容都保存在此浏览器中。该扩展程序没有服务器，开发者不会收到任何内容。",
   "setup.privacy2": "不会索要登录信息。绝不会在你不知情的情况下使用任何 AI 服务：只会使用你自己连接的那一个，并使用你自己的密钥。",
   "setup.privacy3": "不会与任何人共享，不会出售，也不会用于广告或统计。",
-  "setup.privacy4": "如果你连接了 AI 服务，该服务会按照其自身的隐私条款处理它收到的内容。"
+  "setup.privacy4": "如果你连接了 AI 服务，该服务会按照其自身的隐私条款处理它收到的内容。",
+  "setup.effort": "思考强度",
+  "setup.effortLow": "低",
+  "setup.effortMedium": "中",
+  "setup.effortHigh": "高",
+  "ui.copyLinks": "复制所有链接",
+  "ui.linksCopied": "已复制 {n} 个链接"
 }

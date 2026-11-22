@@ -119,5 +119,11 @@
   "setup.privacy1": "Minden ebben a böngészőben marad. A bővítménynek nincs szervere, és a fejlesztője nem kap semmit.",
   "setup.privacy2": "Bejelentkezési adatokat nem kér. AI-szolgáltatást soha nem használ a háta mögött: csak azt, amelyet te kapcsolsz be, a saját kulcsoddal.",
   "setup.privacy3": "Semmit nem osztunk meg senkivel, nem adunk el, és nem használunk hirdetésekre vagy statisztikákra.",
-  "setup.privacy4": "Ha AI-szolgáltatást kapcsolsz be, az a szolgáltatás a saját adatvédelmi feltételei szerint kezeli, amit kap."
+  "setup.privacy4": "Ha AI-szolgáltatást kapcsolsz be, az a szolgáltatás a saját adatvédelmi feltételei szerint kezeli, amit kap.",
+  "setup.effort": "Gondolkodási szint",
+  "setup.effortLow": "Alacsony",
+  "setup.effortMedium": "Közepes",
+  "setup.effortHigh": "Magas",
+  "ui.copyLinks": "Összes link másolása",
+  "ui.linksCopied": "{n} link kimásolva"
 }

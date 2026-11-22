@@ -119,5 +119,11 @@
   "setup.privacy1": "Semuanya kekal dalam pelayar ini. Sambungan ini tiada pelayan dan pembangunnya tidak menerima apa-apa.",
   "setup.privacy2": "Tiada butiran log masuk diminta. Tiada perkhidmatan AI yang digunakan tanpa pengetahuan anda: hanya yang anda sambungkan, dengan kunci anda sendiri.",
   "setup.privacy3": "Tiada apa-apa dikongsi dengan sesiapa, dijual, atau digunakan untuk iklan atau statistik.",
-  "setup.privacy4": "Jika anda menyambungkan perkhidmatan AI, perkhidmatan itu mengendalikan apa yang diterimanya mengikut terma privasinya sendiri."
+  "setup.privacy4": "Jika anda menyambungkan perkhidmatan AI, perkhidmatan itu mengendalikan apa yang diterimanya mengikut terma privasinya sendiri.",
+  "setup.effort": "Tahap pemikiran",
+  "setup.effortLow": "Rendah",
+  "setup.effortMedium": "Sederhana",
+  "setup.effortHigh": "Tinggi",
+  "ui.copyLinks": "Salin semua pautan",
+  "ui.linksCopied": "{n} pautan disalin"
 }
