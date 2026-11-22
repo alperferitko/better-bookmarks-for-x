@@ -145,5 +145,11 @@
   "ui.more": "Więcej",
   "ui.editCategory": "Edytuj nazwę i ikonę",
   "share.copyLink": "Kopiuj link do udostępniania",
-  "share.empty": "W tej kategorii nie ma jeszcze nic do udostępnienia."
+  "share.empty": "W tej kategorii nie ma jeszcze nic do udostępnienia.",
+  "setup.aiRisk": "Usługi AI stosują własne zasady do tego, co otrzymują. W zależności od tego, co zapisałeś w zakładkach, usługa może odrzucić posty albo ograniczyć lub zawiesić twój klucz bądź konto. To sprawa między tobą a wybraną usługą: to rozszerzenie i jego twórca nie mają z tym nic wspólnego i nie ponoszą za to żadnej odpowiedzialności.",
+  "ui.reply": "Odpowiedz",
+  "ui.repost": "Przekaż dalej",
+  "ui.undoRepost": "Cofnij przekazanie",
+  "ui.quote": "Cytuj",
+  "ui.repostFailed": "X nie przyjął repostu. Spróbuj ponownie bezpośrednio z posta."
 }

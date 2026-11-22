@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanShare, decodeShare, encodeShare, MAX_SHARED, payloadFromHash, shareId, shareLink, syndicationUrl, tweetFromSyndication } from './share';
+import { cleanShare, decodeShare, encodeShare, MAX_SHARED, payloadFromHash, shareId, shareLink, syndicationUrl, tweetFromSyndication, keepShare, takeShare } from './share';
 
 const category = { name: 'Landing pages', icon: '🎨', by: { handle: 'someone', name: 'Some One' }, ids: ['1859000000000000001', '1859000000000000002'] };
 
@@ -111,5 +111,33 @@ describe('shared posts', () => {
     expect(tweetFromSyndication(null)).toBeNull();
     expect(tweetFromSyndication({ ...raw, user: { screen_name: '../../evil' } })).toBeNull();
     expect(tweetFromSyndication({ ...raw, mediaDetails: [{ type: 'photo', media_url_https: 'https://evil.example/a.jpg' }] })!.media).toEqual([]);
+  });
+});
+
+describe('a link X drops while loading', () => {
+  const store = () => {
+    const kept = new Map<string, string>();
+    return { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v), removeItem: (k: string) => void kept.delete(k) };
+  };
+
+  it('is put aside first and found once', () => {
+    const s = store();
+    keepShare('#bbx=abcdefgh', s);
+    expect(takeShare('', s)).toBe('abcdefgh');
+    expect(takeShare('', s)).toBeNull();
+  });
+
+  it('prefers the address when it still has the link, and ignores other hashes', () => {
+    const s = store();
+    keepShare('#somewhere', s);
+    expect(takeShare('', s)).toBeNull();
+    keepShare('#bbx=old12345', s);
+    expect(takeShare('#bbx=new12345', s)).toBe('new12345');
+  });
+
+  it('survives a browser without storage', () => {
+    const broken = { getItem: () => { throw new Error('no'); }, setItem: () => { throw new Error('no'); }, removeItem: () => {} };
+    expect(() => keepShare('#bbx=abcdefgh', broken)).not.toThrow();
+    expect(takeShare('#bbx=abcdefgh', broken)).toBe('abcdefgh');
   });
 });

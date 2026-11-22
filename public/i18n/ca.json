@@ -145,5 +145,11 @@
   "ui.more": "Més",
   "ui.editCategory": "Edita el nom i la icona",
   "share.copyLink": "Copia l'enllaç per compartir",
-  "share.empty": "Encara no hi ha res per compartir en aquesta categoria."
+  "share.empty": "Encara no hi ha res per compartir en aquesta categoria.",
+  "setup.aiRisk": "Els serveis d'IA apliquen les seves pròpies normes al que reben. Segons el que hagis desat als marcadors, un servei pot rebutjar publicacions, o limitar o suspendre la teva clau o el teu compte. Això és entre tu i el servei que triïs: aquesta extensió i el seu desenvolupador no hi tenen cap paper ni se'n fan responsables.",
+  "ui.reply": "Respon",
+  "ui.repost": "Republica",
+  "ui.undoRepost": "Desfés la republicació",
+  "ui.quote": "Cita",
+  "ui.repostFailed": "X no ha acceptat la republicació. Torna-ho a provar des de la mateixa publicació."
 }

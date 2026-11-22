@@ -145,5 +145,11 @@
   "ui.more": "Lagi",
   "ui.editCategory": "Edit nama dan ikon",
   "share.copyLink": "Salin pautan kongsi",
-  "share.empty": "Belum ada apa-apa untuk dikongsi dalam kategori ini."
+  "share.empty": "Belum ada apa-apa untuk dikongsi dalam kategori ini.",
+  "setup.aiRisk": "Perkhidmatan AI menggunakan peraturan mereka sendiri terhadap apa yang diterima. Bergantung pada apa yang anda tanda buku, sesuatu perkhidmatan boleh menolak siaran, atau mengehadkan atau menggantung kunci atau akaun anda. Itu urusan antara anda dengan perkhidmatan yang anda pilih: sambungan ini dan pembangunnya tidak terlibat dan tidak bertanggungjawab atas perkara itu.",
+  "ui.reply": "Balas",
+  "ui.repost": "Hantar semula",
+  "ui.undoRepost": "Buat asal hantar semula",
+  "ui.quote": "Petik",
+  "ui.repostFailed": "X tidak menerima hantar semula itu. Cuba lagi daripada siaran itu sendiri."
 }

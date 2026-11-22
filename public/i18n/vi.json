@@ -145,5 +145,11 @@
   "ui.more": "Thêm",
   "ui.editCategory": "Sửa tên và biểu tượng",
   "share.copyLink": "Sao chép liên kết chia sẻ",
-  "share.empty": "Danh mục này chưa có gì để chia sẻ."
+  "share.empty": "Danh mục này chưa có gì để chia sẻ.",
+  "setup.aiRisk": "Các dịch vụ AI áp dụng quy tắc riêng của họ cho những gì họ nhận được. Tùy vào nội dung bạn đã đánh dấu trang, dịch vụ có thể từ chối một số bài đăng, hoặc hạn chế hay tạm ngừng khóa hoặc tài khoản của bạn. Đó là việc giữa bạn và dịch vụ bạn chọn: tiện ích mở rộng này và nhà phát triển của nó không liên quan và không chịu trách nhiệm về việc đó.",
+  "ui.reply": "Trả lời",
+  "ui.repost": "Đăng lại",
+  "ui.undoRepost": "Hoàn tác đăng lại",
+  "ui.quote": "Trích dẫn",
+  "ui.repostFailed": "X không chấp nhận lượt đăng lại. Hãy thử lại từ chính bài đăng."
 }

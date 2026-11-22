@@ -18,6 +18,7 @@ import {
   reorder,
   reorderCategory,
   setLiked,
+  setReposted,
   setPinned,
   setTags,
   setThread,
@@ -372,6 +373,14 @@ describe('setLiked', () => {
     const after = (await db.bookmarks.get('a'))!.stats!;
     expect(after.likes).toBe(10);
     expect(after.liked).toBeUndefined();
+  });
+
+  it('does the same for a repost', async () => {
+    await upsertBookmarks([tweet('a', { stats: { ...stats, reposts: 2 } })], { position: 'bottom' });
+    await setReposted('a', true);
+    expect((await db.bookmarks.get('a'))!.stats).toMatchObject({ reposts: 3, reposted: true, likes: 10 });
+    await setReposted('a', false);
+    expect((await db.bookmarks.get('a'))!.stats!.reposts).toBe(2);
   });
 
   it('ignores a post it does not know', async () => {

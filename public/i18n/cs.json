@@ -145,5 +145,11 @@
   "ui.more": "Více",
   "ui.editCategory": "Upravit název a ikonu",
   "share.copyLink": "Kopírovat odkaz ke sdílení",
-  "share.empty": "V této kategorii zatím není nic ke sdílení."
+  "share.empty": "V této kategorii zatím není nic ke sdílení.",
+  "setup.aiRisk": "Služby AI uplatňují na to, co dostanou, svá vlastní pravidla. Podle toho, co máš v záložkách, může služba některé příspěvky odmítnout nebo omezit či pozastavit tvůj klíč nebo účet. To je věc mezi tebou a službou, kterou si vybereš: toto rozšíření ani jeho vývojář s tím nemají nic společného a nenesou za to žádnou odpovědnost.",
+  "ui.reply": "Odpovědět",
+  "ui.repost": "Repostnout",
+  "ui.undoRepost": "Zrušit repost",
+  "ui.quote": "Citovat",
+  "ui.repostFailed": "X repost nepřijal. Zkus to znovu přímo u příspěvku."
 }

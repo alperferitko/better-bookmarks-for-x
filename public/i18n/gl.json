@@ -145,5 +145,11 @@
   "ui.more": "Máis",
   "ui.editCategory": "Editar nome e icona",
   "share.copyLink": "Copiar a ligazón para compartir",
-  "share.empty": "Aínda non hai nada que compartir nesta categoría."
+  "share.empty": "Aínda non hai nada que compartir nesta categoría.",
+  "setup.aiRisk": "Os servizos de IA aplican as súas propias normas ao que reciben. Segundo o que gardases nos marcadores, un servizo pode rexeitar publicacións ou limitar ou suspender a túa clave ou a túa conta. Iso queda entre ti e o servizo que escollas: esta extensión e o seu desenvolvedor non teñen ningunha parte nisto nin asumen responsabilidade ningunha.",
+  "ui.reply": "Responder",
+  "ui.repost": "Republicar",
+  "ui.undoRepost": "Desfacer a republicación",
+  "ui.quote": "Citar",
+  "ui.repostFailed": "X non aceptou a republicación. Téntao de novo desde a propia publicación."
 }

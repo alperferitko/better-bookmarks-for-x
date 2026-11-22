@@ -145,5 +145,11 @@
   "ui.more": "Higit pa",
   "ui.editCategory": "I-edit ang pangalan at icon",
   "share.copyLink": "Kopyahin ang link sa pagbabahagi",
-  "share.empty": "Wala pang maibabahagi sa kategoryang ito."
+  "share.empty": "Wala pang maibabahagi sa kategoryang ito.",
+  "setup.aiRisk": "May sariling mga patakaran ang mga AI service sa anumang natatanggap nila. Depende sa mga na-bookmark mo, maaaring tanggihan ng isang service ang ilang post, o limitahan o i-suspend ang iyong key o account. Usapin ito sa pagitan mo at ng service na pipiliin mo: walang kinalaman dito ang extension na ito at ang developer nito, at wala silang pananagutan dito.",
+  "ui.reply": "Mag-reply",
+  "ui.repost": "I-repost",
+  "ui.undoRepost": "I-undo ang repost",
+  "ui.quote": "I-quote",
+  "ui.repostFailed": "Hindi tinanggap ng X ang repost. Subukan ulit mula mismo sa post."
 }

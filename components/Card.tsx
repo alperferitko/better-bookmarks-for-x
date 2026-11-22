@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { getLocale, languageName, t } from '@/lib/i18n';
 import type { Bookmark, Category, Tweet } from '@/lib/types';
 import { cardMedia, formatCount, formatDate, segments } from '@/lib/ui/model';
-import { BookmarkIcon, FolderIcon, LikeIcon, PinIcon, ReplyIcon, RepostIcon, TrashIcon, ViewsIcon } from './icons';
+import { BookmarkIcon, EditIcon, FolderIcon, LikeIcon, PinIcon, ReplyIcon, RepostIcon, TrashIcon, ViewsIcon } from './icons';
 import { MediaStrip } from './Media';
 import { CategoryIcon, CategoryMenu, Popover } from './Popover';
 
@@ -11,6 +11,8 @@ export type PostHandlers = {
   onPin: (id: string, pinned: boolean) => void;
   /** Likes the post on X, or takes the like back. */
   onLike?: (id: string, liked: boolean) => void;
+  /** Reposts the post on X, or takes the repost back. */
+  onRepost?: (id: string, reposted: boolean) => void;
   /** Files the bookmark under a category, or takes it out of one. */
   onCategory: (id: string, categoryId: string, on: boolean) => void;
   /** Creates a category and files this bookmark under it. */
@@ -240,8 +242,56 @@ export function Card({ bookmark, categories, onTag, onSelectCategory, onOpen, re
       <footer class="foot">
         {stats && (
           <div class="stats">
-            <Stat icon={<ReplyIcon />} count={stats.replies} label={t('ui.replies')} />
-            <Stat icon={<RepostIcon />} count={stats.reposts} label={t('ui.reposts')} on={stats.reposted && 'reposted'} />
+            <Stat
+              icon={<ReplyIcon />}
+              count={stats.replies}
+              label={readOnly ? t('ui.replies') : t('ui.reply')}
+              onClick={readOnly ? undefined : () => onOpen(`https://x.com/intent/post?in_reply_to=${bookmark.id}`)}
+            />
+            {readOnly || !handlers.onRepost ? (
+              <Stat icon={<RepostIcon />} count={stats.reposts} label={t('ui.reposts')} on={stats.reposted && 'reposted'} />
+            ) : (
+              <Popover
+                label={`${t('ui.reposts')}: ${stats.reposts}`}
+                triggerClass="stat act"
+                on={stats.reposted ? 'reposted' : undefined}
+                trigger={
+                  <>
+                    <RepostIcon />
+                    <span>{formatCount(stats.reposts, getLocale())}</span>
+                  </>
+                }
+              >
+                {(close) => (
+                  <>
+                    <button
+                      class="item"
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        close();
+                        handlers.onRepost?.(bookmark.id, !stats.reposted);
+                      }}
+                    >
+                      <RepostIcon />
+                      <span class="item-label wrap">{stats.reposted ? t('ui.undoRepost') : t('ui.repost')}</span>
+                    </button>
+                    <button
+                      class="item"
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        close();
+                        onOpen(`https://x.com/intent/post?url=${encodeURIComponent(bookmark.url)}`);
+                      }}
+                    >
+                      <EditIcon />
+                      <span class="item-label wrap">{t('ui.quote')}</span>
+                    </button>
+                  </>
+                )}
+              </Popover>
+            )}
             <Stat
               icon={<LikeIcon />}
               count={stats.likes}

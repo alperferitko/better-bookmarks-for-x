@@ -145,5 +145,11 @@
   "ui.more": "Više",
   "ui.editCategory": "Uredi naziv i ikonu",
   "share.copyLink": "Kopiraj poveznicu za dijeljenje",
-  "share.empty": "U ovoj kategoriji još nema ničega za dijeljenje."
+  "share.empty": "U ovoj kategoriji još nema ničega za dijeljenje.",
+  "setup.aiRisk": "AI usluge primjenjuju vlastita pravila na ono što primaju. Ovisno o tome što si spremio u oznake, usluga može odbiti objave ili ograničiti ili suspendirati tvoj ključ ili račun. To je stvar između tebe i usluge koju odabereš: ovo proširenje i njegov razvijatelj nemaju nikakvu ulogu u tome i ne snose nikakvu odgovornost.",
+  "ui.reply": "Odgovori",
+  "ui.repost": "Ponovno objavi",
+  "ui.undoRepost": "Poništi ponovnu objavu",
+  "ui.quote": "Citiraj",
+  "ui.repostFailed": "X nije prihvatio ponovnu objavu. Pokušaj ponovno izravno s objave."
 }

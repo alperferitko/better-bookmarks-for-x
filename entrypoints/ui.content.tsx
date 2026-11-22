@@ -37,9 +37,11 @@ export default defineContentScript({
 
     /** Who is signed in, read from X's own menu: a shared category is signed with it. */
     const owner = () => {
-      const handle = document.querySelector('a[data-testid="AppTabBar_Profile_Link"]')?.getAttribute('href')?.slice(1) ?? '';
-      if (!/^\w{1,15}$/.test(handle)) return null;
       const label = document.querySelector('[data-testid="SideNav_AccountSwitcher_Button"]')?.textContent ?? '';
+      const link = document.querySelector('a[data-testid="AppTabBar_Profile_Link"]')?.getAttribute('href')?.slice(1) ?? '';
+      // The profile link is not there on every layout; the account button names the handle too.
+      const handle = /^\w{1,15}$/.test(link) ? link : (/@(\w{1,15})\s*$/.exec(label)?.[1] ?? '');
+      if (!handle) return null;
       return { handle, name: label.split('@')[0]?.trim() || handle };
     };
 
@@ -150,7 +152,8 @@ export default defineContentScript({
     const openPost = (url: string) => {
       let target: string;
       try {
-        target = new URL(url, window.location.origin).pathname;
+        const parsed = new URL(url, window.location.origin);
+        target = parsed.pathname + parsed.search;
       } catch {
         return;
       }

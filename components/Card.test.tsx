@@ -245,6 +245,27 @@ describe('Card', () => {
   it('leaves the heart as a plain count where a like cannot be given', () => {
     const root = mount(bookmark(), { onLike: vi.fn(), readOnly: true });
     expect(root.querySelector('button.stat')).toBeNull();
-    expect(mount(bookmark()).querySelector('button.stat')).toBeNull();
+    expect(button(mount(bookmark()), 'Like: 375')).toBeNull();
+  });
+
+  it('opens the reply box, reposts, takes a repost back and quotes', () => {
+    const onOpen = vi.fn();
+    const onRepost = vi.fn();
+    const root = mount(bookmark(), { onOpen, onRepost });
+    click(button(root, 'Reply: 17'));
+    expect(onOpen).toHaveBeenLastCalledWith('https://x.com/intent/post?in_reply_to=1');
+    click(button(root, 'Reposts: 19'));
+    const items = () => [...root.querySelectorAll('.stats [role="menuitem"]')];
+    expect(items().map((el) => el.textContent)).toEqual(['Repost', 'Quote']);
+    click(items()[0]);
+    expect(onRepost).toHaveBeenCalledWith('1', true);
+    click(button(root, 'Reposts: 19'));
+    click(items()[1]);
+    expect(onOpen).toHaveBeenLastCalledWith('https://x.com/intent/post?url=https%3A%2F%2Fx.com%2Fsomeone%2Fstatus%2F1');
+
+    const done = mount(bookmark({ stats: { replies: 0, reposts: 3, likes: 0, bookmarks: 0, views: null, reposted: true } }), { onRepost });
+    click(button(done, 'Reposts: 3'));
+    click(done.querySelector('.stats [role="menuitem"]'));
+    expect(onRepost).toHaveBeenLastCalledWith('1', false);
   });
 });

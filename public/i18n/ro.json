@@ -145,5 +145,11 @@
   "ui.more": "Mai multe",
   "ui.editCategory": "Editează numele și pictograma",
   "share.copyLink": "Copiază linkul de partajare",
-  "share.empty": "Nu există încă nimic de partajat în această categorie."
+  "share.empty": "Nu există încă nimic de partajat în această categorie.",
+  "setup.aiRisk": "Serviciile AI aplică propriile reguli asupra a ceea ce primesc. În funcție de ce ai salvat la marcaje, un serviciu poate refuza postări sau poate limita ori suspenda cheia sau contul tău. Aceasta este o chestiune între tine și serviciul pe care îl alegi: această extensie și dezvoltatorul ei nu au nicio legătură cu asta și nu își asumă nicio responsabilitate.",
+  "ui.reply": "Răspunde",
+  "ui.repost": "Repostează",
+  "ui.undoRepost": "Anulează repostarea",
+  "ui.quote": "Citează",
+  "ui.repostFailed": "X nu a acceptat repostarea. Încearcă din nou chiar din postare."
 }

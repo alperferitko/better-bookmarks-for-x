@@ -16,14 +16,14 @@ export type InterceptorMessage =
   | { source: 'raf-interceptor'; kind: 'result'; id: string; ok: boolean };
 
 /** What the extension's own script may ask the page side to do. */
-export type InterceptorCommand = { source: 'raf-command'; kind: 'unbookmark' | 'like' | 'unlike'; id: string; tweetId: string };
+export type InterceptorCommand = { source: 'raf-command'; kind: 'unbookmark' | 'like' | 'unlike' | 'repost' | 'unrepost'; id: string; tweetId: string };
 
-type XAction = 'DeleteBookmark' | 'FavoriteTweet' | 'UnfavoriteTweet';
-const ACTIONS: Record<InterceptorCommand['kind'], XAction> = { unbookmark: 'DeleteBookmark', like: 'FavoriteTweet', unlike: 'UnfavoriteTweet' };
+type XAction = 'DeleteBookmark' | 'FavoriteTweet' | 'UnfavoriteTweet' | 'CreateRetweet' | 'DeleteRetweet';
+const ACTIONS: Record<InterceptorCommand['kind'], XAction> = { unbookmark: 'DeleteBookmark', like: 'FavoriteTweet', unlike: 'UnfavoriteTweet', repost: 'CreateRetweet', unrepost: 'DeleteRetweet' };
 
 const GRAPHQL = '/i/api/graphql/';
 /** X's ids for these requests. The ones X itself uses are preferred once they have been seen. */
-const QUERY_IDS: Record<XAction, string> = { DeleteBookmark: 'Wlmlj2-xzyS1GN3a6cj-mQ', FavoriteTweet: 'lI07N6Otwv1PhnEgXILM7A', UnfavoriteTweet: 'ZYKSe-w7KEslx3JhSIk5LA' };
+const QUERY_IDS: Record<XAction, string> = { DeleteBookmark: 'Wlmlj2-xzyS1GN3a6cj-mQ', FavoriteTweet: 'lI07N6Otwv1PhnEgXILM7A', UnfavoriteTweet: 'ZYKSe-w7KEslx3JhSIk5LA', CreateRetweet: 'ojPdsZsimiJrUGLR1sjUtA', DeleteRetweet: 'iQtK4dl5hBmXewYZuEOKVw' };
 /** Headers that belong to one particular request and must not be repeated. */
 const PER_REQUEST = new Set(['x-client-transaction-id', 'content-type', 'content-length']);
 
@@ -35,7 +35,7 @@ type Post = (message: InterceptorMessage) => void;
  * or failed, whatever happens in here.
  *
  * It makes requests of its own only when the user asks for one: removing a
- * bookmark on X, or liking and unliking a post. That request goes from this page to X exactly as
+ * bookmark on X, liking or unliking a post, reposting or taking a repost back. That request goes from this page to X exactly as
  * X's own button would send it; nothing about it leaves the page otherwise.
  */
 export function installInterceptor(win: Window & typeof globalThis, post: Post): void {
@@ -82,7 +82,7 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
   const queryIds = { ...QUERY_IDS };
 
   const noteUrl = (href: string) => {
-    const seen = /\/graphql\/([\w-]+)\/(DeleteBookmark|FavoriteTweet|UnfavoriteTweet)\b/.exec(href);
+    const seen = /\/graphql\/([\w-]+)\/(DeleteBookmark|FavoriteTweet|UnfavoriteTweet|CreateRetweet|DeleteRetweet)\b/.exec(href);
     if (seen) queryIds[seen[2] as XAction] = seen[1]!;
   };
 
@@ -153,7 +153,9 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
     for (const [name, value] of Object.entries(apiHeaders)) if (!PER_REQUEST.has(name)) headers[name] = value;
     const queryId = queryIds[action];
     const url = `${GRAPHQL}${queryId}/${action}`;
-    const requestBody = JSON.stringify({ variables: { tweet_id: tweetId }, queryId });
+    // The same variables X's own buttons send.
+    const variables = action === 'DeleteRetweet' ? { source_tweet_id: tweetId, dark_request: false } : action === 'CreateRetweet' ? { tweet_id: tweetId, dark_request: false } : { tweet_id: tweetId };
+    const requestBody = JSON.stringify({ variables, queryId });
     const response = await originalFetch.call(win, url, { method: 'POST', credentials: 'include', headers, body: requestBody });
     const responseText = await response.text();
     const ok = response.ok && !responseText.includes('"errors"');

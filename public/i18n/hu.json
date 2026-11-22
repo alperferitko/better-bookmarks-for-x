@@ -145,5 +145,11 @@
   "ui.more": "Több",
   "ui.editCategory": "Név és ikon szerkesztése",
   "share.copyLink": "Megosztási link másolása",
-  "share.empty": "Ebben a kategóriában még nincs mit megosztani."
+  "share.empty": "Ebben a kategóriában még nincs mit megosztani.",
+  "setup.aiRisk": "Az AI-szolgáltatások a saját szabályaikat alkalmazzák arra, amit kapnak. Attól függően, mit mentettél könyvjelzőként, a szolgáltatás elutasíthat bejegyzéseket, vagy korlátozhatja, illetve felfüggesztheti a kulcsodat vagy a fiókodat. Ez közted és a választott szolgáltatás közötti ügy: ennek a bővítménynek és fejlesztőjének semmi köze hozzá, és nem vállal érte felelősséget.",
+  "ui.reply": "Válasz",
+  "ui.repost": "Újraposztolás",
+  "ui.undoRepost": "Újraposztolás visszavonása",
+  "ui.quote": "Idézés",
+  "ui.repostFailed": "Az X nem fogadta el az újraposztolást. Próbáld újra magáról a bejegyzésről."
 }

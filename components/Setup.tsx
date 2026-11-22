@@ -176,6 +176,7 @@ export function Setup({ step: start, first, settings, total, progress, importer,
               <li>{t('setup.aiTime')}</li>
               <li>{t('setup.aiKeyNote')}</li>
             </ul>
+            <p class="note caution">{t('setup.aiRisk')}</p>
             <label class="form-row">
               <span>{t('setup.provider')}</span>
               <select

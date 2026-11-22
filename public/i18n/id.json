@@ -145,5 +145,11 @@
   "ui.more": "Lainnya",
   "ui.editCategory": "Edit nama dan ikon",
   "share.copyLink": "Salin tautan berbagi",
-  "share.empty": "Belum ada yang bisa dibagikan di kategori ini."
+  "share.empty": "Belum ada yang bisa dibagikan di kategori ini.",
+  "setup.aiRisk": "Layanan AI menerapkan aturannya sendiri pada apa yang mereka terima. Tergantung pada apa yang kamu simpan sebagai markah, layanan bisa menolak postingan, atau membatasi atau menangguhkan kunci atau akunmu. Itu urusan antara kamu dan layanan yang kamu pilih: ekstensi ini dan pengembangnya tidak terlibat dan tidak bertanggung jawab atas hal tersebut.",
+  "ui.reply": "Balas",
+  "ui.repost": "Posting ulang",
+  "ui.undoRepost": "Batalkan posting ulang",
+  "ui.quote": "Kutip",
+  "ui.repostFailed": "X tidak menerima posting ulang. Coba lagi dari postingannya langsung."
 }

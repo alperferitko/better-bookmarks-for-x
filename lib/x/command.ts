@@ -50,3 +50,6 @@ export const unbookmarkOnX = (tweetId: string): Promise<boolean> => onX('unbookm
 
 /** Likes a post on X, or takes the like back. */
 export const likeOnX = (tweetId: string, liked: boolean): Promise<boolean> => (liked ? onX('like', 'like', tweetId) : onX('unlike', 'unlike', tweetId));
+
+/** Reposts a post on X, or takes the repost back. X's own button opens a menu first, so the request is sent directly. */
+export const repostOnX = (tweetId: string, on: boolean): Promise<boolean> => ask(on ? 'repost' : 'unrepost', tweetId);

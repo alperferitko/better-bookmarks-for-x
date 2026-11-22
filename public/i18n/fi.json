@@ -145,5 +145,11 @@
   "ui.more": "Lisää",
   "ui.editCategory": "Muokkaa nimeä ja kuvaketta",
   "share.copyLink": "Kopioi jakolinkki",
-  "share.empty": "Tässä luokassa ei ole vielä mitään jaettavaa."
+  "share.empty": "Tässä luokassa ei ole vielä mitään jaettavaa.",
+  "setup.aiRisk": "Tekoälypalvelut soveltavat omia sääntöjään vastaanottamaansa sisältöön. Kirjanmerkkeihisi tallentamasta sisällöstä riippuen palvelu voi hylätä julkaisuja tai rajoittaa tai jäädyttää avaimesi tai tilisi. Se on sinun ja valitsemasi palvelun välinen asia: tällä laajennuksella ja sen kehittäjällä ei ole siihen osuutta, eikä heillä ole siitä vastuuta.",
+  "ui.reply": "Vastaa",
+  "ui.repost": "Julkaise uudelleen",
+  "ui.undoRepost": "Peru uudelleenjulkaisu",
+  "ui.quote": "Lainaa",
+  "ui.repostFailed": "X ei hyväksynyt uudelleenjulkaisua. Yritä uudelleen itse julkaisusta."
 }

@@ -37,17 +37,19 @@ type PopoverProps = {
   align?: 'up' | 'down';
   /** Marks the button as the target of a first-visit tip. */
   tip?: string;
+  /** A state the button shows, such as a repost already made. */
+  on?: string | undefined;
   children: (close: () => void) => ComponentChildren;
 };
 
 /** A button that opens a small menu styled like X's own menus. */
-export function Popover({ label, trigger, triggerClass = 'icon', align = 'down', tip, children }: PopoverProps) {
+export function Popover({ label, trigger, triggerClass = 'icon', align = 'down', tip, on, children }: PopoverProps) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const ref = useDismiss(open, close);
   return (
     <div class="pop" ref={ref}>
-      <button class={triggerClass} type="button" aria-label={label} title={label} aria-haspopup="menu" aria-expanded={open} data-tip={tip} onClick={() => setOpen(!open)}>
+      <button class={triggerClass} type="button" aria-label={label} title={label} aria-haspopup="menu" aria-expanded={open} data-tip={tip} data-on={on} onClick={() => setOpen(!open)}>
         {trigger}
       </button>
       {open && (

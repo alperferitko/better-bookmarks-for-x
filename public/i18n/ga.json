@@ -145,5 +145,11 @@
   "ui.more": "Tuilleadh",
   "ui.editCategory": "Cuir ainm agus deilbhín in eagar",
   "share.copyLink": "Cóipeáil nasc comhroinnte",
-  "share.empty": "Níl aon rud sa chatagóir seo le comhroinnt go fóill."
+  "share.empty": "Níl aon rud sa chatagóir seo le comhroinnt go fóill.",
+  "setup.aiRisk": "Cuireann seirbhísí AI a rialacha féin i bhfeidhm ar an méid a fhaigheann siad. Ag brath ar na rudaí atá curtha agat sna leabharmharcanna, féadfaidh seirbhís poist a dhiúltú, nó d’eochair nó do chuntas a theorannú nó a chur ar fionraí. Is idir tusa agus an tseirbhís a roghnaíonn tú atá sé sin: níl baint ar bith ag an iarmhír seo ná ag a forbróir leis, agus ní ghlacann siad aon fhreagracht as.",
+  "ui.reply": "Freagair",
+  "ui.repost": "Athphostáil",
+  "ui.undoRepost": "Cealaigh an athphostáil",
+  "ui.quote": "Luaigh",
+  "ui.repostFailed": "Níor ghlac X leis an athphostáil. Bain triail eile as ón bpost féin."
 }

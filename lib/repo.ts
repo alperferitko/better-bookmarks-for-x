@@ -183,11 +183,16 @@ export const markRemovedOnX = (tweetId: string) => patch(tweetId, { removedOnX: 
 export const setPinned = (id: string, pinned: boolean) => patch(id, { pinned });
 
 /** Records that the user liked a post here, or took the like back, and moves the count with it. */
-export async function setLiked(id: string, liked: boolean): Promise<void> {
+export const setLiked = (id: string, liked: boolean) => setReaction(id, 'liked', 'likes', liked);
+
+/** The same for a repost. */
+export const setReposted = (id: string, reposted: boolean) => setReaction(id, 'reposted', 'reposts', reposted);
+
+async function setReaction(id: string, flag: 'liked' | 'reposted', count: 'likes' | 'reposts', on: boolean): Promise<void> {
   const bookmark = await db.bookmarks.get(id);
-  if (!bookmark?.stats || Boolean(bookmark.stats.liked) === liked) return;
-  const { liked: _was, ...stats } = bookmark.stats;
-  await patch(id, { stats: { ...stats, likes: Math.max(0, stats.likes + (liked ? 1 : -1)), ...(liked ? { liked: true } : {}) } });
+  if (!bookmark?.stats || Boolean(bookmark.stats[flag]) === on) return;
+  const { [flag]: _was, ...stats } = bookmark.stats;
+  await patch(id, { stats: { ...stats, [count]: Math.max(0, stats[count] + (on ? 1 : -1)), ...(on ? { [flag]: true } : {}) } });
 }
 
 export async function setTagStatus(ids: string[], tagStatus: Bookmark['tagStatus']): Promise<void> {

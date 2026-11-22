@@ -151,6 +151,10 @@ svg { flex: none; }
 .stats { display: flex; align-items: center; gap: 4px 16px; min-width: 0; min-height: 28px; padding-left: 8px; color: var(--sub); font-size: 13px; }
 .stat { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .stat.act { margin: 0 -6px; padding: 4px 6px; border-radius: 999px; color: inherit; cursor: pointer; }
+.stats .pop .stat.act:hover { color: var(--reposted); background: color-mix(in srgb, var(--reposted) 12%, transparent); }
+.stats > .stat.act:first-child:hover { color: var(--accent); background: var(--accent-soft); }
+.stats .menu { inset-inline: 0 auto; width: 220px; }
+.stats .item { color: var(--text); font-size: 15px; }
 .stat.act:hover { color: var(--liked); background: color-mix(in srgb, var(--liked) 12%, transparent); }
 .stat[data-on="liked"] { color: var(--liked); }
 .stat[data-on="liked"] svg { fill: currentColor; }
@@ -298,6 +302,7 @@ select.field { appearance: none; background: var(--bg); cursor: pointer; }
 .modal-actions .note { flex: 1; min-width: 160px; margin: 0; }
 .note { color: var(--sub); font-size: 13px; line-height: 16px; }
 .warn { color: #f4212e; }
+.note.caution { margin-bottom: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
 .pill.accent { height: 36px; background: var(--accent); color: #fff; }
 .pill:disabled { opacity: 0.5; cursor: default; }
 .meter, .running { height: 4px; margin-bottom: 12px; border-radius: 999px; background: var(--line); overflow: hidden; }

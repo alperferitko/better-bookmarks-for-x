@@ -49,7 +49,8 @@ Only the following can, and each only as the direct result of something you do:
 
    **Liking a post, or taking a like back.** Pressing the heart under a post
    does the same: it presses X's own like button, or sends X the request that
-   button would send. It goes to X and nowhere else.
+   button would send. Reposting, or taking a repost back, works the same way.
+   These requests go to X and nowhere else.
 2. **Automatic sorting with AI, if you switch it on.** For each bookmark that
    has not been sorted yet, the following is sent **directly from your browser
    to the AI service you chose** (Anthropic, OpenAI, Google, or an address you
@@ -69,6 +70,12 @@ Only the following can, and each only as the direct result of something you do:
    policy, and may process it in another country. Please read them before
    connecting it. You can switch automatic sorting off, or delete your key, at
    any time in the extension's settings.
+
+   The service applies its own rules to what it receives. Depending on what
+   you have bookmarked, it may refuse posts, or limit or suspend your key or
+   account. That is a matter between you and the service you chose; this
+   extension and its developer have no part in it and accept no responsibility
+   for it.
 
 3. **Sharing a category.** When you press "Share this category", a link is
    copied to your clipboard. The link itself contains the category's name, its

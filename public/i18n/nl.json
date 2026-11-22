@@ -145,5 +145,11 @@
   "ui.more": "Meer",
   "ui.editCategory": "Naam en pictogram bewerken",
   "share.copyLink": "Deellink kopiëren",
-  "share.empty": "Er is in deze categorie nog niets om te delen."
+  "share.empty": "Er is in deze categorie nog niets om te delen.",
+  "setup.aiRisk": "AI-diensten passen hun eigen regels toe op wat ze ontvangen. Afhankelijk van wat je als bladwijzer hebt opgeslagen, kan een dienst posts weigeren of je sleutel of account beperken of opschorten. Dat is een zaak tussen jou en de dienst die je kiest: deze extensie en de ontwikkelaar ervan hebben er part noch deel aan en zijn er niet verantwoordelijk voor.",
+  "ui.reply": "Antwoorden",
+  "ui.repost": "Reposten",
+  "ui.undoRepost": "Repost ongedaan maken",
+  "ui.quote": "Citeren",
+  "ui.repostFailed": "X heeft de repost niet geaccepteerd. Probeer het opnieuw vanaf de post zelf."
 }

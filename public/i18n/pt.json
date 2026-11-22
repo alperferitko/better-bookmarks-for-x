@@ -145,5 +145,11 @@
   "ui.more": "Mais",
   "ui.editCategory": "Editar nome e ícone",
   "share.copyLink": "Copiar link de compartilhamento",
-  "share.empty": "Ainda não há nada nesta categoria para compartilhar."
+  "share.empty": "Ainda não há nada nesta categoria para compartilhar.",
+  "setup.aiRisk": "Os serviços de IA aplicam suas próprias regras ao que recebem. Dependendo do que você salvou, um serviço pode recusar posts ou limitar ou suspender sua chave ou sua conta. Isso é um assunto entre você e o serviço que escolher: esta extensão e o desenvolvedor dela não têm participação nisso e não assumem nenhuma responsabilidade.",
+  "ui.reply": "Responder",
+  "ui.repost": "Repostar",
+  "ui.undoRepost": "Desfazer repost",
+  "ui.quote": "Citar",
+  "ui.repostFailed": "O X não aceitou o repost. Tente de novo a partir do próprio post."
 }

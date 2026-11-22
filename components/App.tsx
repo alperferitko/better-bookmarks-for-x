@@ -4,8 +4,8 @@ import { call, onChanged, startTagging } from '@/lib/client';
 import { formatNumber, isRtl, t } from '@/lib/i18n';
 import type { Bookmark, Category } from '@/lib/types';
 import { distribute, type Theme, type View, viewFilter, viewTitleKey } from '@/lib/ui/model';
-import { decodeShare, encodeShare, MAX_SHARED, payloadFromHash, SHARE_VIEW, type SavedShare, shareId, shareLink } from '@/lib/share';
-import { likeOnX, unbookmarkOnX } from '@/lib/x/command';
+import { decodeShare, encodeShare, MAX_SHARED, SHARE_VIEW, type SavedShare, shareId, shareLink, takeShare } from '@/lib/share';
+import { likeOnX, repostOnX, unbookmarkOnX } from '@/lib/x/command';
 import { Card, type PostHandlers } from './Card';
 import { Coach, TOUR } from './Coach';
 import { BookmarkIcon, CloseIcon, EditIcon, FolderIcon, GearIcon, ImageIcon, LinkIcon, Logo, MoreIcon, ShareIcon, TrashIcon } from './icons';
@@ -163,7 +163,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   // A link to a shared category carries the whole list after its #.
   useEffect(() => {
     const read = () => {
-      const payload = payloadFromHash(window.location.hash);
+      const payload = takeShare(window.location.hash, window.sessionStorage);
       if (!payload) return;
       void decodeShare(payload).then((category) => {
         if (category) openShare({ id: shareId(payload), payload, category });
@@ -193,6 +193,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
       onPin: (id, value) => run(call('setPinned', id, value)),
       // The like is given on X itself first; the archive only remembers what X accepted.
       onLike: (id, liked) => run(likeOnX(id, liked).then((ok) => (ok ? call('setLiked', id, liked) : setNotice(t('ui.likeFailed'))))),
+      onRepost: (id, on) => run(repostOnX(id, on).then((ok) => (ok ? call('setReposted', id, on) : setNotice(t('ui.repostFailed'))))),
       onCategory: (id, categoryId, on) => run(on ? call('addToCategory', [id], categoryId, 'manual') : call('removeFromCategory', [id], categoryId)),
       onCreateCategory: (id, name) => run(call('createCategory', name).then((category) => call('addToCategory', [id], category.id, 'manual'))),
       // Removing completely also takes the bookmark off X itself.

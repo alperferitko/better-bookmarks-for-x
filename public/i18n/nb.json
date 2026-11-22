@@ -145,5 +145,11 @@
   "ui.more": "Mer",
   "ui.editCategory": "Rediger navn og ikon",
   "share.copyLink": "Kopier delingslenke",
-  "share.empty": "Det er ingenting å dele i denne kategorien ennå."
+  "share.empty": "Det er ingenting å dele i denne kategorien ennå.",
+  "setup.aiRisk": "KI-tjenester bruker sine egne regler på det de mottar. Avhengig av hva du har lagret som bokmerker, kan en tjeneste avvise innlegg, eller begrense eller suspendere nøkkelen eller kontoen din. Det er et forhold mellom deg og tjenesten du velger: denne utvidelsen og utvikleren av den har ingen del i det og tar ikke noe ansvar for det.",
+  "ui.reply": "Svar",
+  "ui.repost": "Repost",
+  "ui.undoRepost": "Angre repost",
+  "ui.quote": "Siter",
+  "ui.repostFailed": "X godtok ikke repostingen. Prøv på nytt fra selve innlegget."
 }

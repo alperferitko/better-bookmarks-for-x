@@ -145,5 +145,11 @@
   "ui.more": "Mehr",
   "ui.editCategory": "Name und Symbol bearbeiten",
   "share.copyLink": "Link zum Teilen kopieren",
-  "share.empty": "In dieser Kategorie gibt es noch nichts zu teilen."
+  "share.empty": "In dieser Kategorie gibt es noch nichts zu teilen.",
+  "setup.aiRisk": "KI-Dienste wenden ihre eigenen Regeln auf das an, was sie erhalten. Je nachdem, was du als Lesezeichen gespeichert hast, kann ein Dienst Posts ablehnen oder deinen Schlüssel oder dein Konto einschränken oder sperren. Das ist eine Sache zwischen dir und dem Dienst, den du wählst: Diese Erweiterung und ihr Entwickler haben damit nichts zu tun und übernehmen dafür keine Verantwortung.",
+  "ui.reply": "Antworten",
+  "ui.repost": "Reposten",
+  "ui.undoRepost": "Repost rückgängig machen",
+  "ui.quote": "Zitieren",
+  "ui.repostFailed": "X hat den Repost nicht akzeptiert. Versuche es direkt am Post noch einmal."
 }

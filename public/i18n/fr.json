@@ -145,5 +145,11 @@
   "ui.more": "Plus",
   "ui.editCategory": "Modifier le nom et l'icône",
   "share.copyLink": "Copier le lien de partage",
-  "share.empty": "Il n'y a encore rien à partager dans cette catégorie."
+  "share.empty": "Il n'y a encore rien à partager dans cette catégorie.",
+  "setup.aiRisk": "Les services d’IA appliquent leurs propres règles à ce qu’ils reçoivent. Selon ce que vous avez mis en favoris, un service peut refuser certains posts, ou limiter ou suspendre votre clé ou votre compte. Cela relève uniquement de vous et du service que vous choisissez : cette extension et son développeur n’y sont pour rien et n’en assument aucune responsabilité.",
+  "ui.reply": "Répondre",
+  "ui.repost": "Reposter",
+  "ui.undoRepost": "Annuler le repost",
+  "ui.quote": "Citer",
+  "ui.repostFailed": "X n’a pas accepté le repost. Réessayez depuis le post lui-même."
 }

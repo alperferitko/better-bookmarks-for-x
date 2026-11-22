@@ -145,5 +145,11 @@
   "ui.more": "More",
   "ui.editCategory": "Edit name and icon",
   "share.copyLink": "Copy share link",
-  "share.empty": "There is nothing in this category to share yet."
+  "share.empty": "There is nothing in this category to share yet.",
+  "setup.aiRisk": "AI services apply their own rules to what they receive. Depending on what you have bookmarked, a service may refuse posts, or limit or suspend your key or account. That is between you and the service you choose: this extension and its developer have no part in it and take no responsibility for it.",
+  "ui.reply": "Reply",
+  "ui.repost": "Repost",
+  "ui.undoRepost": "Undo repost",
+  "ui.quote": "Quote",
+  "ui.repostFailed": "X did not accept the repost. Try again from the post itself."
 }

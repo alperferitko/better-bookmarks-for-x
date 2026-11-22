@@ -51,8 +51,9 @@ sonucudur:
 
    **Bir gönderiyi beğenmek ya da beğeniyi geri almak.** Gönderinin altındaki
    kalbe bastığında da aynısı olur: eklenti X'in kendi beğeni düğmesine basar
-   ya da o düğmenin göndereceği isteği X'e gönderir. Bu istek yalnızca X'e
-   gider.
+   ya da o düğmenin göndereceği isteği X'e gönderir. Yeniden göndermek ya da
+   yeniden gönderiyi geri almak da aynı şekilde çalışır. Bu istekler yalnızca
+   X'e gider.
 2. **Açarsan, yapay zeka ile otomatik kategorilendirme.** Henüz düzenlenmemiş
    her yer işareti için şu bilgiler **doğrudan tarayıcından, seçtiğin yapay
    zeka servisine** (Anthropic, OpenAI, Google ya da kendi girdiğin bir adres)
@@ -71,6 +72,12 @@ sonucudur:
    politikası uyarınca işler; verileri yurt dışında işleyebilir. Bağlamadan
    önce bu metinleri okumanı öneririz. Otomatik kategorilendirmeyi dilediğin
    zaman eklenti ayarlarından kapatabilir, anahtarını silebilirsin.
+
+   Servis, kendisine ulaşan içeriğe kendi kurallarını uygular. Yer
+   işaretlerine kaydettiklerine bağlı olarak bazı gönderileri reddedebilir,
+   anahtarını ya da hesabını kısıtlayabilir veya askıya alabilir. Bu, seninle
+   seçtiğin servis arasındaki bir konudur; bu eklentinin ve geliştiricisinin
+   bunda bir payı yoktur ve bundan sorumlu tutulamaz.
 
 3. **Bir kategoriyi paylaşmak.** "Bu kategoriyi paylaş" düğmesine bastığında
    panona bir bağlantı kopyalanır. Bağlantının kendisi kategorinin adını,

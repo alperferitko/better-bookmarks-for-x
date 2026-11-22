@@ -145,5 +145,11 @@
   "ui.more": "Mere",
   "ui.editCategory": "Rediger navn og ikon",
   "share.copyLink": "Kopiér delingslink",
-  "share.empty": "Der er endnu ikke noget at dele i denne kategori."
+  "share.empty": "Der er endnu ikke noget at dele i denne kategori.",
+  "setup.aiRisk": "AI-tjenester anvender deres egne regler på det, de modtager. Afhængigt af, hvad du har gemt som bogmærker, kan en tjeneste afvise opslag eller begrænse eller suspendere din nøgle eller konto. Det er et forhold mellem dig og den tjeneste, du vælger: denne udvidelse og dens udvikler har ingen del i det og påtager sig intet ansvar for det.",
+  "ui.reply": "Svar",
+  "ui.repost": "Repost",
+  "ui.undoRepost": "Fortryd repost",
+  "ui.quote": "Citér",
+  "ui.repostFailed": "X accepterede ikke repostet. Prøv igen fra selve opslaget."
 }

@@ -107,6 +107,35 @@ export const SHARE_PAGE: string | null = null;
 
 export const shareLink = (payload: string): string => `${SHARE_PAGE ?? X_BOOKMARKS}${HASH}${payload}`;
 
+const KEPT = 'bbx-share';
+type Keep = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+/**
+ * X's own page drops the part after # while it loads, before this extension's
+ * view exists. The small script that runs first puts the link aside here.
+ */
+export function keepShare(hash: string, store: Keep): void {
+  const payload = payloadFromHash(hash);
+  if (!payload) return;
+  try {
+    store.setItem(KEPT, payload);
+  } catch {
+    // No storage: the link only works if X leaves the address alone.
+  }
+}
+
+/** The shared category this page was opened for, from the address or from what was put aside. Asked once. */
+export function takeShare(hash: string, store: Keep): string | null {
+  let kept: string | null = null;
+  try {
+    kept = store.getItem(KEPT);
+    store.removeItem(KEPT);
+  } catch {
+    kept = null;
+  }
+  return payloadFromHash(hash) ?? kept;
+}
+
 export function payloadFromHash(hash: string): string | null {
   return hash.startsWith(HASH) && hash.length > HASH.length ? hash.slice(HASH.length) : null;
 }

@@ -1,6 +1,7 @@
 import { accountFromCookie } from '@/lib/account-id';
 import { createBridge } from '@/lib/capture-bridge';
 import { CAPTURE_TYPE, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isBookmarksPath } from '@/lib/rpc';
+import { keepShare } from '@/lib/share';
 import { parseMutation } from '@/lib/x/parse';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
 
@@ -10,6 +11,8 @@ export default defineContentScript({
   matches: ['*://x.com/*', '*://twitter.com/*'],
   runAt: 'document_start',
   main() {
+    // A link to a shared category: remembered before X rewrites the address.
+    keepShare(window.location.hash, window.sessionStorage);
     const idle = (work: () => void) => {
       if (typeof requestIdleCallback === 'function') requestIdleCallback(() => work(), { timeout: 5000 });
       else setTimeout(work, 1000);

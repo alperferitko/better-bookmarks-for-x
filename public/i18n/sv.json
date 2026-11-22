@@ -145,5 +145,11 @@
   "ui.more": "Mer",
   "ui.editCategory": "Redigera namn och ikon",
   "share.copyLink": "Kopiera delningslänk",
-  "share.empty": "Det finns inget att dela i den här kategorin ännu."
+  "share.empty": "Det finns inget att dela i den här kategorin ännu.",
+  "setup.aiRisk": "AI-tjänster tillämpar sina egna regler på det de tar emot. Beroende på vad du har bokmärkt kan en tjänst vägra inlägg eller begränsa eller stänga av din nyckel eller ditt konto. Det är en sak mellan dig och tjänsten du väljer: det här tillägget och dess utvecklare har ingen del i det och tar inget ansvar för det.",
+  "ui.reply": "Svara",
+  "ui.repost": "Reposta",
+  "ui.undoRepost": "Ångra repost",
+  "ui.quote": "Citera",
+  "ui.repostFailed": "X godtog inte repostningen. Försök igen från själva inlägget."
 }

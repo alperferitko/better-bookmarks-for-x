@@ -145,5 +145,11 @@
   "ui.more": "Gehiago",
   "ui.editCategory": "Editatu izena eta ikonoa",
   "share.copyLink": "Kopiatu partekatzeko esteka",
-  "share.empty": "Kategoria honetan oraindik ez dago partekatzeko ezer."
+  "share.empty": "Kategoria honetan oraindik ez dago partekatzeko ezer.",
+  "setup.aiRisk": "AA zerbitzuek beren arauak aplikatzen dituzte jasotzen dutenari. Laster-marketan gorde duzunaren arabera, zerbitzu batek argitalpenak baztertu ditzake, edo zure gakoa edo kontua mugatu zein eten dezake. Hori zure eta aukeratzen duzun zerbitzuaren artekoa da: luzapen honek eta bere garatzaileak ez dute inolako ardurarik horretan, eta ez dute erantzukizunik hartzen.",
+  "ui.reply": "Erantzun",
+  "ui.repost": "Berrargitaratu",
+  "ui.undoRepost": "Desegin berrargitalpena",
+  "ui.quote": "Aipatu",
+  "ui.repostFailed": "X-k ez du berrargitalpena onartu. Saiatu berriro argitalpen beretik."
 }
