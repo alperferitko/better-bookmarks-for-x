@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { call } from '@/lib/client';
 import { formatNumber, t } from '@/lib/i18n';
 import type { SharedCategory } from '@/lib/share';
 import type { Bookmark, Category, Columns, Tweet } from '@/lib/types';
-import { distribute } from '@/lib/ui/model';
+import { COLUMN_WIDTH, estimateHeight, pack } from '@/lib/ui/model';
 import { Card } from './Card';
 import { CheckIcon } from './icons';
 import { CategoryIcon } from './Popover';
@@ -49,6 +49,8 @@ export function SharedView({ share, saved, columns, categories, onOpen, onFail }
   const [posts, setPosts] = useState<Tweet[]>([]);
   const [missing, setMissing] = useState(0);
   const [loading, setLoading] = useState(true);
+  /** Which column each post went to, so posts loaded later do not move the ones already shown. */
+  const placed = useRef(new Map<string, number>());
 
   useEffect(() => {
     let alive = true;
@@ -105,7 +107,7 @@ export function SharedView({ share, saved, columns, categories, onOpen, onFail }
       {posts.length > 0 && (
         <section class="section">
           <div class="cols">
-            {distribute(posts.map(asBookmark), columns).map((column, i) => (
+            {pack(posts.map(asBookmark), columns, (b) => b.id, (b) => estimateHeight(b, COLUMN_WIDTH[columns] ?? 420), placed.current).map((column, i) => (
               <div class="col" key={i}>
                 {column.map((post) => (
                   <Card

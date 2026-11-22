@@ -4,7 +4,7 @@ import { call, onChanged, startTagging } from '@/lib/client';
 import { formatNumber, isRtl, t } from '@/lib/i18n';
 import type { MyLink } from '@/lib/shared';
 import type { Bookmark, Category } from '@/lib/types';
-import { distribute, type Theme, type View, viewFilter, viewTitleKey } from '@/lib/ui/model';
+import { COLUMN_WIDTH, estimateHeight, pack, type Theme, type View, viewFilter, viewTitleKey } from '@/lib/ui/model';
 import { encodeShare, MAX_SHARED, SHARE_VIEW, type SavedShare, shareId, shareLink, takeShare } from '@/lib/share';
 import { likeOnX, repostOnX, unbookmarkOnX } from '@/lib/x/command';
 import { Card, type PostHandlers } from './Card';
@@ -395,6 +395,16 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
       }),
     );
 
+  /** Which column each card went to, for as long as the same list is shown the same way. */
+  const placement = useRef({ key: '', parts: new Map<string, Map<string, number>>() });
+  const placedFor = (part: string) => {
+    const key = `${view}|${tag ?? ''}|${settings.columns}`;
+    if (placement.current.key !== key) placement.current = { key, parts: new Map() };
+    let placed = placement.current.parts.get(part);
+    if (!placed) placement.current.parts.set(part, (placed = new Map()));
+    return placed;
+  };
+
   const finishEdit = (event?: Event) => {
     event?.preventDefault();
     if (!editing) return;
@@ -403,9 +413,9 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
     if (name.trim() && name.trim() !== categories.find((c) => c.id === id)?.name) run(call('renameCategory', id, name));
   };
 
-  const columns = (items: Bookmark[]) => (
+  const columns = (items: Bookmark[], part: 'pinned' | 'rest') => (
     <div class="cols">
-      {distribute(items, settings.columns).map((column, i) => (
+      {pack(items, settings.columns, (b) => b.id, (b) => estimateHeight(b, COLUMN_WIDTH[settings.columns] ?? 420), placedFor(part)).map((column, i) => (
         <div class="col" key={i}>
           {column.map((bookmark) => (
             <Card key={bookmark.id} bookmark={bookmark} categories={categories} onTag={setTag} onSelectCategory={select} onOpen={onOpen} {...handlers} />
@@ -697,10 +707,10 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
               {pinned.length > 0 && (
                 <section class="section">
                   <h2>{t('ui.pinned')}</h2>
-                  {columns(pinned)}
+                  {columns(pinned, 'pinned')}
                 </section>
               )}
-              {rest.length > 0 && <section class="section">{columns(rest)}</section>}
+              {rest.length > 0 && <section class="section">{columns(rest, 'rest')}</section>}
               {limit < bookmarks.length && <div ref={more} class="more" />}
             </>
           )}

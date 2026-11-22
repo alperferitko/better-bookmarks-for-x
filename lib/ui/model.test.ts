@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import type { Media } from '../types';
-import { bookmarksTabSelected, cardMedia, distribute, formatCount, formatDuration, isPostPath, mediaRatio, segments, themeFromBackground, viewFilter, viewTitleKey } from './model';
+import { bookmarksTabSelected, cardMedia, distribute, estimateHeight, pack, formatCount, formatDuration, isPostPath, mediaRatio, segments, themeFromBackground, viewFilter, viewTitleKey } from './model';
 
 const photo = (n: number): Media => ({ type: 'photo', previewUrl: `https://pbs.twimg.com/media/${n}.jpg`, width: 10, height: 10 });
 
@@ -63,6 +63,31 @@ describe('distribute', () => {
   });
   it('returns empty columns for an empty list', () => {
     expect(distribute([], 2)).toEqual([[], []]);
+  });
+});
+
+describe('pack', () => {
+  const tall = (id: string, h: number) => ({ id, h });
+  const go = (items: { id: string; h: number }[], placed = new Map<string, number>()) =>
+    pack(items, 2, (i) => i.id, (i) => i.h, placed).map((column) => column.map((i) => i.id));
+
+  it('puts each card in the shorter column, so the columns end near each other', () => {
+    expect(go([tall('a', 900), tall('b', 200), tall('c', 200), tall('d', 200), tall('e', 200)])).toEqual([['a'], ['b', 'c', 'd', 'e']]);
+  });
+
+  it('keeps every card in its column when one above is removed', () => {
+    const placed = new Map<string, number>();
+    const items = [tall('a', 300), tall('b', 200), tall('c', 200), tall('d', 300), tall('e', 100), tall('f', 100)];
+    const before = go(items, placed);
+    const after = go(items.filter((i) => i.id !== 'b'), placed);
+    expect(after[0]).toEqual(before[0]);
+    expect(after[1]).toEqual(before[1]!.filter((id) => id !== 'b'));
+  });
+
+  it('estimates a long post with a picture as taller than a short one', () => {
+    const short = { text: 'hi', media: [] };
+    const long = { text: 'word '.repeat(80), media: [{ type: 'photo' as const, previewUrl: '', width: 1000, height: 1000 }] };
+    expect(estimateHeight(long, 420)).toBeGreaterThan(estimateHeight(short, 420) + 400);
   });
 });
 

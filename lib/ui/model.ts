@@ -42,6 +42,70 @@ export function distribute<T>(items: T[], columns: number): T[][] {
   return out;
 }
 
+/** What a card's height depends on. */
+type Sized = {
+  text: string;
+  media: Media[];
+  quoted?: { text: string; media: Media[] } | undefined;
+  tags?: string[];
+  categoryIds?: string[];
+  translation?: unknown;
+};
+
+/** Lines a text takes at this width, counting its line breaks; long posts are cut at `max` lines until opened. */
+function lines(text: string, width: number, max: number): number {
+  if (!text) return 0;
+  const perLine = Math.max(10, Math.floor(width / 8));
+  const count = text.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil([...line].length / perLine)), 0);
+  return Math.min(count, max);
+}
+
+/**
+ * A card's height in pixels, estimated from what it shows, for a column this wide.
+ * Only good enough to balance the columns: the cards are never sized by it.
+ */
+export function estimateHeight(post: Sized, width: number): number {
+  const inner = width - 32;
+  let height = 56 /* author */ + 44 /* the row under it */ + 24 /* padding */;
+  const long = post.text.length > 280 || post.text.split('\n').length > 8;
+  height += lines(post.text, inner, long ? 8 : 99) * 20 + (long ? 24 : 0);
+  if (post.translation) height += 24;
+  const first = post.media[0];
+  if (first) height += inner / mediaRatio(first) + 8;
+  if (post.quoted) {
+    height += 64 + lines(post.quoted.text, inner - 24, 3) * 20;
+    const quoted = post.media.length === 0 ? post.quoted.media[0] : undefined;
+    if (quoted) height += (inner - 24) / mediaRatio(quoted);
+  }
+  if ((post.tags?.length ?? 0) + (post.categoryIds?.length ?? 0) > 0) height += 36;
+  return height;
+}
+
+/**
+ * Puts each card in the column that is shortest so far, so the columns end
+ * close to each other. A card keeps the column it was given (`placed`, kept by
+ * the caller between draws): removing one moves up only the cards below it in
+ * its own column, and everything above stays where it was.
+ */
+export function pack<T>(items: T[], columns: number, id: (item: T) => string, height: (item: T) => number, placed: Map<string, number>): T[][] {
+  const out: T[][] = Array.from({ length: columns }, () => []);
+  const heights: number[] = Array.from({ length: columns }, () => 0);
+  for (const item of items) {
+    const key = id(item);
+    let column = placed.get(key);
+    if (column === undefined || column >= columns) {
+      column = heights.indexOf(Math.min(...heights));
+      placed.set(key, column);
+    }
+    out[column]!.push(item);
+    heights[column]! += height(item) + 16;
+  }
+  return out;
+}
+
+/** About how wide a column is in each layout. */
+export const COLUMN_WIDTH: Record<number, number> = { 1: 600, 2: 420, 3: 280 };
+
 export type Segment = { kind: 'text'; text: string } | { kind: 'link'; text: string; href: string };
 
 const TOKEN = /(https?:\/\/[^\s<>"]+)|(?<![\w@])@(\w{1,15})|(?<![\w#&])#([\p{L}\p{N}_]+)/gu;
