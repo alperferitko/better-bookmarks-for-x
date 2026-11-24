@@ -96,10 +96,10 @@ describe('tagger', () => {
     expect(seen[0]!.language).toBe('tr');
     expect(seen[0]!.categories).toEqual(['Design']);
     const categories = await listCategories();
-    expect(categories.map((c) => c.name)).toEqual(['Design', 'Programming']);
+    expect(categories.map((c) => c.name)).toEqual(['Programming', 'Design']);
     const posts = await byId();
-    expect(posts.get('a')!.categoryIds).toEqual([categories[0]!.id]);
-    expect(posts.get('b')!.categoryIds).toEqual([categories[1]!.id]);
+    expect(posts.get('a')!.categoryIds).toEqual([categories[1]!.id]);
+    expect(posts.get('b')!.categoryIds).toEqual([categories[0]!.id]);
     expect(posts.get('a')!.tagStatus).toBe('done');
     expect(await tagProgress()).toEqual({ pending: 0, done: 2 });
   });

@@ -254,7 +254,7 @@ describe('categories', () => {
     await createCategory('Video');
     await expect(renameCategory(a.id, ' video ')).rejects.toThrow();
     await renameCategory(a.id, 'Web Design');
-    expect((await listCategories()).map((c) => c.name)).toEqual(['Web Design', 'Video']);
+    expect((await listCategories()).map((c) => c.name)).toEqual(['Video', 'Web Design']);
   });
 
   it('returns the contents of a deleted category to the inbox with their tags', async () => {
@@ -269,12 +269,22 @@ describe('categories', () => {
     expect(await get('a')).toMatchObject({ categoryIds: [], categorySource: null, tags: ['hero'] });
   });
 
+  it('puts a new category, and the one filed in last, at the top', async () => {
+    const a = await createCategory('A');
+    await createCategory('B');
+    await upsertBookmarks([tweet('p')], { position: 'top' });
+    expect((await listCategories()).map((x) => x.name)).toEqual(['B', 'A']);
+    await addToCategory(['p'], a.id, 'manual');
+    expect((await listCategories()).map((x) => x.name)).toEqual(['A', 'B']);
+  });
+
   it('reorders categories', async () => {
     const a = await createCategory('A');
     const b = await createCategory('B');
     const c = await createCategory('C');
-    await reorderCategory(c.id, a.id, b.id);
-    expect((await listCategories()).map((x) => x.name)).toEqual(['A', 'C', 'B']);
+    // Newest first: C, B, A. A goes between C and B.
+    await reorderCategory(a.id, c.id, b.id);
+    expect((await listCategories()).map((x) => x.name)).toEqual(['C', 'A', 'B']);
   });
 
   it('counts bookmarks per view', async () => {

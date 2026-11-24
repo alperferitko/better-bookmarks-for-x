@@ -1,6 +1,6 @@
 import { browser } from 'wxt/browser';
 import { db } from './db';
-import { addIncomplete, createCategory, deleteBookmark, listCategories, addToCategory, setThread, upsertBookmarks } from './repo';
+import { addIncomplete, bumpCategory, createCategory, deleteBookmark, listCategories, addToCategory, setThread, upsertBookmarks } from './repo';
 import { setSettings } from './settings';
 import type { CaptureEvent, Tweet } from './types';
 
@@ -84,7 +84,7 @@ export async function handleCapture(event: CaptureEvent): Promise<{ added: strin
 
     case 'assign':
       if (!(await categoryExists(event.categoryId))) return { added: [] };
-      await db.categories.update(event.categoryId, { usedAt: Date.now() });
+      await bumpCategory(event.categoryId);
       if (await db.bookmarks.get(event.tweetId)) await addToCategory([event.tweetId], event.categoryId, 'manual');
       else {
         const pending = await readPending();

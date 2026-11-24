@@ -248,6 +248,17 @@ export async function addToCategory(ids: string[], categoryId: string, source: '
     wrote = true;
   }
   if (wrote) changed('bookmarks');
+  if (wrote && source === 'manual') await bumpCategory(categoryId);
+}
+
+/** The category the user filed something in last goes to the top of the list: the next post usually goes there too. */
+export async function bumpCategory(id: string): Promise<void> {
+  const categories = await db.categories.toArray();
+  const category = categories.find((c) => c.id === id);
+  if (!category) return;
+  const top = Math.min(...categories.map((c) => c.order));
+  await db.categories.update(id, { usedAt: Date.now(), ...(category.order > top || categories.filter((c) => c.order === top).length > 1 ? { order: top - 1 } : {}) });
+  changed('categories');
 }
 
 /** A category this new, or filed into this recently, is left alone even while empty: it is about to be filled. */
@@ -260,7 +271,7 @@ async function dropIfEmpty(categoryIds: Iterable<string>, olderThan = FRESH_MS):
   let dropped = false;
   for (const id of new Set(categoryIds)) {
     const category = await db.categories.get(id);
-    if (!category || Date.now() - (category.usedAt ?? category.createdAt) < olderThan) continue;
+    if (!category || Date.now() - category.createdAt < olderThan) continue;
     if ((await db.bookmarks.where('categoryIds').equals(id).count()) > 0) continue;
     await db.categories.delete(id);
     dropped = true;
@@ -334,7 +345,8 @@ export async function createCategory(name: string, xFolderId?: string): Promise<
   const category: Category = {
     id: crypto.randomUUID(),
     name: clean,
-    order: categories.length ? categories[categories.length - 1]!.order + 1 : 0,
+    // A folder from X keeps X's order; one the user makes goes to the top, where it is about to be used.
+    order: categories.length === 0 ? 0 : xFolderId !== undefined ? Math.max(...categories.map((c) => c.order)) + 1 : Math.min(...categories.map((c) => c.order)) - 1,
     createdAt: Date.now(),
     ...(xFolderId !== undefined ? { xFolderId } : {}),
   };

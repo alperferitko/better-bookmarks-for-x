@@ -93,10 +93,8 @@ export const api = {
     }
     return {
       enabled: settings.quickToast,
-      // The one used or made last first: that is usually where the next post goes too.
-      categories: categories
-        .map((c) => (thumbs.has(c.id) ? { ...c, thumb: thumbs.get(c.id)! } : c))
-        .sort((a, b) => (b.usedAt ?? b.createdAt) - (a.usedAt ?? a.createdAt)),
+      // The same order as everywhere else: the one used or made last is at the top.
+      categories: categories.map((c) => (thumbs.has(c.id) ? { ...c, thumb: thumbs.get(c.id)! } : c)),
       categoryIds: all.find((b) => b.id === tweetId)?.categoryIds ?? [],
     };
   },
