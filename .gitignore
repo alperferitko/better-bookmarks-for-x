@@ -9,3 +9,6 @@ fixtures-raw/
 .env.*
 .wrangler/
 CLAUDE.local.md
+
+# Store packages
+/store/
