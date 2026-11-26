@@ -134,6 +134,8 @@
   "ui.backupRestore": "Pulihkan dari berkas",
   "ui.backupDone": "{posts} kiriman, {categories} kategori, dan {lists} daftar tersimpan dipulihkan. Tidak ada yang sudah ada di sini yang dihapus.",
   "ui.backupBad": "Berkas ini bukan cadangan Better Bookmarks for X.",
+  "ui.feedback": "Kirim masukan",
+  "ui.feedbackNote": "Membuka formulir singkat di GitHub. Ide maupun masalah sama-sama diterima.",
   "share.tooMany": "Tautan disalin dengan {n} postingan pertama. Lebih dari itu tidak muat dalam satu tautan.",
   "share.by": "Dibagikan oleh {name}",
   "share.save": "Simpan kategori",

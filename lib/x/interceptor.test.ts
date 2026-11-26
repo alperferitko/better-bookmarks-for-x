@@ -52,7 +52,7 @@ describe('installInterceptor', () => {
 
     expect(posted).toEqual([
       {
-        source: 'raf-interceptor',
+        source: 'bbx-interceptor',
         kind: 'capture',
         operation: 'Bookmarks',
         status: 200,
@@ -88,7 +88,7 @@ describe('installInterceptor', () => {
     await flush();
 
     // Said at once, before X answers, so the category window can open without waiting.
-    expect(posted[0]).toEqual({ source: 'raf-interceptor', kind: 'saving', requestBody: '{"variables":{"tweet_id":"1"}}' });
+    expect(posted[0]).toEqual({ source: 'bbx-interceptor', kind: 'saving', requestBody: '{"variables":{"tweet_id":"1"}}' });
     expect(posted[1]).toMatchObject({
       operation: 'CreateBookmark',
       requestBody: '{"variables":{"tweet_id":"1"}}',
@@ -107,7 +107,7 @@ describe('installInterceptor', () => {
 
     expect(posted).toEqual([
       {
-        source: 'raf-interceptor',
+        source: 'bbx-interceptor',
         kind: 'capture',
         operation: 'DeleteBookmark',
         status: 200,
@@ -158,8 +158,8 @@ describe('installInterceptor', () => {
     for (const cb of listeners['popstate'] ?? []) cb();
 
     expect(posted).toEqual([
-      { source: 'raf-interceptor', kind: 'route', path: '/i/bookmarks' },
-      { source: 'raf-interceptor', kind: 'route', path: '/home' },
+      { source: 'bbx-interceptor', kind: 'route', path: '/i/bookmarks' },
+      { source: 'bbx-interceptor', kind: 'route', path: '/home' },
     ]);
   });
 });

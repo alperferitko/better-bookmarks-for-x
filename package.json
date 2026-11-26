@@ -1,6 +1,6 @@
 {
   "name": "better-bookmarks-for-x",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Better bookmarks for X: categories, columns, pinning and optional AI tagging, all inside x.com.",
   "license": "MIT",

@@ -40,6 +40,13 @@ yerine kaydırmaktan ibarettir.
 Eklentiyi kaldırdığında bunların hepsi silinir. Dilediğin zaman tarayıcının
 eklenti ayarlarından da temizleyebilirsin.
 
+**Yedekler.** Ayarlardan yedek alırsan eklenti sana arşivini, kategorilerini,
+sabitlemelerini, etiketlerini ve kaydettiğin paylaşılan listeleri içeren bir
+dosya verir. Bu, cihazında, onu koyduğun yerde duran sıradan bir dosyadır;
+eklentiyi kaldırmak onu silmez. Ayarlar ve yapay zeka anahtarın asla bu
+dosyada yer almaz. Yedeği geri yüklemek yalnızca seçtiğin dosyayı okur ve
+eklentidekilere ekleme yapar.
+
 ## Tarayıcından ne çıkar
 
 Yalnızca aşağıdakiler çıkabilir; her biri doğrudan senin yaptığın bir işlemin
@@ -96,6 +103,12 @@ sonucudur:
    işaretlerine eklenmez; kategoriyi kaydetmek yalnızca bağlantısını listende
    tutar.
 
+5. **Geri bildirim göndermek.** Ayarlardaki ya da araç çubuğu simgesinin
+   sağ tık menüsündeki "Geri bildirim gönder", github.com'da yeni bir sekmede
+   bir form açar. Senin yerine yalnızca eklentinin sürümü ve dilin doldurulur.
+   Oraya yazdıkların yalnızca sen gönderirsen gider, herkese açıktır ve GitHub
+   tarafından kendi koşullarına göre işlenir.
+
 Eklentide analiz, izleme, reklam ya da uzaktan yüklenen kod yoktur.
 
 ## İzinler ve ne işe yaradıkları
@@ -108,6 +121,8 @@ Eklentide analiz, izleme, reklam ya da uzaktan yüklenen kod yoktur.
 - **Depolama**: yukarıda anlatılan arşivi ve ayarları cihazında tutmak için.
 - **Betik çalıştırma (scripting)**: arayüzü her sayfada değil, yalnızca yer
   işaretlerini açtığında yüklemek için.
+- **Sağ tık menüsü (contextMenus)**: araç çubuğu simgesinin sağ tık menüsüne
+  "Geri bildirim gönder" ve "Kaynak kodu"nu eklemek için.
 
 ## KVKK kapsamında aydınlatma
 

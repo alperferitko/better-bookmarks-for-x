@@ -64,7 +64,7 @@ describe('the page side removing a bookmark', () => {
     const posted: InterceptorMessage[] = [];
     installInterceptor(win as never, (message) => posted.push(message));
     const command = (tweetId: string) => {
-      for (const cb of listeners['message'] ?? []) cb({ source: win, data: { source: 'raf-command', kind: 'unbookmark', id: 'n1', tweetId } });
+      for (const cb of listeners['message'] ?? []) cb({ source: win, data: { source: 'bbx-command', kind: 'unbookmark', id: 'n1', tweetId } });
     };
     /** X's app makes an API request of its own, as it does on every page. */
     const appRequest = (url: string) => {
@@ -91,7 +91,7 @@ describe('the page side removing a bookmark', () => {
     expect(JSON.parse(init.body as string)).toEqual({ variables: { tweet_id: '42' }, queryId: 'NEWID' });
     expect(init.headers).toMatchObject({ authorization: 'Bearer app', 'x-csrf-token': 'csrf', 'content-type': 'application/json' });
     expect(init.headers).not.toHaveProperty('x-client-transaction-id');
-    expect(posted).toContainEqual({ source: 'raf-interceptor', kind: 'result', id: 'n1', ok: true });
+    expect(posted).toContainEqual({ source: 'bbx-interceptor', kind: 'result', id: 'n1', ok: true });
     expect(posted.some((m) => m.kind === 'capture' && m.operation === 'DeleteBookmark')).toBe(true);
   });
 
@@ -100,14 +100,14 @@ describe('the page side removing a bookmark', () => {
     refused.appRequest('https://x.com/i/api/graphql/abc/HomeTimeline');
     refused.command('42');
     await refused.settle();
-    expect(refused.posted).toContainEqual({ source: 'raf-interceptor', kind: 'result', id: 'n1', ok: false });
+    expect(refused.posted).toContainEqual({ source: 'bbx-interceptor', kind: 'result', id: 'n1', ok: false });
 
     const malformed = setup(new Response('{}', { status: 200 }));
     malformed.appRequest('https://x.com/i/api/graphql/abc/HomeTimeline');
     malformed.command('42"}; drop');
     await malformed.settle();
     expect(malformed.fetchImpl).not.toHaveBeenCalled();
-    expect(malformed.posted).toContainEqual({ source: 'raf-interceptor', kind: 'result', id: 'n1', ok: false });
+    expect(malformed.posted).toContainEqual({ source: 'bbx-interceptor', kind: 'result', id: 'n1', ok: false });
   });
 
   it('does nothing before it has seen how X’s app signs its requests', async () => {
@@ -115,6 +115,6 @@ describe('the page side removing a bookmark', () => {
     command('42');
     await settle();
     expect(fetchImpl).not.toHaveBeenCalled();
-    expect(posted).toContainEqual({ source: 'raf-interceptor', kind: 'result', id: 'n1', ok: false });
+    expect(posted).toContainEqual({ source: 'bbx-interceptor', kind: 'result', id: 'n1', ok: false });
   });
 });

@@ -1,12 +1,12 @@
-// Turns a raw capture dump (fixtures-raw/raf-dump.json, never committed) into
+// Turns a raw capture dump (fixtures-raw/dump.json, never committed) into
 // small anonymised fixtures under lib/x/fixtures/. Structure is kept exactly;
 // ids, names, handles, text and media URLs are replaced, with string lengths
 // preserved so X's character offsets stay valid.
 //
-// Usage: node scripts/make-fixtures.mjs fixtures-raw/raf-dump.json
+// Usage: node scripts/make-fixtures.mjs fixtures-raw/dump.json
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const dump = JSON.parse(readFileSync(process.argv[2] ?? 'fixtures-raw/raf-dump.json', 'utf8'));
+const dump = JSON.parse(readFileSync(process.argv[2] ?? 'fixtures-raw/dump.json', 'utf8'));
 const OUT = 'lib/x/fixtures';
 mkdirSync(OUT, { recursive: true });
 

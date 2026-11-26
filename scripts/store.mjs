@@ -7,7 +7,7 @@ import { copyFileSync, mkdirSync, readdirSync } from 'node:fs';
 
 const run = (command, env = {}) => execSync(command, { stdio: 'inherit', env: { ...process.env, ...env } });
 
-run('pnpm exec wxt zip', { RAF_STORE: '1' });
+run('pnpm exec wxt zip', { BBX_STORE: '1' });
 mkdirSync('store', { recursive: true });
 for (const name of readdirSync('.output').filter((n) => n.endsWith('-chrome.zip'))) {
   copyFileSync(`.output/${name}`, `store/${name}`);

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { RafApi } from '@/lib/api';
+import type { BbxApi } from '@/lib/api';
 import { call } from '@/lib/client';
 import { t } from '@/lib/i18n';
 import type { Theme } from '@/lib/ui/model';
 import { unbookmarkOnX } from '@/lib/x/command';
 import { BookmarkIcon, CheckIcon, FolderIcon } from './icons';
 
-type QuickCategory = Awaited<ReturnType<RafApi['quickState']>>['categories'][number];
+type QuickCategory = Awaited<ReturnType<BbxApi['quickState']>>['categories'][number];
 
 type Props = {
   tweetId: string;

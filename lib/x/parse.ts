@@ -2,7 +2,7 @@ import { pickVideos } from './video';
 import type { Media, Tweet, XFolder } from '../types';
 
 /**
- * Turns X's internal responses into Raf's own plain shapes. Everything that
+ * Turns X's internal responses into the extension's own plain shapes. Everything that
  * knows what X's JSON looks like lives in this folder; when X changes its
  * format, this is the file to fix (and scripts/make-fixtures.mjs to re-record
  * the fixtures its tests run on).

@@ -134,6 +134,8 @@
   "ui.backupRestore": "שחזור מקובץ",
   "ui.backupDone": "שוחזרו {posts} פוסטים, {categories} קטגוריות ו-{lists} רשימות שמורות. שום דבר ממה שכבר היה כאן לא הוסר.",
   "ui.backupBad": "הקובץ הזה אינו גיבוי של Better Bookmarks for X.",
+  "ui.feedback": "שליחת משוב",
+  "ui.feedbackNote": "פותח טופס קצר ב-GitHub. רעיונות ובעיות יתקבלו בברכה.",
   "share.tooMany": "הקישור הועתק עם {n} הפוסטים הראשונים. יותר מזה לא נכנס בקישור.",
   "share.by": "שותפה על ידי {name}",
   "share.save": "שמירת הקטגוריה",

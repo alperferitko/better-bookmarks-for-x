@@ -1,11 +1,12 @@
 import { useEffect } from 'preact/hooks';
-import type { RafApi } from '@/lib/api';
+import type { BbxApi } from '@/lib/api';
 import { t } from '@/lib/i18n';
+import { feedbackUrl } from '@/lib/links';
 import type { Columns } from '@/lib/types';
 import { CheckIcon, ChevronRight, CloseIcon } from './icons';
 import type { SetupStep } from './Setup';
 
-type Settings = Awaited<ReturnType<RafApi['getSettings']>>;
+type Settings = Awaited<ReturnType<BbxApi['getSettings']>>;
 
 const LAYOUTS: { columns: Columns; key: 'ui.layout1' | 'ui.layout2' | 'ui.layout3' }[] = [
   { columns: 1, key: 'ui.layout1' },
@@ -74,6 +75,13 @@ export function Settings({ settings, onSet, onStep, onClose, onBackup, onRestore
             {step('intro', t('ui.importAll'))}
             {step('ai', t('ui.aiSettings'))}
             {step('privacy', t('ui.privacy'))}
+            <a class="item" href={feedbackUrl(browser.runtime.getManifest().version, document.documentElement.lang || 'en')} target="_blank" rel="noopener noreferrer">
+              <span class="item-label wrap">
+                {t('ui.feedback')}
+                <small>{t('ui.feedbackNote')}</small>
+              </span>
+              <ChevronRight />
+            </a>
             <button
               class="item"
               type="button"

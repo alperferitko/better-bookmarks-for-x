@@ -102,7 +102,7 @@
             $('empty').hidden = good.length > 0;
             for (const entry of good) {
               const link = document.createElement('a');
-              link.href = 'c/#bbx=' + entry.payload;
+              link.href = 'https://x.com/i/bookmarks#bbx=' + entry.payload;
               const tile = document.createElement('span');
               tile.className = 'tile';
               tile.textContent = typeof entry.icon === 'string' && entry.icon ? [...entry.icon].slice(0, 2).join('') : [...entry.name][0].toLocaleUpperCase();

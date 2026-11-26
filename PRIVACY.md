@@ -39,6 +39,12 @@ scrolls X's own list for you so that X sends all of those pages.
 Removing the extension deletes all of it. You can also clear it from your
 browser's settings for extensions at any time.
 
+**Backups.** If you save a backup from the settings, the extension hands you a
+file with your archive, categories, pins, tags and saved shared lists. It is an
+ordinary file on your device, kept wherever you put it; removing the extension
+does not delete it. Settings and your AI key are never in it. Restoring a
+backup reads the file you choose and only adds to what is in the extension.
+
 ## What leaves your browser
 
 Only the following can, and each only as the direct result of something you do:
@@ -92,6 +98,12 @@ Only the following can, and each only as the direct result of something you do:
    shown to you and are not added to your bookmarks; saving the category keeps
    only its link in your list.
 
+5. **Sending feedback.** "Send feedback", in the settings or in the
+   right-click menu of the toolbar icon, opens a form on github.com in a new
+   tab. Only the extension's version and your language are filled in for you.
+   What you write there is sent only if you submit it, is public, and is handled
+   by GitHub under its own terms.
+
 The extension contains no analytics, no tracking, no advertising and no remote
 code.
 
@@ -104,6 +116,8 @@ code.
 - **Storage**: to keep the archive and settings described above on your device.
 - **Scripting**: to load the interface only when you open your bookmarks,
   instead of on every page.
+- **Context menus**: to add "Send feedback" and "Source code" to the
+  right-click menu of the toolbar icon.
 
 ## Your rights (GDPR, UK GDPR, KVKK, CCPA and similar laws)
 

@@ -134,6 +134,8 @@
   "ui.backupRestore": "Restore from a file",
   "ui.backupDone": "Restored {posts} posts, {categories} categories and {lists} saved lists. Nothing that was already here was removed.",
   "ui.backupBad": "This file is not a Better Bookmarks for X backup.",
+  "ui.feedback": "Send feedback",
+  "ui.feedbackNote": "Opens a short form on GitHub. Ideas and problems are both welcome.",
   "share.tooMany": "Link copied with the first {n} posts. More do not fit in a link.",
   "share.by": "Shared by {name}",
   "share.save": "Save category",

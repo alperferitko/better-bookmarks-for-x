@@ -6,7 +6,7 @@ import type { Bookmark, Category, Tweet } from './types';
  * The archive. It lives in the extension's own storage, not in x.com's: X's
  * scripts cannot read it and clearing X's site data does not erase it.
  */
-class RafDatabase extends Dexie {
+class BbxDatabase extends Dexie {
   bookmarks!: Table<Bookmark, string>;
   categories!: Table<Category, string>;
   /** Bookmarks the user deleted from the archive, so a later capture does not bring them back. */
@@ -40,13 +40,13 @@ class RafDatabase extends Dexie {
 }
 
 /** The archive made before accounts were told apart; it belongs to the first account seen. */
-export const LEGACY_DATABASE = 'raf';
+export const LEGACY_DATABASE = 'bbx';
 
-const open = new Map<string, RafDatabase>();
+const open = new Map<string, BbxDatabase>();
 
-function database(name: string): RafDatabase {
+function database(name: string): BbxDatabase {
   let found = open.get(name);
-  if (!found) open.set(name, (found = new RafDatabase(name)));
+  if (!found) open.set(name, (found = new BbxDatabase(name)));
   return found;
 }
 

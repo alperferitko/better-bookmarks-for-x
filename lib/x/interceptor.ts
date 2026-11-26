@@ -2,7 +2,7 @@ import { classifyRequest, type XOperation } from './endpoints';
 
 export type InterceptorMessage =
   | {
-      source: 'raf-interceptor';
+      source: 'bbx-interceptor';
       kind: 'capture';
       operation: XOperation;
       status: number;
@@ -11,14 +11,14 @@ export type InterceptorMessage =
       /** Raw response text. Left unparsed so browsing costs nothing extra. */
       responseText: string;
     }
-  | { source: 'raf-interceptor'; kind: 'route'; path: string }
+  | { source: 'bbx-interceptor'; kind: 'route'; path: string }
   /** X has just sent the request that bookmarks a post; its answer follows as a capture. */
-  | { source: 'raf-interceptor'; kind: 'saving'; requestBody: string | null }
+  | { source: 'bbx-interceptor'; kind: 'saving'; requestBody: string | null }
   /** The outcome of a command, matched to it by `id`. */
-  | { source: 'raf-interceptor'; kind: 'result'; id: string; ok: boolean };
+  | { source: 'bbx-interceptor'; kind: 'result'; id: string; ok: boolean };
 
 /** What the extension's own script may ask the page side to do. */
-export type InterceptorCommand = { source: 'raf-command'; kind: 'unbookmark' | 'like' | 'unlike' | 'repost' | 'unrepost'; id: string; tweetId: string };
+export type InterceptorCommand = { source: 'bbx-command'; kind: 'unbookmark' | 'like' | 'unlike' | 'repost' | 'unrepost'; id: string; tweetId: string };
 
 type XAction = 'DeleteBookmark' | 'FavoriteTweet' | 'UnfavoriteTweet' | 'CreateRetweet' | 'DeleteRetweet';
 const ACTIONS: Record<InterceptorCommand['kind'], XAction> = { unbookmark: 'DeleteBookmark', like: 'FavoriteTweet', unlike: 'UnfavoriteTweet', repost: 'CreateRetweet', unrepost: 'DeleteRetweet' };
@@ -57,14 +57,14 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
       const operation = classifyRequest(url);
       if (operation) {
         const requestBody = typeof init?.body === 'string' ? init.body : null;
-        if (operation === 'CreateBookmark') safePost({ source: 'raf-interceptor', kind: 'saving', requestBody });
+        if (operation === 'CreateBookmark') safePost({ source: 'bbx-interceptor', kind: 'saving', requestBody });
         promise
           .then((response) =>
             response
               .clone()
               .text()
               .then((responseText) =>
-                safePost({ source: 'raf-interceptor', kind: 'capture', operation, status: response.status, url, requestBody, responseText }),
+                safePost({ source: 'bbx-interceptor', kind: 'capture', operation, status: response.status, url, requestBody, responseText }),
               ),
           )
           .catch(() => {});
@@ -119,12 +119,12 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
     const info = tracked.get(this);
     if (info) {
       const requestBody = typeof body === 'string' ? body : null;
-      if (info.operation === 'CreateBookmark') safePost({ source: 'raf-interceptor', kind: 'saving', requestBody });
+      if (info.operation === 'CreateBookmark') safePost({ source: 'bbx-interceptor', kind: 'saving', requestBody });
       this.addEventListener('load', () => {
         try {
           if (this.responseType !== '' && this.responseType !== 'text') return;
           safePost({
-            source: 'raf-interceptor',
+            source: 'bbx-interceptor',
             kind: 'capture',
             operation: info.operation,
             status: this.status,
@@ -140,7 +140,7 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
     return originalSend.call(this, body);
   };
 
-  const reportRoute = () => safePost({ source: 'raf-interceptor', kind: 'route', path: win.location.pathname });
+  const reportRoute = () => safePost({ source: 'bbx-interceptor', kind: 'route', path: win.location.pathname });
   for (const method of ['pushState', 'replaceState'] as const) {
     const original = win.history[method];
     win.history[method] = function (this: History, ...args: Parameters<History['pushState']>) {
@@ -164,16 +164,16 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
     const responseText = await response.text();
     const ok = response.ok && !responseText.includes('"errors"');
     // A removal is reported like any removal X's own button makes, so the archive hears about it.
-    if (ok && action === 'DeleteBookmark') safePost({ source: 'raf-interceptor', kind: 'capture', operation: 'DeleteBookmark', status: response.status, url, requestBody, responseText });
+    if (ok && action === 'DeleteBookmark') safePost({ source: 'bbx-interceptor', kind: 'capture', operation: 'DeleteBookmark', status: response.status, url, requestBody, responseText });
     return ok;
   };
 
   win.addEventListener('message', (event: MessageEvent) => {
     const data = event?.data as InterceptorCommand | undefined;
-    if (!data || data.source !== 'raf-command' || typeof data.id !== 'string' || !Object.hasOwn(ACTIONS, data.kind)) return;
+    if (!data || data.source !== 'bbx-command' || typeof data.id !== 'string' || !Object.hasOwn(ACTIONS, data.kind)) return;
     if (event.source !== undefined && event.source !== win) return;
     act(ACTIONS[data.kind], String(data.tweetId))
       .catch(() => false)
-      .then((ok) => safePost({ source: 'raf-interceptor', kind: 'result', id: data.id, ok }));
+      .then((ok) => safePost({ source: 'bbx-interceptor', kind: 'result', id: data.id, ok }));
   });
 }

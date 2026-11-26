@@ -134,6 +134,8 @@
   "ui.backupRestore": "Restaura des d'un fitxer",
   "ui.backupDone": "S'han restaurat {posts} publicacions, {categories} categories i {lists} llistes desades. No s'ha eliminat res del que ja hi havia.",
   "ui.backupBad": "Aquest fitxer no és una còpia de seguretat de Better Bookmarks for X.",
+  "ui.feedback": "Envia comentaris",
+  "ui.feedbackNote": "Obre un formulari breu a GitHub. Tant les idees com els problemes són benvinguts.",
   "share.tooMany": "S'ha copiat l'enllaç amb les primeres {n} publicacions. No en caben més en un enllaç.",
   "share.by": "Compartida per {name}",
   "share.save": "Desa la categoria",

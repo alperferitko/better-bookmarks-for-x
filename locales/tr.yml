@@ -1,3 +1,6 @@
 app:
   name: Better Bookmarks for X
   description: 'X yer işaretlerin için kategori, sütun, sabitleme ve isteğe bağlı yapay zeka; x.com içinde. Hesap yok, sunucu yok, veri paylaşılmaz.'
+menu:
+  feedback: Geri bildirim gönder
+  source: Kaynak kodu

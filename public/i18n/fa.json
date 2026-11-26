@@ -134,6 +134,8 @@
   "ui.backupRestore": "بازیابی از فایل",
   "ui.backupDone": "{posts} پست، {categories} دسته و {lists} فهرست ذخیره‌شده بازیابی شد. چیزی از آنچه از قبل اینجا بود حذف نشد.",
   "ui.backupBad": "این فایل پشتیبانی از Better Bookmarks for X نیست.",
+  "ui.feedback": "ارسال بازخورد",
+  "ui.feedbackNote": "یک فرم کوتاه در GitHub باز می‌کند. هم ایده‌ها و هم مشکلات پذیرفته می‌شوند.",
   "share.tooMany": "پیوند با {n} پست اول کپی شد. بیشتر از این در یک پیوند جا نمی‌شود.",
   "share.by": "اشتراک‌گذاری: {name}",
   "share.save": "ذخیره دسته‌بندی",

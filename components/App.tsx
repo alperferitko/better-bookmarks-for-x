@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { RafApi } from '@/lib/api';
+import type { BbxApi } from '@/lib/api';
 import { call, onChanged, startTagging } from '@/lib/client';
 import { formatNumber, isRtl, t } from '@/lib/i18n';
 import type { Bookmark, Category } from '@/lib/types';
@@ -20,10 +20,10 @@ type Data = {
   /** Every bookmark by id, whatever the view shows; X's own page needs them all. */
   byId: Map<string, Bookmark>;
   categories: Category[];
-  counts: Awaited<ReturnType<RafApi['counts']>>;
-  settings: Awaited<ReturnType<RafApi['getSettings']>>;
+  counts: Awaited<ReturnType<BbxApi['counts']>>;
+  settings: Awaited<ReturnType<BbxApi['getSettings']>>;
   /** How far the automatic sorting has got. */
-  progress: Awaited<ReturnType<RafApi['tagProgress']>>;
+  progress: Awaited<ReturnType<BbxApi['tagProgress']>>;
   /** Categories other people shared that the user kept. */
   shared: SavedShare[];
 };

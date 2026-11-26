@@ -24,11 +24,11 @@ function ask(kind: InterceptorCommand['kind'], tweetId: string): Promise<boolean
     const onMessage = (event: MessageEvent) => {
       if (event.source !== window || event.origin !== window.location.origin) return;
       const data = event.data as InterceptorMessage | undefined;
-      if (data?.source === 'raf-interceptor' && data.kind === 'result' && data.id === id) finish(data.ok);
+      if (data?.source === 'bbx-interceptor' && data.kind === 'result' && data.id === id) finish(data.ok);
     };
     const timer = setTimeout(() => finish(false), TIMEOUT_MS);
     window.addEventListener('message', onMessage);
-    const command: InterceptorCommand = { source: 'raf-command', kind, id, tweetId };
+    const command: InterceptorCommand = { source: 'bbx-command', kind, id, tweetId };
     window.postMessage(command, window.location.origin);
   });
 }

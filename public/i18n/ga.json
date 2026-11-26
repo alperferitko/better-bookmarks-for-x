@@ -134,6 +134,8 @@
   "ui.backupRestore": "Aischuir ó chomhad",
   "ui.backupDone": "Aischuireadh {posts} postáil, {categories} catagóir agus {lists} liosta sábháilte. Níor baineadh aon rud a bhí anseo cheana.",
   "ui.backupBad": "Ní cúltaca de Better Bookmarks for X an comhad seo.",
+  "ui.feedback": "Seol aiseolas",
+  "ui.feedbackNote": "Osclaíonn sé foirm ghearr ar GitHub. Is mór linn smaointe agus fadhbanna araon.",
   "share.tooMany": "Cóipeáladh an nasc leis na chéad {n} postáil. Ní fhéadfaí níos mó a chur i nasc.",
   "share.by": "Roinnte ag {name}",
   "share.save": "Sábháil an chatagóir",

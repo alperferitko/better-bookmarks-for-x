@@ -134,6 +134,8 @@
   "ui.backupRestore": "Gjenopprett fra en fil",
   "ui.backupDone": "{posts} innlegg, {categories} kategorier og {lists} lagrede lister er gjenopprettet. Ingenting av det som allerede var her, ble fjernet.",
   "ui.backupBad": "Denne filen er ikke en sikkerhetskopi fra Better Bookmarks for X.",
+  "ui.feedback": "Send tilbakemelding",
+  "ui.feedbackNote": "Åpner et kort skjema på GitHub. Både ideer og problemer er velkomne.",
   "share.tooMany": "Lenken er kopiert med de første {n} innleggene. Flere får ikke plass i en lenke.",
   "share.by": "Delt av {name}",
   "share.save": "Lagre kategori",

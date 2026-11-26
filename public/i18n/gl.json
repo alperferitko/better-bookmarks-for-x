@@ -134,6 +134,8 @@
   "ui.backupRestore": "Restaurar desde un ficheiro",
   "ui.backupDone": "Restauráronse {posts} publicacións, {categories} categorías e {lists} listas gardadas. Non se eliminou nada do que xa había aquí.",
   "ui.backupBad": "Este ficheiro non é unha copia de seguridade de Better Bookmarks for X.",
+  "ui.feedback": "Enviar comentarios",
+  "ui.feedbackNote": "Abre un formulario curto en GitHub. Tanto as ideas como os problemas son benvidos.",
   "share.tooMany": "Copiouse a ligazón coas primeiras {n} publicacións. Non caben máis nunha ligazón.",
   "share.by": "Compartida por {name}",
   "share.save": "Gardar categoría",

@@ -4,5 +4,5 @@ window.BBX = {
   /** The extension's page in the Chrome Web Store. */
   store: null,
   /** The project's source code. */
-  repo: null,
+  repo: 'https://github.com/alperferitko/better-bookmarks-for-x',
 };

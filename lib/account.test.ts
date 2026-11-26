@@ -53,9 +53,9 @@ describe('withAccount', () => {
   });
 
   it('gives the archive made before accounts were told apart to the first account seen', async () => {
-    await withAccount('303', async () => expect(db.name).toBe('raf'));
-    await withAccount('404', async () => expect(db.name).toBe('raf-404'));
-    await withAccount('303', async () => expect(db.name).toBe('raf'));
+    await withAccount('303', async () => expect(db.name).toBe('bbx'));
+    await withAccount('404', async () => expect(db.name).toBe('bbx-404'));
+    await withAccount('303', async () => expect(db.name).toBe('bbx'));
   });
 
   it('does one piece of work at a time, so accounts cannot interleave', async () => {
@@ -72,7 +72,7 @@ describe('withAccount', () => {
 
   it('refuses to touch any archive without a real account', async () => {
     await expect(withAccount(null, async () => 1)).rejects.toThrow();
-    await expect(withAccount('../raf', async () => 1)).rejects.toThrow();
+    await expect(withAccount('../bbx', async () => 1)).rejects.toThrow();
     await expect(withAccount(101, async () => 1)).rejects.toThrow();
   });
 });

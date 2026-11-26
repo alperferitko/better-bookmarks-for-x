@@ -134,6 +134,8 @@
   "ui.backupRestore": "Palauta tiedostosta",
   "ui.backupDone": "Palautettu {posts} julkaisua, {categories} luokkaa ja {lists} tallennettua listaa. Mitään täällä jo olevaa ei poistettu.",
   "ui.backupBad": "Tämä tiedosto ei ole Better Bookmarks for X -varmuuskopio.",
+  "ui.feedback": "Lähetä palautetta",
+  "ui.feedbackNote": "Avaa lyhyen lomakkeen GitHubissa. Sekä ideat että ongelmat ovat tervetulleita.",
   "share.tooMany": "Linkki kopioitu, mukana ensimmäiset {n} julkaisua. Enempää ei mahdu linkkiin.",
   "share.by": "Jakanut {name}",
   "share.save": "Tallenna luokka",

@@ -134,6 +134,8 @@
   "ui.backupRestore": "从文件恢复",
   "ui.backupDone": "已恢复 {posts} 条帖子、{categories} 个分类和 {lists} 个已保存的列表。原本就在这里的内容一项都没有被删除。",
   "ui.backupBad": "这个文件不是 Better Bookmarks for X 的备份。",
+  "ui.feedback": "发送反馈",
+  "ui.feedbackNote": "会在 GitHub 上打开一份简短的表单。欢迎提出想法，也欢迎反馈问题。",
   "share.tooMany": "已复制链接，包含前 {n} 条帖子。更多帖子放不进一个链接。",
   "share.by": "由 {name} 分享",
   "share.save": "保存分类",

@@ -134,6 +134,8 @@
   "ui.backupRestore": "Gendan fra en fil",
   "ui.backupDone": "{posts} opslag, {categories} kategorier og {lists} gemte lister er gendannet. Intet af det, der allerede var her, er fjernet.",
   "ui.backupBad": "Denne fil er ikke en sikkerhedskopi fra Better Bookmarks for X.",
+  "ui.feedback": "Send feedback",
+  "ui.feedbackNote": "Åbner en kort formular på GitHub. Både idéer og problemer er velkomne.",
   "share.tooMany": "Linket er kopieret med de første {n} opslag. Flere kan der ikke være i et link.",
   "share.by": "Delt af {name}",
   "share.save": "Gem kategori",

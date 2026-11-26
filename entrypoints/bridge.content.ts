@@ -46,24 +46,24 @@ export default defineContentScript({
     // The small "add to a category" window. It opens as soon as X sends the bookmark,
     // next to the button that was pressed, and goes away again if X refuses.
     type Scope = {
-      __rafQuick?: (id: string) => void;
-      __rafQuickClose?: () => void;
-      __rafQuickPending?: string;
-      __rafQuickAnchor?: { left: number; top: number; right: number; bottom: number; at: number };
+      __bbxQuick?: (id: string) => void;
+      __bbxQuickClose?: () => void;
+      __bbxQuickPending?: string;
+      __bbxQuickAnchor?: { left: number; top: number; right: number; bottom: number; at: number };
     };
     const scope = globalThis as Scope;
     let offered: string | null = null;
-    const loadQuick = () => (scope.__rafQuick ? Promise.resolve() : tell({ type: INJECT_QUICK_TYPE }).then(() => {}, () => {}));
+    const loadQuick = () => (scope.__bbxQuick ? Promise.resolve() : tell({ type: INJECT_QUICK_TYPE }).then(() => {}, () => {}));
     const offer = (tweetId: string) => {
       if (offered === tweetId) return;
       offered = tweetId;
       // Left where the window's script finds it, in case that script is still starting.
-      scope.__rafQuickPending = tweetId;
+      scope.__bbxQuickPending = tweetId;
       void loadQuick().then(() => {
-        const id = scope.__rafQuickPending;
-        if (!id || !scope.__rafQuick) return;
-        delete scope.__rafQuickPending;
-        scope.__rafQuick(id);
+        const id = scope.__bbxQuickPending;
+        if (!id || !scope.__bbxQuick) return;
+        delete scope.__bbxQuickPending;
+        scope.__bbxQuick(id);
       });
     };
 
@@ -74,7 +74,7 @@ export default defineContentScript({
         const button = (event.target as Element | null)?.closest?.('[data-testid="bookmark"]');
         if (!button) return;
         const { left, top, right, bottom } = button.getBoundingClientRect();
-        scope.__rafQuickAnchor = { left, top, right, bottom, at: Date.now() };
+        scope.__bbxQuickAnchor = { left, top, right, bottom, at: Date.now() };
         void loadQuick();
       },
       { capture: true, passive: true },
@@ -83,7 +83,7 @@ export default defineContentScript({
     window.addEventListener('message', (event) => {
       if (event.source !== window || event.origin !== window.location.origin) return;
       const data = event.data as InterceptorMessage | undefined;
-      if (!data || data.source !== 'raf-interceptor') return;
+      if (!data || data.source !== 'bbx-interceptor') return;
       if (data.kind === 'route') return maybeLoadUi(data.path);
       if (data.kind === 'saving') {
         const tweetId = parseMutation(data.requestBody)?.tweetId;
@@ -98,8 +98,8 @@ export default defineContentScript({
         if (data.status === 200) offer(tweetId);
         else if (offered === tweetId) {
           // X did not save it after all.
-          delete scope.__rafQuickPending;
-          scope.__rafQuickClose?.();
+          delete scope.__bbxQuickPending;
+          scope.__bbxQuickClose?.();
         }
         if (offered === tweetId) offered = null;
       }

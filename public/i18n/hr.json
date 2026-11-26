@@ -134,6 +134,8 @@
   "ui.backupRestore": "Vrati iz datoteke",
   "ui.backupDone": "Vraćeno je {posts} objava, {categories} kategorija i {lists} spremljenih popisa. Ništa što je već bilo ovdje nije uklonjeno.",
   "ui.backupBad": "Ova datoteka nije sigurnosna kopija aplikacije Better Bookmarks for X.",
+  "ui.feedback": "Pošalji povratne informacije",
+  "ui.feedbackNote": "Otvara kratak obrazac na GitHubu. Dobrodošle su i ideje i problemi.",
   "share.tooMany": "Poveznica je kopirana s prvih {n} objava. Više ih ne stane u poveznicu.",
   "share.by": "Podijeljeno od: {name}",
   "share.save": "Spremi kategoriju",

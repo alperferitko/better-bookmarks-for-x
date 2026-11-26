@@ -7,11 +7,26 @@ import { subscribe } from '@/lib/repo';
 import { CAPTURE_TYPE, CHANGED_TYPE, createRpcHandler, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isTrustedSender, TAG_TYPE } from '@/lib/rpc';
 import type { CaptureEvent } from '@/lib/types';
 import { forgetShortLinks } from '@/lib/shared';
+import { feedbackUrl, REPO_URL } from '@/lib/links';
+
+/** A text from _locales; the generated types only know the built-in ones. */
+const message = (key: string): string => (browser.i18n.getMessage as (key: string) => string)(key);
 
 const X_TABS = ['*://x.com/*', '*://twitter.com/*'];
 
 export default defineBackground(() => {
   void forgetShortLinks().catch(() => {});
+  // Right-clicking the toolbar icon: a way to tell the developer something, and the source code.
+  browser.runtime.onInstalled.addListener(() => {
+    void browser.contextMenus.removeAll().then(() => {
+      browser.contextMenus.create({ id: 'feedback', title: message('menu_feedback'), contexts: ['action'] });
+      browser.contextMenus.create({ id: 'source', title: message('menu_source'), contexts: ['action'] });
+    });
+  });
+  browser.contextMenus.onClicked.addListener((info) => {
+    if (info.menuItemId === 'feedback') void browser.tabs.create({ url: feedbackUrl(browser.runtime.getManifest().version, browser.i18n.getUILanguage()) });
+    if (info.menuItemId === 'source') void browser.tabs.create({ url: REPO_URL });
+  });
   // The toolbar icon has no popup: it takes the user to their bookmarks on X.
   browser.action.onClicked.addListener(async () => {
     const tabs = await browser.tabs.query({ url: X_TABS });
@@ -29,7 +44,7 @@ export default defineBackground(() => {
   const rpc = createRpcHandler(api, browser.runtime.id, withAccount);
   const tagger = createTagger(withAccount);
   const tag = (account: unknown) => {
-    if (isAccountId(account)) void tagger.start(account).catch((error) => console.error('[raf] tagging failed', error));
+    if (isAccountId(account)) void tagger.start(account).catch((error) => console.error('[bbx] tagging failed', error));
   };
 
   browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -49,7 +64,7 @@ export default defineBackground(() => {
           // New posts are tagged and filed by the AI service the user connected, if any.
           if (added.length > 0) tag(account);
         })
-        .catch((error) => console.error('[raf] capture failed', error));
+        .catch((error) => console.error('[bbx] capture failed', error));
       return;
     }
     // The interface asks for tagging to start or carry on (after setup, or when it finds work left).
@@ -61,7 +76,7 @@ export default defineBackground(() => {
     if (type === INJECT_UI_TYPE && sender.tab?.id !== undefined) {
       void browser.scripting
         .executeScript({ target: { tabId: sender.tab.id }, files: ['/content-scripts/ui.js'] })
-        .catch((error) => console.error('[raf] could not load the interface', error));
+        .catch((error) => console.error('[bbx] could not load the interface', error));
       return;
     }
     // The small "add to a category" window is loaded the first time the user bookmarks a post.
@@ -71,7 +86,7 @@ export default defineBackground(() => {
         .then(
           () => sendResponse(true),
           (error) => {
-            console.error('[raf] could not load the quick window', error);
+            console.error('[bbx] could not load the quick window', error);
             sendResponse(false);
           },
         );

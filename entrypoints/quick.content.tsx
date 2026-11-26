@@ -5,7 +5,7 @@ import { call } from '@/lib/client';
 import { loadLocale } from '@/lib/locale';
 import { themeFromBackground } from '@/lib/ui/model';
 
-const HOST_ID = 'raf-quick';
+const HOST_ID = 'bbx-quick';
 /** The window's width (see .quick in the styles) and its distance from the button and the edges. */
 const WIDTH = 264;
 const GAP = 8;
@@ -17,12 +17,12 @@ export default defineContentScript({
   registration: 'runtime',
   main() {
     const scope = globalThis as {
-      __rafQuick?: (tweetId: string) => void;
-      __rafQuickClose?: () => void;
-      __rafQuickPending?: string;
-      __rafQuickAnchor?: { left: number; top: number; right: number; bottom: number; at: number };
+      __bbxQuick?: (tweetId: string) => void;
+      __bbxQuickClose?: () => void;
+      __bbxQuickPending?: string;
+      __bbxQuickAnchor?: { left: number; top: number; right: number; bottom: number; at: number };
     };
-    if (scope.__rafQuick) return;
+    if (scope.__bbxQuick) return;
 
     let host: HTMLElement | null = null;
     /** Only the latest bookmark gets a window. */
@@ -37,7 +37,7 @@ export default defineContentScript({
 
     /** Beside the bookmark button that was pressed; at the side of the window when that is not known. */
     const place = (): string => {
-      const anchor = scope.__rafQuickAnchor;
+      const anchor = scope.__bbxQuickAnchor;
       if (!anchor || Date.now() - anchor.at > 10_000) return 'top:64px;right:24px;';
       const { innerWidth: width, innerHeight: height } = window;
       const left = anchor.right + GAP + WIDTH <= width - GAP ? anchor.right + GAP : Math.max(GAP, anchor.left - GAP - WIDTH);
@@ -46,12 +46,12 @@ export default defineContentScript({
       return `left:${Math.round(left)}px;${vertical}`;
     };
 
-    scope.__rafQuickClose = () => {
+    scope.__bbxQuickClose = () => {
       turn++;
       close();
     };
 
-    scope.__rafQuick = (tweetId: string) => {
+    scope.__bbxQuick = (tweetId: string) => {
       const mine = ++turn;
       close();
       const where = place();
@@ -77,14 +77,14 @@ export default defineContentScript({
             root,
           );
         })
-        .catch((error) => console.error('[raf] could not show the quick window', error));
+        .catch((error) => console.error('[bbx] could not show the quick window', error));
     };
 
     // The bookmark that made this script load.
-    const pending = scope.__rafQuickPending;
+    const pending = scope.__bbxQuickPending;
     if (pending) {
-      delete scope.__rafQuickPending;
-      scope.__rafQuick(pending);
+      delete scope.__bbxQuickPending;
+      scope.__bbxQuick(pending);
     }
   },
 });

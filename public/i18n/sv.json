@@ -134,6 +134,8 @@
   "ui.backupRestore": "Återställ från en fil",
   "ui.backupDone": "{posts} inlägg, {categories} kategorier och {lists} sparade listor har återställts. Inget av det som redan fanns här har tagits bort.",
   "ui.backupBad": "Den här filen är inte en säkerhetskopia från Better Bookmarks for X.",
+  "ui.feedback": "Skicka feedback",
+  "ui.feedbackNote": "Öppnar ett kort formulär på GitHub. Både idéer och problem är välkomna.",
   "share.tooMany": "Länken har kopierats med de första {n} inläggen. Fler får inte plats i en länk.",
   "share.by": "Delad av {name}",
   "share.save": "Spara kategori",

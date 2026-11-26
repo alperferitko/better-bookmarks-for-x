@@ -134,6 +134,8 @@
   "ui.backupRestore": "Terugzetten uit een bestand",
   "ui.backupDone": "{posts} berichten, {categories} categorieën en {lists} opgeslagen lijsten teruggezet. Er is niets verwijderd van wat hier al stond.",
   "ui.backupBad": "Dit bestand is geen back-up van Better Bookmarks for X.",
+  "ui.feedback": "Feedback sturen",
+  "ui.feedbackNote": "Opent een kort formulier op GitHub. Zowel ideeën als problemen zijn welkom.",
   "share.tooMany": "Link gekopieerd met de eerste {n} posts. Meer past er niet in een link.",
   "share.by": "Gedeeld door {name}",
   "share.save": "Categorie opslaan",

@@ -1,15 +1,15 @@
 import { browser } from 'wxt/browser';
 import { accountFromCookie } from './account-id';
-import type { RafApi } from './api';
+import type { BbxApi } from './api';
 import { CHANGED_TYPE, RPC_TYPE, type RpcResult, TAG_TYPE } from './rpc';
 import type { TableName } from './types';
 
 /** Calls the archive in the background from the interface on x.com. */
-export async function call<K extends keyof RafApi>(method: K, ...args: Parameters<RafApi[K]>): Promise<Awaited<ReturnType<RafApi[K]>>> {
+export async function call<K extends keyof BbxApi>(method: K, ...args: Parameters<BbxApi[K]>): Promise<Awaited<ReturnType<BbxApi[K]>>> {
   const result = (await browser.runtime.sendMessage({ type: RPC_TYPE, method, args, account: accountFromCookie(document.cookie) })) as RpcResult | undefined;
   if (!result) throw new Error('No response from the extension');
   if (!result.ok) throw new Error(result.error);
-  return result.value as Awaited<ReturnType<RafApi[K]>>;
+  return result.value as Awaited<ReturnType<BbxApi[K]>>;
 }
 
 /** The X account signed in on this page. */

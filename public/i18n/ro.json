@@ -134,6 +134,8 @@
   "ui.backupRestore": "Restaurează dintr-un fișier",
   "ui.backupDone": "Au fost restaurate {posts} postări, {categories} categorii și {lists} liste salvate. Nimic din ce era deja aici nu a fost șters.",
   "ui.backupBad": "Acest fișier nu este o copie de rezervă Better Bookmarks for X.",
+  "ui.feedback": "Trimite feedback",
+  "ui.feedbackNote": "Deschide un formular scurt pe GitHub. Sunt binevenite atât ideile, cât și problemele.",
   "share.tooMany": "Linkul a fost copiat cu primele {n} postări. Mai multe nu încap într-un link.",
   "share.by": "Partajată de {name}",
   "share.save": "Salvează categoria",

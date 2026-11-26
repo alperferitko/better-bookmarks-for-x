@@ -134,6 +134,8 @@
   "ui.backupRestore": "ファイルから復元",
   "ui.backupDone": "{posts}件のポスト、{categories}個のカテゴリ、{lists}件の保存リストを復元しました。もとからあったものは何も削除されていません。",
   "ui.backupBad": "このファイルは Better Bookmarks for X のバックアップではありません。",
+  "ui.feedback": "フィードバックを送る",
+  "ui.feedbackNote": "GitHub の短いフォームが開きます。ご意見も不具合も歓迎です。",
   "share.tooMany": "最初の{n}件のポストを含むリンクをコピーしました。これ以上は1つのリンクに収まりません。",
   "share.by": "{name}さんが共有",
   "share.save": "カテゴリを保存",

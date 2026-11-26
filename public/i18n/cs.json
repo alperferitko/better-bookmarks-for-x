@@ -134,6 +134,8 @@
   "ui.backupRestore": "Obnovit ze souboru",
   "ui.backupDone": "Obnoveno {posts} příspěvků, {categories} kategorií a {lists} uložených seznamů. Nic z toho, co tu už bylo, nebylo odstraněno.",
   "ui.backupBad": "Tento soubor není zálohou Better Bookmarks for X.",
+  "ui.feedback": "Odeslat zpětnou vazbu",
+  "ui.feedbackNote": "Otevře krátký formulář na GitHubu. Vítáme nápady i problémy.",
   "share.tooMany": "Odkaz byl zkopírován s prvními {n} příspěvky. Víc se do odkazu nevejde.",
   "share.by": "Sdílí {name}",
   "share.save": "Uložit kategorii",

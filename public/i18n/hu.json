@@ -134,6 +134,8 @@
   "ui.backupRestore": "Visszaállítás fájlból",
   "ui.backupDone": "Visszaállítva: {posts} bejegyzés, {categories} kategória és {lists} mentett lista. A már itt lévők közül semmi nem lett eltávolítva.",
   "ui.backupBad": "Ez a fájl nem a Better Bookmarks for X biztonsági mentése.",
+  "ui.feedback": "Visszajelzés küldése",
+  "ui.feedbackNote": "Egy rövid űrlapot nyit meg a GitHubon. Az ötleteket és a problémákat egyaránt szívesen vesszük.",
   "share.tooMany": "A link kimásolva az első {n} bejegyzéssel. Egy linkbe ennél több nem fér.",
   "share.by": "Megosztotta: {name}",
   "share.save": "Kategória mentése",

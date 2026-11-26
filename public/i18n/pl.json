@@ -134,6 +134,8 @@
   "ui.backupRestore": "Przywróć z pliku",
   "ui.backupDone": "Przywrócono {posts} postów, {categories} kategorii i {lists} zapisanych list. Nic z tego, co już tu było, nie zostało usunięte.",
   "ui.backupBad": "Ten plik nie jest kopią zapasową Better Bookmarks for X.",
+  "ui.feedback": "Wyślij opinię",
+  "ui.feedbackNote": "Otwiera krótki formularz na GitHubie. Mile widziane są zarówno pomysły, jak i problemy.",
   "share.tooMany": "Link skopiowany z pierwszymi {n} postami. Więcej nie mieści się w linku.",
   "share.by": "Udostępnia: {name}",
   "share.save": "Zapisz kategorię",

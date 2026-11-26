@@ -134,6 +134,8 @@
   "ui.backupRestore": "Khôi phục từ tệp",
   "ui.backupDone": "Đã khôi phục {posts} bài đăng, {categories} danh mục và {lists} danh sách đã lưu. Không có gì đã có sẵn ở đây bị xóa.",
   "ui.backupBad": "Tệp này không phải là bản sao lưu của Better Bookmarks for X.",
+  "ui.feedback": "Gửi phản hồi",
+  "ui.feedbackNote": "Mở một biểu mẫu ngắn trên GitHub. Chúng tôi hoan nghênh cả ý tưởng lẫn sự cố.",
   "share.tooMany": "Đã sao chép liên kết kèm {n} bài đăng đầu tiên. Một liên kết không chứa được nhiều hơn.",
   "share.by": "Được chia sẻ bởi {name}",
   "share.save": "Lưu danh mục",

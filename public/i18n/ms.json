@@ -134,6 +134,8 @@
   "ui.backupRestore": "Pulihkan daripada fail",
   "ui.backupDone": "{posts} siaran, {categories} kategori dan {lists} senarai tersimpan dipulihkan. Tiada apa yang sedia ada di sini dialih keluar.",
   "ui.backupBad": "Fail ini bukan sandaran Better Bookmarks for X.",
+  "ui.feedback": "Hantar maklum balas",
+  "ui.feedbackNote": "Membuka borang ringkas di GitHub. Idea dan masalah sama-sama dialu-alukan.",
   "share.tooMany": "Pautan disalin dengan {n} hantaran pertama. Lebih daripada itu tidak muat dalam satu pautan.",
   "share.by": "Dikongsi oleh {name}",
   "share.save": "Simpan kategori",

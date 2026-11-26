@@ -1,0 +1,28 @@
+name: Feedback / Geri bildirim
+description: An idea, a problem or anything else about Better Bookmarks for X. / Better Bookmarks for X hakkında bir fikir, bir sorun ya da başka bir şey.
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about? / Ne hakkında?
+      options:
+        - An idea / Bir fikir
+        - Something does not work / Bir şey çalışmıyor
+        - Something else / Başka bir şey
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Tell us / Anlat
+      description: What did you do, what did you expect, what happened? A screenshot helps. Please leave out anything private. / Ne yaptın, ne bekliyordun, ne oldu? Ekran görüntüsü çok yardımcı olur. Kişisel bir şey eklememeye dikkat et.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version / Eklenti sürümü
+  - type: input
+    id: language
+    attributes:
+      label: Language / Dil

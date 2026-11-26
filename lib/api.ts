@@ -98,4 +98,4 @@ export const api = {
   },
 };
 
-export type RafApi = typeof api;
+export type BbxApi = typeof api;

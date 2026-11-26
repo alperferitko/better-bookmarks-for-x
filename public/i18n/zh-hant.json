@@ -134,6 +134,8 @@
   "ui.backupRestore": "從檔案還原",
   "ui.backupDone": "已還原 {posts} 則貼文、{categories} 個分類和 {lists} 個已儲存的清單。原本就在這裡的內容一項都沒有被移除。",
   "ui.backupBad": "這個檔案不是 Better Bookmarks for X 的備份。",
+  "ui.feedback": "傳送意見回饋",
+  "ui.feedbackNote": "會在 GitHub 開啟一份簡短的表單。歡迎提出想法，也歡迎回報問題。",
   "share.tooMany": "已複製連結，包含前 {n} 則貼文。更多貼文放不進一個連結。",
   "share.by": "由 {name} 分享",
   "share.save": "儲存分類",

@@ -134,6 +134,8 @@
   "ui.backupRestore": "Ibalik mula sa file",
   "ui.backupDone": "Naibalik ang {posts} post, {categories} kategorya at {lists} naka-save na listahan. Walang inalis sa mga nandito na.",
   "ui.backupBad": "Hindi backup ng Better Bookmarks for X ang file na ito.",
+  "ui.feedback": "Magpadala ng feedback",
+  "ui.feedbackNote": "Magbubukas ng maikling form sa GitHub. Malugod na tinatanggap ang mga ideya at problema.",
   "share.tooMany": "Nakopya ang link kasama ang unang {n} post. Hindi na kasya ang iba pa sa isang link.",
   "share.by": "Ibinahagi ni {name}",
   "share.save": "I-save ang kategorya",

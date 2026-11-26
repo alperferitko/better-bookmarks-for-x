@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { ANTHROPIC_MODELS, DEFAULT_MODELS, EFFORTS, PROVIDER_NAMES } from '@/lib/ai/models';
-import type { RafApi } from '@/lib/api';
+import type { BbxApi } from '@/lib/api';
 import { call, startTagging } from '@/lib/client';
 import { formatNumber, type MessageKey, t } from '@/lib/i18n';
 import type { Provider, Settings } from '@/lib/settings';
@@ -16,7 +16,7 @@ type Props = {
   step: SetupStep;
   /** The first-run conversation: import question, then the AI question, then the import. */
   first: boolean;
-  settings: Awaited<ReturnType<RafApi['getSettings']>>;
+  settings: Awaited<ReturnType<BbxApi['getSettings']>>;
   /** Bookmarks in the archive right now. */
   total: number;
   progress: { pending: number; done: number };

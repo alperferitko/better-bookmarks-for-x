@@ -11,7 +11,7 @@ const gql = (name: string, variables?: object) =>
   `https://x.com/i/api/graphql/h/${name}` + (variables ? `?variables=${encodeURIComponent(JSON.stringify(variables))}` : '');
 
 function capture(operation: XOperation, over: Partial<Extract<InterceptorMessage, { kind: 'capture' }>> = {}): InterceptorMessage {
-  return { source: 'raf-interceptor', kind: 'capture', operation, status: 200, url: gql(operation), requestBody: null, responseText: '{}', ...over };
+  return { source: 'bbx-interceptor', kind: 'capture', operation, status: 200, url: gql(operation), requestBody: null, responseText: '{}', ...over };
 }
 
 function setup() {
@@ -181,7 +181,7 @@ describe('threads', () => {
 describe('robustness', () => {
   it('ignores route messages', () => {
     const { bridge, sent } = setup();
-    bridge.handle({ source: 'raf-interceptor', kind: 'route', path: '/home' });
+    bridge.handle({ source: 'bbx-interceptor', kind: 'route', path: '/home' });
     expect(sent).toEqual([]);
   });
 

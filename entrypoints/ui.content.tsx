@@ -9,10 +9,10 @@ import { bookmarksTabSelected, isPostPath, themeFromBackground } from '@/lib/ui/
 import { createImport, type ImportOutcome } from '@/lib/x/import';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
 
-const HOST_ID = 'raf-host';
-const LOCK_ID = 'raf-scroll-lock';
-const WIDE_ID = 'raf-wide';
-const WIDE_MARK = 'data-raf-wide';
+const HOST_ID = 'bbx-host';
+const LOCK_ID = 'bbx-scroll-lock';
+const WIDE_ID = 'bbx-wide';
+const WIDE_MARK = 'data-bbx-wide';
 /** Less empty room than this beside X's menu is not worth moving it for. */
 const WIDE_MIN = 16;
 const ANCHOR = '[data-testid="primaryColumn"]';
@@ -28,9 +28,9 @@ export default defineContentScript({
   matches: ['*://x.com/*', '*://twitter.com/*'],
   registration: 'runtime',
   main() {
-    const flagged = window as unknown as { __rafUi?: boolean };
-    if (flagged.__rafUi) return;
-    flagged.__rafUi = true;
+    const flagged = window as unknown as { __bbxUi?: boolean };
+    if (flagged.__bbxUi) return;
+    flagged.__bbxUi = true;
 
     let path = window.location.pathname;
     let host: HTMLElement | null = null;
@@ -74,7 +74,7 @@ export default defineContentScript({
             const onMessage = (event: MessageEvent) => {
               if (event.source !== window || event.origin !== window.location.origin) return;
               const data = event.data as InterceptorMessage | undefined;
-              if (!data || data.source !== 'raf-interceptor' || data.kind !== 'capture') return;
+              if (!data || data.source !== 'bbx-interceptor' || data.kind !== 'capture') return;
               if (data.operation !== 'Bookmarks' && data.operation !== 'BookmarkFolderTimeline') return;
               onPage({ status: data.status, empty: !data.responseText.includes('"tweet_results"') });
             };
@@ -130,7 +130,7 @@ export default defineContentScript({
     /** Where X's menu starts and ends without our move. */
     const menuAt = (menu: HTMLElement) => {
       const rect = menu.getBoundingClientRect();
-      const moved = Number(menu.dataset.rafShift ?? 0);
+      const moved = Number(menu.dataset.bbxShift ?? 0);
       return { left: rect.left + moved, right: rect.right + moved };
     };
     const canWiden = () => {
@@ -143,21 +143,21 @@ export default defineContentScript({
       for (const el of document.querySelectorAll<HTMLElement>(`[${WIDE_MARK}]`)) {
         if (el === menu) continue;
         el.removeAttribute(WIDE_MARK);
-        delete el.dataset.rafShift;
+        delete el.dataset.bbxShift;
       }
-      if (on && !menu) console.warn('[raf] could not find X\'s menu to move it');
+      if (on && !menu) console.warn('[bbx] could not find X\'s menu to move it');
       const shift = menu ? Math.round(menuAt(menu).left) : 0;
       if (!menu || shift < WIDE_MIN) {
         document.getElementById(WIDE_ID)?.remove();
         if (menu) {
           menu.removeAttribute(WIDE_MARK);
-          delete menu.dataset.rafShift;
+          delete menu.dataset.bbxShift;
         }
         return null;
       }
       const natural = menuAt(menu);
       menu.setAttribute(WIDE_MARK, '');
-      menu.dataset.rafShift = String(shift);
+      menu.dataset.bbxShift = String(shift);
       let style = document.getElementById(WIDE_ID);
       if (!style) {
         style = document.createElement('style');
@@ -374,7 +374,7 @@ export default defineContentScript({
     window.addEventListener('message', (event) => {
       if (event.source !== window || event.origin !== window.location.origin) return;
       const data = event.data as InterceptorMessage | undefined;
-      if (!data || data.source !== 'raf-interceptor' || data.kind !== 'route') return;
+      if (!data || data.source !== 'bbx-interceptor' || data.kind !== 'route') return;
       path = data.path;
       sync();
     });

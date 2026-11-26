@@ -134,6 +134,8 @@
   "ui.backupRestore": "Berreskuratu fitxategi batetik",
   "ui.backupDone": "{posts} argitalpen, {categories} kategoria eta {lists} gordetako zerrenda berreskuratu dira. Hemen zegoen ezer ez da kendu.",
   "ui.backupBad": "Fitxategi hau ez da Better Bookmarks for X-en babeskopia bat.",
+  "ui.feedback": "Bidali iritzia",
+  "ui.feedbackNote": "GitHub-en inprimaki labur bat irekitzen du. Ideiak eta arazoak ongi etorriak dira.",
   "share.tooMany": "Esteka kopiatu da, lehen {n} argitalpenekin. Gehiago ez dira esteka batean sartzen.",
   "share.by": "Partekatzailea: {name}",
   "share.save": "Gorde kategoria",

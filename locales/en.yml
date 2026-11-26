@@ -1,3 +1,6 @@
 app:
   name: Better Bookmarks for X
   description: 'Categories, columns, pinning and optional AI sorting for your X bookmarks, inside x.com. No account, no server, no data shared.'
+menu:
+  feedback: Send feedback
+  source: Source code

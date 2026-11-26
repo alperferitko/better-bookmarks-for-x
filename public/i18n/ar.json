@@ -134,6 +134,8 @@
   "ui.backupRestore": "الاستعادة من ملف",
   "ui.backupDone": "تمت استعادة {posts} منشورًا و{categories} فئة و{lists} قائمة محفوظة. لم يُحذف أي شيء كان موجودًا هنا.",
   "ui.backupBad": "هذا الملف ليس نسخة احتياطية من Better Bookmarks for X.",
+  "ui.feedback": "إرسال ملاحظات",
+  "ui.feedbackNote": "يفتح نموذجًا قصيرًا على GitHub. نرحّب بالأفكار والمشكلات على حد سواء.",
   "share.tooMany": "تم نسخ الرابط مع أول {n} من المنشورات. لا يتسع الرابط لأكثر من ذلك.",
   "share.by": "شاركه {name}",
   "share.save": "حفظ التصنيف",

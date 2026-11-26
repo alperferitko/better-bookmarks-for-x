@@ -134,6 +134,8 @@
   "ui.backupRestore": "파일에서 복원",
   "ui.backupDone": "게시물 {posts}개, 카테고리 {categories}개, 저장한 목록 {lists}개를 복원했어요. 이미 있던 항목은 하나도 삭제되지 않았어요.",
   "ui.backupBad": "이 파일은 Better Bookmarks for X 백업이 아니에요.",
+  "ui.feedback": "의견 보내기",
+  "ui.feedbackNote": "GitHub에서 짧은 양식이 열립니다. 아이디어와 문제 모두 환영합니다.",
   "share.tooMany": "처음 {n}개 게시물과 함께 링크를 복사했습니다. 그 이상은 링크 하나에 담을 수 없습니다.",
   "share.by": "{name}님이 공유함",
   "share.save": "카테고리 저장",
