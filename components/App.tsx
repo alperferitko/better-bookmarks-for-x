@@ -105,6 +105,17 @@ async function pictureToIcon(file: File): Promise<string> {
   return canvas.toDataURL('image/webp', 0.85);
 }
 
+/** A spot just left of `anchor`, measured from the view's own box; null when there is no room there. */
+function beside(text: string, anchor: Element): { for: string; top: number; right: number } | null {
+  const root = anchor.getRootNode();
+  const host = root instanceof ShadowRoot ? root.host : null;
+  if (!host) return null;
+  const box = host.getBoundingClientRect();
+  const at = anchor.getBoundingClientRect();
+  if (at.left - box.left < 260) return null; // the notice would not fit
+  return { for: text, top: Math.round(at.top - box.top + at.height / 2), right: Math.round(box.right - at.left + 14) };
+}
+
 export function App({ theme, onMode, onOpen, onNative, account, language, importer, owner, onWide, canWiden }: Props) {
   const [view, setView] = useState<View>('all');
   const [tag, setTag] = useState<string | null>(null);
@@ -113,8 +124,11 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const [notice, setNotice] = useState<string | null>(null);
   /** A button a notice may carry, such as "Undo". It belongs to that one notice. */
   const [noticeAction, setNoticeAction] = useState<{ for: string; label: string; run: () => void } | null>(null);
-  const tell = useCallback((text: string, action?: { label: string; run: () => void }) => {
+  /** Where a notice points, when it is about one thing on the screen: beside it, with an arrow. */
+  const [noticeAt, setNoticeAt] = useState<{ for: string; top: number; right: number } | null>(null);
+  const tell = useCallback((text: string, action?: { label: string; run: () => void }, anchor?: Element | null) => {
     setNoticeAction(action ? { for: text, ...action } : null);
+    setNoticeAt(anchor ? beside(text, anchor) : null);
     setNotice(text);
   }, []);
   const [adding, setAdding] = useState('');
@@ -202,6 +216,43 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
     return () => observer.disconnect();
   }, [limit, total, data === null]);
 
+
+  /** Hands the user a file with everything they made in it. */
+  const saveBackup = () =>
+    run(
+      call('exportBackup').then((backup) => {
+        const url = URL.createObjectURL(new Blob([JSON.stringify(backup)], { type: 'application/json' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `better-bookmarks-${new Date().toISOString().slice(0, 10)}.json`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      }),
+    );
+  const restoreBackup = (file: File) =>
+    void file
+      .text()
+      .then((text) => call('importBackup', JSON.parse(text)))
+      .then(
+        (done) => setNotice(t('ui.backupDone', { posts: formatNumber(done.bookmarks), categories: formatNumber(done.categories), lists: formatNumber(done.shared) })),
+        () => setNotice(t('ui.backupBad')),
+      );
+
+  /** A list someone shared, just saved: the list of saved ones is far down, so it is scrolled to and lit up. */
+  const [fresh, setFresh] = useState<string | null>(null);
+  const knownShared = useRef<Set<string> | null>(null);
+  useEffect(() => {
+    if (!data) return;
+    const ids = new Set(data.shared.map((s) => s.id));
+    const before = knownShared.current;
+    knownShared.current = ids;
+    const added = before ? [...ids].find((id) => !before.has(id)) : undefined;
+    if (!added) return;
+    setFresh(added);
+    requestAnimationFrame(() => shell.current?.querySelector(`[data-share="${added}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+    const timer = setTimeout(() => setFresh(null), 2400);
+    return () => clearTimeout(timer);
+  }, [data]);
 
   const run = useCallback((action: Promise<unknown>) => void action.catch(() => setFailed(true)), []);
 
@@ -350,7 +401,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
 
   const mine = categories.find((c) => c.id === view);
   /** Copies a link that carries a category: its name, its emoji, who made it and its posts. */
-  const shareCategory = (category: Category) =>
+  const shareCategory = (category: Category, anchor?: Element | null) =>
     run(
       call('listBookmarks', { categoryId: category.id }).then(async (list) => {
         const ids = list.filter((b) => !b.incomplete).map((b) => b.id);
@@ -361,7 +412,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
         const link = shareLink(await encodeShare(shared));
         await navigator.clipboard.writeText(link);
         // Such a link is long; say why, so it is not mistaken for something odd.
-        setNotice(ids.length > MAX_SHARED ? t('share.tooMany', { n: formatNumber(MAX_SHARED) }) : t('share.copiedLong', { n: formatNumber(link.length) }));
+        tell(ids.length > MAX_SHARED ? t('share.tooMany', { n: formatNumber(MAX_SHARED) }) : t('share.copiedLong', { n: formatNumber(link.length) }), undefined, anchor);
       }),
     );
 
@@ -498,9 +549,10 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
                       class="item"
                       type="button"
                       role="menuitem"
-                      onClick={() => {
+                      onClick={(event) => {
+                        const row = (event.currentTarget as Element).closest('.row');
                         close();
-                        shareCategory(category);
+                        shareCategory(category, row);
                       }}
                     >
                       <LinkIcon />
@@ -537,7 +589,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
         </form>
         {data.shared.length > 0 && <h3>{t('share.heading')}</h3>}
         {data.shared.map((saved) => (
-          <div class="row" key={saved.id}>
+          <div class={fresh === saved.id ? 'row flash' : 'row'} key={saved.id} data-share={saved.id}>
             <button class="nav" type="button" aria-current={view === SHARE_VIEW + saved.id} onClick={() => openShare({ id: saved.id, payload: saved.payload, category: saved })}>
               <CategoryIcon icon={saved.icon} name={saved.name} />
               <span class="name">
@@ -576,11 +628,17 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
             setSetup({ step, first: false });
           }}
           onClose={() => setSettingsOpen(false)}
+          onBackup={saveBackup}
+          onRestore={restoreBackup}
         />
       )}
       {dialog}
       {notice !== null && (
-        <div class="toast" role="alert">
+        <div
+          class={noticeAt?.for === notice ? 'toast beside' : 'toast'}
+          role="alert"
+          style={noticeAt?.for === notice ? { top: `${noticeAt.top}px`, right: `${noticeAt.right}px` } : undefined}
+        >
           {notice}
           {noticeAction?.for === notice && (
             <button
@@ -633,7 +691,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
               </button>
             )}
             {mine && tag === null && bookmarks.length > 0 && (
-              <button class="mini" type="button" aria-label={t('share.copy')} title={t('share.copy')} onClick={() => shareCategory(mine)}>
+              <button class="mini" type="button" aria-label={t('share.copy')} title={t('share.copy')} onClick={(event) => shareCategory(mine, event.currentTarget)}>
                 <ShareIcon />
               </button>
             )}

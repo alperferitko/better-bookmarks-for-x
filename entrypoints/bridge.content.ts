@@ -1,7 +1,7 @@
 import { accountFromCookie } from '@/lib/account-id';
 import { createBridge } from '@/lib/capture-bridge';
 import { CAPTURE_TYPE, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isBookmarksPath } from '@/lib/rpc';
-import { keepShare } from '@/lib/share';
+import { keepShare, payloadFromHash } from '@/lib/share';
 import { parseMutation } from '@/lib/x/parse';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
 
@@ -13,6 +13,9 @@ export default defineContentScript({
   main() {
     // A link to a shared category: remembered before X rewrites the address.
     keepShare(window.location.hash, window.sessionStorage);
+    // The link may lead somewhere else on X, such as a profile that tells people without the
+    // extension what it is. With the extension, the list opens in the bookmarks.
+    if (payloadFromHash(window.location.hash) && !isBookmarksPath(window.location.pathname)) window.location.replace('/i/bookmarks');
     // After the extension is reloaded or updated, the copy of this script left in an open
     // tab can no longer reach it: sending then throws at once instead of rejecting.
     const tell = (message: unknown): Promise<unknown> => {

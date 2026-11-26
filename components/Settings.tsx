@@ -19,10 +19,12 @@ type Props = {
   /** Opens one of the longer screens: import, AI, privacy. */
   onStep: (step: SetupStep) => void;
   onClose: () => void;
+  onBackup: () => void;
+  onRestore: (file: File) => void;
 };
 
 /** Every setting in one window that takes the room it needs, so nothing hides below a fold. */
-export function Settings({ settings, onSet, onStep, onClose }: Props) {
+export function Settings({ settings, onSet, onStep, onClose, onBackup, onRestore }: Props) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey, true);
@@ -85,6 +87,27 @@ export function Settings({ settings, onSet, onStep, onClose }: Props) {
                 <small>{t('ui.classicNote')}</small>
               </span>
             </button>
+          </div>
+
+          <h3 class="set-head">{t('ui.backup')}</h3>
+          <p class="note">{t('ui.backupNote')}</p>
+          <div class="backup-row">
+            <button class="pill ghost" type="button" onClick={onBackup}>
+              {t('ui.backupSave')}
+            </button>
+            <label class="pill ghost">
+              {t('ui.backupRestore')}
+              <input
+                type="file"
+                accept="application/json,.json"
+                hidden
+                onChange={(e) => {
+                  const file = e.currentTarget.files?.[0];
+                  e.currentTarget.value = '';
+                  if (file) onRestore(file);
+                }}
+              />
+            </label>
           </div>
 
           <div class="settings-foot">

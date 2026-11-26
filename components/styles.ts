@@ -330,9 +330,15 @@ select.field { appearance: none; background: var(--bg); cursor: pointer; }
 .set-list .item { padding: 16px 32px; }
 .set-list .item > svg { width: 18px; height: 18px; }
 .settings .set-head { margin-top: 28px; }
+.backup-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.backup-row .pill { cursor: pointer; }
 .settings-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .settings-foot .note { margin: 0; }
 .settings-foot .pill { flex: none; }
+.toast.beside { left: auto; bottom: auto; transform: translateY(-50%); max-width: 360px; }
+.toast.beside::after { content: ""; position: absolute; top: 50%; right: -6px; width: 12px; height: 12px; background: var(--accent); transform: translateY(-50%) rotate(45deg); }
+.row.flash { animation: flash 2.4s ease-out; border-radius: 12px; }
+@keyframes flash { 0%, 40% { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); } 100% { background: transparent; box-shadow: none; } }
 .toast-action { flex: none; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); color: #fff; font-weight: 700; }
 .toast-action:hover { background: rgba(255, 255, 255, 0.32); }
 .link { color: var(--accent); }

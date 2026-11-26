@@ -22,6 +22,7 @@ import { isConnected, testConnection } from './ai/tagger';
 import { handleCapture } from './capture';
 import { getSettings, setSettings, type Settings } from './settings';
 import { listShared, readShare, removeShared, saveShared, sharedPosts } from './shared';
+import { exportBackup, importBackup } from './backup';
 import { LOCALE_FILES } from './i18n';
 import type { Category } from './types';
 import { cardMedia } from './ui/model';
@@ -61,6 +62,10 @@ export const api = {
   saveShared,
   removeShared,
   /** The content of up to twenty posts of a shared category. */
+  /** Everything the user made, as one file to keep; settings and the AI key are left out. */
+  exportBackup,
+  /** Adds a backup to what is here; nothing is deleted. */
+  importBackup,
   sharedPosts: (ids: string[]) => sharedPosts(ids),
   /** The interface text of one language, from the extension's own files. */
   async messages(code: string): Promise<Record<string, unknown>> {
