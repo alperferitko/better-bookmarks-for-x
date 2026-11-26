@@ -136,13 +136,17 @@ export async function decodeShare(payload: string): Promise<SharedCategory | nul
 /** Where the extension itself opens a shared category. */
 export const X_BOOKMARKS = 'https://x.com/i/bookmarks';
 /**
- * The project's own page for shared categories, which also greets people who
- * do not have the extension yet (see site/c). It is not published yet; until
- * it is, a link opens X directly.
+ * The post on X that introduces the extension. A shared link leads there, so
+ * someone without the extension sees what it is and where to get it; with the
+ * extension, the bridge sends them on to their bookmarks, where the list opens.
+ * Until the post exists, links go to the bookmarks directly.
  */
-export const SHARE_PAGE: string | null = null;
+export const INTRO_POST_ID: string | null = null;
 
-export const shareLink = (payload: string): string => `${SHARE_PAGE ?? X_BOOKMARKS}${HASH}${payload}`;
+/** The x.com address a shared link starts with. */
+export const shareBase = (post: string | null = INTRO_POST_ID): string => (post && /^\d{1,20}$/.test(post) ? `https://x.com/i/status/${post}` : X_BOOKMARKS);
+
+export const shareLink = (payload: string, post?: string | null): string => `${shareBase(post)}${HASH}${payload}`;
 
 const KEPT = 'bbx-share';
 type Keep = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;

@@ -35,6 +35,14 @@ describe('share links', () => {
     expect(await decodeShare(payload)).toEqual({ name: 'Old', ids: ['1859000000000000001', '1859000000000000002'] });
   });
 
+  it('leads to the post that introduces the extension once there is one, and still opens', async () => {
+    const payload = await encodeShare(category);
+    const link = shareLink(payload, '1990000000000000001');
+    expect(link.startsWith('https://x.com/i/status/1990000000000000001#bbx=')).toBe(true);
+    expect(await decodeShare(payloadFromHash(new URL(link).hash)!)).toEqual(category);
+    expect(shareLink(payload, null).startsWith('https://x.com/i/bookmarks#bbx=')).toBe(true);
+  });
+
   it('shares no picture, only an emoji', () => {
     expect(cleanShare({ name: 'A', ids: ['1'], icon: 'data:image/webp;base64,AAAA' })!.icon).toBeUndefined();
     expect(cleanShare({ name: 'A', ids: ['1'], icon: 'https://evil.example/x.png' })!.icon).toBeUndefined();
