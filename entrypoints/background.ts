@@ -6,10 +6,12 @@ import { BOOKMARKS_URL, findXTab } from '@/lib/open-bookmarks';
 import { subscribe } from '@/lib/repo';
 import { CAPTURE_TYPE, CHANGED_TYPE, createRpcHandler, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isTrustedSender, TAG_TYPE } from '@/lib/rpc';
 import type { CaptureEvent } from '@/lib/types';
+import { forgetShortLinks } from '@/lib/shared';
 
 const X_TABS = ['*://x.com/*', '*://twitter.com/*'];
 
 export default defineBackground(() => {
+  void forgetShortLinks().catch(() => {});
   // The toolbar icon has no popup: it takes the user to their bookmarks on X.
   browser.action.onClicked.addListener(async () => {
     const tabs = await browser.tabs.query({ url: X_TABS });

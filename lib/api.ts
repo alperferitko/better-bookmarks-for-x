@@ -21,8 +21,7 @@ import {
 import { isConnected, testConnection } from './ai/tagger';
 import { handleCapture } from './capture';
 import { getSettings, setSettings, type Settings } from './settings';
-import { listShared, makeShortLink, myLinks, readShare, removeMyLink, restoreMyLink, removeShared, saveShared, sharedPosts } from './shared';
-import { SHARE_SERVICE } from './short';
+import { listShared, readShare, removeShared, saveShared, sharedPosts } from './shared';
 import { LOCALE_FILES } from './i18n';
 import type { Category } from './types';
 import { cardMedia } from './ui/model';
@@ -59,16 +58,6 @@ export const api = {
   listShared,
   /** What a share link holds, whether it carries its list or only an id. */
   readShare,
-  /** Stores a category on the project's service and gives its short link, or null. */
-  makeShortLink,
-  /** The short links made in this browser. */
-  myLinks,
-  /** Deletes the list behind one of them from the service. */
-  removeMyLink,
-  /** Brings a removed one back while the service still has it. */
-  restoreMyLink,
-  /** Whether this build can make short links at all. */
-  shortLinks: async () => SHARE_SERVICE,
   saveShared,
   removeShared,
   /** The content of up to twenty posts of a shared category. */

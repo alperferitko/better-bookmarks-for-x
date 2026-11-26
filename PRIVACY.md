@@ -1,6 +1,6 @@
 # Privacy Policy — Better Bookmarks for X
 
-Last updated: 22 November 2026 · [Türkçe](PRIVACY.tr.md)
+Last updated: 26 November 2026 · [Türkçe](PRIVACY.tr.md)
 
 Better Bookmarks for X is a browser extension that adds categories, pinning and
 columns to the bookmarks page of x.com. This page says, in plain words, what
@@ -10,8 +10,7 @@ happens to your data.
 
 - **Everything stays in your browser.** There is no server for your bookmarks.
   The developer receives no bookmarks, no account details, no usage
-  statistics and no error reports. The single exception is a category you
-  choose to share with a short link, described below.
+  statistics and no error reports, and has no server of any kind.
 - **No login details are ever asked for.** The extension never asks for, reads
   or stores your X password, and it does not copy your X session or access
   tokens anywhere.
@@ -81,29 +80,15 @@ Only the following can, and each only as the direct result of something you do:
 3. **Sharing a category.** A shared category consists of its name, its emoji,
    your X handle and display name, and the IDs of the posts in it, as they are
    at that moment. Your other categories and bookmarks are never part of it.
-   There are two kinds of link, and you choose which one to copy:
-
-   - **A short link** stores that list on the project's small service (a
-     Cloudflare Worker; its code is in the `server` folder of the project) and
-     carries only an ID. This is the one case in which something you made is
-     uploaded. Anyone who has the link can read the list. It is stored as it
-     was when you shared it and is not updated afterwards. The service keeps no
-     account, sets no cookie and keeps no logs of its own; Cloudflare, as its
-     host, processes the request like any web host does. A key to remove the
-     list again is kept in your browser: the extension's settings list the
-     short links you made, each with a button that removes it. A removed link
-     stops working at once; its list is kept aside for 14 days, in which you
-     can restore it from the settings, and is then deleted for good. When you
-     share a category again after changing it, the earlier link keeps working
-     and its list is deleted once nobody has opened it for 14 days.
-   - **A long link** contains the whole list in the link itself and is not
-     uploaded anywhere: it goes only where you paste it. It is always available
-     from the category's menu.
+   The link contains that whole list in itself, after the `#`, which
+   browsers never send to a server: it is not uploaded anywhere and goes only
+   where you paste it. Anyone who has the link can read the list. It is the
+   list as it was when you copied it and is not updated afterwards. Because the
+   list travels inside it, the link is long: about 11 characters for each post.
 
 4. **Opening a category someone shared.** To show its posts, the extension asks
    X's public "embedded post" service (cdn.syndication.twimg.com) for each
-   post by its ID. These requests carry no cookies and no login. If the link
-   is a short one, the list is first read from the project's service by its ID. The posts are
+   post by its ID. These requests carry no cookies and no login. The posts are
    shown to you and are not added to your bookmarks; saving the category keeps
    only its link in your list.
 
@@ -116,32 +101,18 @@ code.
   page and to read the bookmark pages X sends to your browser.
 - **Access to cdn.syndication.twimg.com**: X's public service for embedded
   posts, used only to show the posts of a category someone shared with you.
-- **The project's short-link service**: contacted only when you copy a short
-  link or open one. No permission is requested for it.
 - **Storage**: to keep the archive and settings described above on your device.
 - **Scripting**: to load the interface only when you open your bookmarks,
   instead of on every page.
 
 ## Your rights (GDPR, UK GDPR, KVKK, CCPA and similar laws)
 
-Apart from a category you choose to share with a short link, the developer
-never receives or holds any of your data. For everything else the developer
-is not a controller or processor of your personal data and has nothing to
+The developer never receives or holds any of your data, so the developer is
+not a controller or processor of your personal data and has nothing to
 provide, correct, export or delete on your behalf. The data is on your device,
 under your control: you can view it in the extension, and delete it by removing
-the extension or clearing its data.
-
-A category shared with a short link is stored on the project's service until
-it is removed (deleted for good 14 days later), or, for an earlier version of
-a category you shared again, until nobody has opened it for 14 days. You can
-remove it yourself from the extension's settings; if
-you no longer have the browser it was made in, contact the developer with its
-link.
-
-If you connect an AI service, your rights regarding what that service receives
-are exercised with that service, under its own policy.
-
-The extension is not directed at children and collects nothing from anyone.
+the extension or clearing its data. A link you shared is wherever you pasted
+it; it cannot be changed or taken back by anyone, the developer included.
 
 ## Changes
 

@@ -330,16 +330,6 @@ select.field { appearance: none; background: var(--bg); cursor: pointer; }
 .set-list .item { padding: 16px 32px; }
 .set-list .item > svg { width: 18px; height: 18px; }
 .settings .set-head { margin-top: 28px; }
-.links { margin: 8px 0 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 12px; }
-.links li { display: flex; align-items: center; gap: 12px; padding: 10px 8px 10px 14px; }
-.links li + li { border-top: 1px solid var(--line); }
-.links .item-label { font-weight: 700; }
-.links small { display: block; font-weight: 400; font-size: 13px; color: var(--sub); overflow: hidden; text-overflow: ellipsis; }
-.links .mini { flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; color: var(--sub); }
-.links .mini:hover { background: var(--hover); color: #f4212e; }
-.links .mini svg { width: 18px; height: 18px; }
-.links em { margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px; background: var(--card); color: var(--sub); font-size: 12px; font-style: normal; font-weight: 400; }
-.links .pill { flex: none; }
 .settings-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
 .settings-foot .note { margin: 0; }
 .settings-foot .pill { flex: none; }

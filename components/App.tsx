@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import type { RafApi } from '@/lib/api';
 import { call, onChanged, startTagging } from '@/lib/client';
 import { formatNumber, isRtl, t } from '@/lib/i18n';
-import type { MyLink } from '@/lib/shared';
 import type { Bookmark, Category } from '@/lib/types';
 import { COLUMN_WIDTH, estimateHeight, pack, type Theme, type View, viewFilter, viewTitleKey } from '@/lib/ui/model';
 import { encodeShare, MAX_SHARED, SHARE_VIEW, type SavedShare, shareId, shareLink, takeShare } from '@/lib/share';
@@ -122,20 +121,12 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const [editing, setEditing] = useState<{ id: string; name: string } | null>(null);
   const [setup, setSetup] = useState<{ step: SetupStep; first: boolean } | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [links, setLinks] = useState<MyLink[]>([]);
-  const loadLinks = useCallback(() => void call('myLinks').then(setLinks, () => {}), []);
-  useEffect(() => {
-    if (settingsOpen) loadLinks();
-  }, [settingsOpen, loadLinks]);
   const asked = useRef(false);
   /** Someone else's category, opened from a link or from the saved list. */
   const [share, setShare] = useState<OpenShare | null>(null);
   const [limit, setLimit] = useState(PAGE);
   const more = useRef<HTMLDivElement>(null);
   const request = useRef(0);
-  /** The address of the short-link service, when this build has one. */
-  const [service, setService] = useState<string | null>(null);
-  useEffect(() => void call('shortLinks').then(setService, () => {}), []);
 
   const load = useCallback(async () => {
     const mine = ++request.current;
@@ -211,25 +202,6 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
     return () => observer.disconnect();
   }, [limit, total, data === null]);
 
-  const restoreLink = (id: string) =>
-    void call('restoreMyLink', id)
-      .catch(() => false)
-      .then((back) => {
-        if (!back) setNotice(t('share.unshareFailed'));
-        loadLinks();
-      });
-
-  /** Asks again a few times while the service is busy, then hands the link over with a button (copying needs a click). */
-  const retryShort = (shared: Parameters<RafApi['makeShortLink']>[0], categoryId: string, attempt: number) =>
-    void setTimeout(() => {
-      void call('makeShortLink', shared, categoryId)
-        .catch(() => null)
-        .then((made) => {
-          if (made === 'busy' && attempt < 3) return retryShort(shared, categoryId, attempt + 1);
-          if (typeof made !== 'string' || made === 'busy') return setNotice(t('share.stillBusy'));
-          tell(t('share.ready'), { label: t('share.copyNow'), run: () => void navigator.clipboard.writeText(made).then(() => setNotice(t('share.copied')), () => {}) });
-        });
-    }, 20_000);
 
   const run = useCallback((action: Promise<unknown>) => void action.catch(() => setFailed(true)), []);
 
@@ -378,33 +350,18 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
 
   const mine = categories.find((c) => c.id === view);
   /** Copies a link that carries a category: its name, its emoji, who made it and its posts. */
-  const shareCategory = (category: Category, short = true) =>
+  const shareCategory = (category: Category) =>
     run(
       call('listBookmarks', { categoryId: category.id }).then(async (list) => {
         const ids = list.filter((b) => !b.incomplete).map((b) => b.id);
         if (ids.length === 0) return setNotice(t('share.empty'));
         const by = owner();
         const shared = { name: category.name, ...(category.icon && !category.icon.startsWith('data:') ? { icon: category.icon } : {}), ...(by ? { by } : {}), ids };
-        // A short link stores this list on the project's service; the long one carries it and uploads nothing.
-        const made = short && service ? await call('makeShortLink', shared, category.id).catch(() => null) : null;
-        if (made === 'busy') {
-          // The service asked to wait: say so, keep trying, and offer the link when it is there.
-          setNotice(t('share.busy'));
-          return retryShort(shared, category.id, 1);
-        }
-        const payload = made ? '' : await encodeShare(shared);
-        const link = made ?? (service ? `${service}/c/#bbx=${payload}` : shareLink(payload));
+        // The link carries the whole list in itself: nothing is uploaded anywhere.
+        const link = shareLink(await encodeShare(shared));
         await navigator.clipboard.writeText(link);
-        setNotice(
-          short && service && !made
-            ? t('share.shortFailed')
-            : ids.length > MAX_SHARED
-              ? t('share.tooMany', { n: formatNumber(MAX_SHARED) })
-              : made
-                ? t('share.copied')
-                : // A link that carries its list is long; say why, so it is not mistaken for something odd.
-                  t('share.copiedLong', { n: formatNumber(link.length) }),
-        );
+        // Such a link is long; say why, so it is not mistaken for something odd.
+        setNotice(ids.length > MAX_SHARED ? t('share.tooMany', { n: formatNumber(MAX_SHARED) }) : t('share.copiedLong', { n: formatNumber(link.length) }));
       }),
     );
 
@@ -549,20 +506,6 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
                       <LinkIcon />
                       <span class="item-label wrap">{t('share.copyLink')}</span>
                     </button>
-                    {service && (
-                      <button
-                        class="item"
-                        type="button"
-                        role="menuitem"
-                        onClick={() => {
-                          close();
-                          shareCategory(category, false);
-                        }}
-                      >
-                        <ShareIcon />
-                        <span class="item-label wrap">{t('share.copyLong')}</span>
-                      </button>
-                    )}
                     <button
                       class="item danger"
                       type="button"
@@ -633,18 +576,6 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
             setSetup({ step, first: false });
           }}
           onClose={() => setSettingsOpen(false)}
-          links={links}
-          onRestoreLink={restoreLink}
-          onRemoveLink={(id) =>
-            run(
-              call('removeMyLink', id).then((gone) => {
-                loadLinks();
-                if (!gone) return setNotice(t('share.unshareFailed'));
-                const name = links.find((link) => link.id === id)?.name ?? '';
-                tell(t('share.removed', { name }), { label: t('ui.undo'), run: () => restoreLink(id) });
-              }),
-            )
-          }
         />
       )}
       {dialog}

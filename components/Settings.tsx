@@ -1,11 +1,8 @@
 import { useEffect } from 'preact/hooks';
 import type { RafApi } from '@/lib/api';
-import type { MyLink } from '@/lib/shared';
 import { t } from '@/lib/i18n';
 import type { Columns } from '@/lib/types';
-import { CheckIcon, ChevronRight, CloseIcon, TrashIcon } from './icons';
-
-const DAY = 86_400_000;
+import { CheckIcon, ChevronRight, CloseIcon } from './icons';
 import type { SetupStep } from './Setup';
 
 type Settings = Awaited<ReturnType<RafApi['getSettings']>>;
@@ -22,22 +19,16 @@ type Props = {
   /** Opens one of the longer screens: import, AI, privacy. */
   onStep: (step: SetupStep) => void;
   onClose: () => void;
-  /** The short links made in this browser. */
-  links: MyLink[];
-  onRemoveLink: (id: string) => void;
-  onRestoreLink: (id: string) => void;
 };
 
 /** Every setting in one window that takes the room it needs, so nothing hides below a fold. */
-export function Settings({ settings, onSet, onStep, onClose, links, onRemoveLink, onRestoreLink }: Props) {
+export function Settings({ settings, onSet, onStep, onClose }: Props) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey, true);
     return () => document.removeEventListener('keydown', onKey, true);
   }, [onClose]);
 
-  const live = links.filter((link) => link.trashedUntil === null);
-  const removed = links.filter((link) => link.trashedUntil !== null);
 
   const step = (name: SetupStep, label: string) => (
     <button class="item" type="button" onClick={() => onStep(name)}>
@@ -96,46 +87,6 @@ export function Settings({ settings, onSet, onStep, onClose, links, onRemoveLink
             </button>
           </div>
 
-          {live.length > 0 && (
-            <>
-              <h3 class="set-head">{t('share.mine')}</h3>
-              <p class="note">{t('share.mineNote')}</p>
-              <ul class="links">
-                {live.map((link) => (
-                  <li key={link.id}>
-                    <span class="item-label">
-                      {link.name}
-                      {link.old && <em>{t('share.oldVersion')}</em>}
-                      <small>{link.link.replace(/^https:\/\//, '')}</small>
-                    </span>
-                    <button class="mini" type="button" aria-label={`${t('share.unshare')}: ${link.name}`} title={t('share.unshare')} onClick={() => onRemoveLink(link.id)}>
-                      <TrashIcon />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-
-          {removed.length > 0 && (
-            <>
-              <h3 class="set-head">{t('share.trash')}</h3>
-              <p class="note">{t('share.trashNote')}</p>
-              <ul class="links">
-                {removed.map((link) => (
-                  <li key={link.id}>
-                    <span class="item-label">
-                      {link.name}
-                      <small>{t('share.daysLeft', { n: String(Math.max(1, Math.ceil(((link.trashedUntil ?? 0) - Date.now()) / DAY))) })}</small>
-                    </span>
-                    <button class="pill ghost" type="button" onClick={() => onRestoreLink(link.id)}>
-                      {t('share.restore')}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
           <div class="settings-foot">
             <p class="note">{t('ui.savedAsYouGo')}</p>
             <button class="pill" type="button" onClick={onClose}>
