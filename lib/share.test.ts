@@ -19,6 +19,22 @@ describe('share links', () => {
     expect((await decodeShare(payload))!.ids).toEqual(ids);
   });
 
+  it('packs the ids as numbers: about 11 characters a post, even for ids that do not compress', async () => {
+    let seed = 7n;
+    const ids = Array.from({ length: 100 }, () => String(1_700_000_000_000_000_000n + (seed = (seed * 6364136223846793005n + 1442695040888963407n) % 2n ** 60n)));
+    const payload = await encodeShare({ name: 'Yazılım', ids });
+    expect(payload.length).toBeLessThan(100 * 11 + 40);
+    expect((await decodeShare(payload))!.ids).toEqual(ids);
+  });
+
+  it('still opens a link made in the older form', async () => {
+    const json = JSON.stringify({ v: 1, n: 'Old', p: '1859000000000000001,1859000000000000002' });
+    const stream = new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    const payload = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    expect(await decodeShare(payload)).toEqual({ name: 'Old', ids: ['1859000000000000001', '1859000000000000002'] });
+  });
+
   it('shares no picture, only an emoji', () => {
     expect(cleanShare({ name: 'A', ids: ['1'], icon: 'data:image/webp;base64,AAAA' })!.icon).toBeUndefined();
     expect(cleanShare({ name: 'A', ids: ['1'], icon: 'https://evil.example/x.png' })!.icon).toBeUndefined();

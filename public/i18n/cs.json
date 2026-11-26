@@ -128,6 +128,7 @@
   "ui.linksCopied": "Zkopírované odkazy: {n}",
   "share.copy": "Sdílet tuto kategorii",
   "share.copied": "Odkaz na kategorii byl zkopírován. Otevřít ho může každý, kdo má Better Bookmarks for X.",
+  "share.copiedLong": "Odkaz na kategorii byl zkopírován: {n} znaků. Je dlouhý, protože v něm putuje celý seznam, takže se nikam nic nenahrává a otevře se na x.com. Otevřít ho může každý, kdo má Better Bookmarks for X.",
   "share.tooMany": "Odkaz byl zkopírován s prvními {n} příspěvky. Víc se do odkazu nevejde.",
   "share.by": "Sdílí {name}",
   "share.save": "Uložit kategorii",

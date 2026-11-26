@@ -395,7 +395,16 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
         const payload = made ? '' : await encodeShare(shared);
         const link = made ?? (service ? `${service}/c/#bbx=${payload}` : shareLink(payload));
         await navigator.clipboard.writeText(link);
-        setNotice(short && service && !made ? t('share.shortFailed') : ids.length > MAX_SHARED ? t('share.tooMany', { n: formatNumber(MAX_SHARED) }) : t('share.copied'));
+        setNotice(
+          short && service && !made
+            ? t('share.shortFailed')
+            : ids.length > MAX_SHARED
+              ? t('share.tooMany', { n: formatNumber(MAX_SHARED) })
+              : made
+                ? t('share.copied')
+                : // A link that carries its list is long; say why, so it is not mistaken for something odd.
+                  t('share.copiedLong', { n: formatNumber(link.length) }),
+        );
       }),
     );
 

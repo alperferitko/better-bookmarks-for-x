@@ -128,6 +128,7 @@
   "ui.linksCopied": "{n} pautan disalin",
   "share.copy": "Kongsi kategori ini",
   "share.copied": "Pautan kategori disalin. Sesiapa yang ada Better Bookmarks for X boleh membukanya.",
+  "share.copiedLong": "Pautan kategori disalin: {n} aksara. Ia panjang kerana seluruh senarai dibawa di dalamnya, jadi tiada apa-apa dimuat naik ke mana-mana dan ia dibuka di x.com. Sesiapa yang ada Better Bookmarks for X boleh membukanya.",
   "share.tooMany": "Pautan disalin dengan {n} hantaran pertama. Lebih daripada itu tidak muat dalam satu pautan.",
   "share.by": "Dikongsi oleh {name}",
   "share.save": "Simpan kategori",

@@ -128,6 +128,7 @@
   "ui.linksCopied": "{n}件のリンクをコピーしました",
   "share.copy": "このカテゴリを共有",
   "share.copied": "カテゴリのリンクをコピーしました。Better Bookmarks for X を使っている人なら誰でも開けます。",
+  "share.copiedLong": "カテゴリのリンクをコピーしました：{n} 文字。リスト全体がリンクの中に入っているため長くなりますが、どこにも何もアップロードされず、x.com で開きます。Better Bookmarks for X を使っている人なら誰でも開けます。",
   "share.tooMany": "最初の{n}件のポストを含むリンクをコピーしました。これ以上は1つのリンクに収まりません。",
   "share.by": "{name}さんが共有",
   "share.save": "カテゴリを保存",

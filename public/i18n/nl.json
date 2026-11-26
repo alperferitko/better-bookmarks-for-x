@@ -128,6 +128,7 @@
   "ui.linksCopied": "{n} links gekopieerd",
   "share.copy": "Deze categorie delen",
   "share.copied": "Categorielink gekopieerd. Iedereen met Better Bookmarks for X kan hem openen.",
+  "share.copiedLong": "Categorielink gekopieerd: {n} tekens. Hij is lang omdat de hele lijst erin meereist, dus er wordt nergens iets geüpload en hij opent op x.com. Iedereen met Better Bookmarks for X kan hem openen.",
   "share.tooMany": "Link gekopieerd met de eerste {n} posts. Meer past er niet in een link.",
   "share.by": "Gedeeld door {name}",
   "share.save": "Categorie opslaan",

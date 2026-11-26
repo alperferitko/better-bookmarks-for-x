@@ -128,6 +128,7 @@
   "ui.linksCopied": "{n} ligazóns copiadas",
   "share.copy": "Compartir esta categoría",
   "share.copied": "Copiouse a ligazón da categoría. Calquera persoa con Better Bookmarks for X pode abrila.",
+  "share.copiedLong": "Copiouse a ligazón da categoría: {n} caracteres. É longa porque toda a lista viaxa dentro dela, así que non se sube nada a ningures e ábrese en x.com. Calquera persoa con Better Bookmarks for X pode abrila.",
   "share.tooMany": "Copiouse a ligazón coas primeiras {n} publicacións. Non caben máis nunha ligazón.",
   "share.by": "Compartida por {name}",
   "share.save": "Gardar categoría",

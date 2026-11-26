@@ -128,6 +128,7 @@
   "ui.linksCopied": "{n} linkkiä kopioitu",
   "share.copy": "Jaa tämä luokka",
   "share.copied": "Luokan linkki kopioitu. Kuka tahansa, jolla on Better Bookmarks for X, voi avata sen.",
+  "share.copiedLong": "Luokan linkki kopioitu: {n} merkkiä. Se on pitkä, koska koko luettelo kulkee sen mukana, joten mitään ei lähetetä minnekään ja se aukeaa x.com-sivustolla. Kuka tahansa, jolla on Better Bookmarks for X, voi avata sen.",
   "share.tooMany": "Linkki kopioitu, mukana ensimmäiset {n} julkaisua. Enempää ei mahdu linkkiin.",
   "share.by": "Jakanut {name}",
   "share.save": "Tallenna luokka",

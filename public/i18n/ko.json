@@ -128,6 +128,7 @@
   "ui.linksCopied": "링크 {n}개 복사됨",
   "share.copy": "이 카테고리 공유",
   "share.copied": "카테고리 링크를 복사했습니다. Better Bookmarks for X를 사용하는 사람은 누구나 열 수 있습니다.",
+  "share.copiedLong": "카테고리 링크를 복사했습니다: {n}자. 목록 전체가 링크 안에 담겨 있어 길지만, 어디에도 업로드되지 않고 x.com에서 열립니다. Better Bookmarks for X를 사용하는 사람은 누구나 열 수 있습니다.",
   "share.tooMany": "처음 {n}개 게시물과 함께 링크를 복사했습니다. 그 이상은 링크 하나에 담을 수 없습니다.",
   "share.by": "{name}님이 공유함",
   "share.save": "카테고리 저장",

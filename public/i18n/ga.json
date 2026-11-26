@@ -128,6 +128,7 @@
   "ui.linksCopied": "{n} nasc cóipeáilte",
   "share.copy": "Roinn an chatagóir seo",
   "share.copied": "Cóipeáladh nasc na catagóire. Is féidir le gach duine a bhfuil Better Bookmarks for X aige é a oscailt.",
+  "share.copiedLong": "Cóipeáladh nasc na catagóire: {n} carachtar. Tá sé fada mar go dtaistealaíonn an liosta ar fad laistigh de, mar sin ní uaslódáiltear tada áit ar bith agus osclaíonn sé ar x.com. Is féidir le gach duine a bhfuil Better Bookmarks for X aige é a oscailt.",
   "share.tooMany": "Cóipeáladh an nasc leis na chéad {n} postáil. Ní fhéadfaí níos mó a chur i nasc.",
   "share.by": "Roinnte ag {name}",
   "share.save": "Sábháil an chatagóir",

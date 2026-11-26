@@ -76,19 +76,55 @@ export function cleanShare(input: { name?: unknown; icon?: unknown; by?: unknown
   return out;
 }
 
-/** Packs a category into the text that goes after `#bbx=`. */
+/** The first byte of a link in the shorter form: the ids as numbers, eight bytes each, after a small JSON header. */
+const BINARY = 2;
+const MAX_ID = 2n ** 64n;
+
+/**
+ * Packs a category into the text that goes after `#bbx=`. A post's id is a
+ * 64-bit number that does not compress, so each post costs about 11 characters:
+ * that is as short as a link that carries its own list can be.
+ */
 export async function encodeShare(category: SharedCategory): Promise<string> {
   const clean = cleanShare(category);
   if (!clean) throw new Error('Nothing to share');
-  const compact = { v: 1, n: clean.name, ...(clean.icon ? { i: clean.icon } : {}), ...(clean.by ? { h: clean.by.handle, d: clean.by.name } : {}), p: clean.ids.join(',') };
-  return toBase64Url(await pump(new TextEncoder().encode(JSON.stringify(compact)), new CompressionStream('deflate-raw'), MAX_JSON));
+  const head = { n: clean.name, ...(clean.icon ? { i: clean.icon } : {}), ...(clean.by ? { h: clean.by.handle, d: clean.by.name } : {}) };
+  const numbers = clean.ids.map(BigInt);
+  let bytes: Uint8Array;
+  if (numbers.every((n) => n < MAX_ID)) {
+    const json = new TextEncoder().encode(JSON.stringify(head));
+    bytes = new Uint8Array(3 + json.length + numbers.length * 8);
+    const view = new DataView(bytes.buffer);
+    bytes[0] = BINARY;
+    view.setUint16(1, json.length);
+    bytes.set(json, 3);
+    numbers.forEach((n, i) => view.setBigUint64(3 + json.length + i * 8, n));
+  } else {
+    // An id too large for eight bytes: the older form, the ids written out.
+    bytes = new TextEncoder().encode(JSON.stringify({ v: 1, ...head, p: clean.ids.join(',') }));
+  }
+  return toBase64Url(await pump(bytes, new CompressionStream('deflate-raw'), MAX_JSON));
+}
+
+/** The shorter form back into a category; `null` when it does not add up. */
+function readBinary(bytes: Uint8Array): SharedCategory | null {
+  if (bytes.length < 3) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const size = view.getUint16(1);
+  const rest = bytes.length - 3 - size;
+  if (rest <= 0 || rest % 8 !== 0) return null;
+  const head = JSON.parse(new TextDecoder().decode(bytes.subarray(3, 3 + size))) as { n?: unknown; i?: unknown; h?: unknown; d?: unknown };
+  const ids = Array.from({ length: rest / 8 }, (_, i) => view.getBigUint64(3 + size + i * 8).toString());
+  return cleanShare({ name: head.n, icon: head.i, by: { handle: head.h, name: head.d }, ids });
 }
 
 /** Reads a link's payload. Anything unexpected gives `null`; a link is never trusted. */
 export async function decodeShare(payload: string): Promise<SharedCategory | null> {
   if (!/^[\w-]{8,}$/.test(payload) || payload.length > MAX_PAYLOAD) return null;
   try {
-    const json = new TextDecoder().decode(await pump(fromBase64Url(payload), new DecompressionStream('deflate-raw'), MAX_JSON));
+    const bytes = await pump(fromBase64Url(payload), new DecompressionStream('deflate-raw'), MAX_JSON);
+    if (bytes[0] === BINARY) return readBinary(bytes);
+    const json = new TextDecoder().decode(bytes);
     const data = JSON.parse(json) as { v?: unknown; n?: unknown; i?: unknown; h?: unknown; d?: unknown; p?: unknown };
     if (data.v !== 1 || typeof data.p !== 'string') return null;
     return cleanShare({ name: data.n, icon: data.i, by: { handle: data.h, name: data.d }, ids: data.p.split(',') });

@@ -128,6 +128,7 @@
   "ui.linksCopied": "已复制 {n} 个链接",
   "share.copy": "分享此分类",
   "share.copied": "已复制分类链接。任何安装了 Better Bookmarks for X 的人都能打开。",
+  "share.copiedLong": "已复制分类链接：{n} 个字符。链接很长，是因为整个列表都包含在其中，所以不会上传到任何地方，并且会在 x.com 打开。任何安装了 Better Bookmarks for X 的人都能打开。",
   "share.tooMany": "已复制链接，包含前 {n} 条帖子。更多帖子放不进一个链接。",
   "share.by": "由 {name} 分享",
   "share.save": "保存分类",

@@ -128,6 +128,7 @@
   "ui.linksCopied": "{n} Links kopiert",
   "share.copy": "Diese Kategorie teilen",
   "share.copied": "Kategorie-Link kopiert. Jeder mit Better Bookmarks for X kann ihn öffnen.",
+  "share.copiedLong": "Kategorie-Link kopiert: {n} Zeichen. Er ist lang, weil die ganze Liste darin mitreist, daher wird nirgendwohin etwas hochgeladen, und er öffnet sich auf x.com. Jeder mit Better Bookmarks for X kann ihn öffnen.",
   "share.tooMany": "Link mit den ersten {n} Beiträgen kopiert. Mehr passt nicht in einen Link.",
   "share.by": "Geteilt von {name}",
   "share.save": "Kategorie speichern",

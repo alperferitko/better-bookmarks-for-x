@@ -128,6 +128,7 @@
   "ui.linksCopied": "Kopirano poveznica: {n}",
   "share.copy": "Podijeli ovu kategoriju",
   "share.copied": "Poveznica kategorije je kopirana. Može ju otvoriti svatko tko ima Better Bookmarks for X.",
+  "share.copiedLong": "Poveznica kategorije je kopirana: {n} znakova. Duga je jer cijeli popis putuje u njoj, pa se ništa nigdje ne učitava i otvara se na x.com. Može ju otvoriti svatko tko ima Better Bookmarks for X.",
   "share.tooMany": "Poveznica je kopirana s prvih {n} objava. Više ih ne stane u poveznicu.",
   "share.by": "Podijeljeno od: {name}",
   "share.save": "Spremi kategoriju",

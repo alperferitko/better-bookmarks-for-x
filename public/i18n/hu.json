@@ -128,6 +128,7 @@
   "ui.linksCopied": "{n} link kimásolva",
   "share.copy": "Kategória megosztása",
   "share.copied": "A kategória linkje kimásolva. Bárki megnyithatja, akinek megvan a Better Bookmarks for X.",
+  "share.copiedLong": "A kategória linkje kimásolva: {n} karakter. Hosszú, mert a teljes lista benne utazik, így sehová nem töltődik fel semmi, és az x.com-on nyílik meg. Bárki megnyithatja, akinek megvan a Better Bookmarks for X.",
   "share.tooMany": "A link kimásolva az első {n} bejegyzéssel. Egy linkbe ennél több nem fér.",
   "share.by": "Megosztotta: {name}",
   "share.save": "Kategória mentése",

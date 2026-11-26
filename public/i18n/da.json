@@ -128,6 +128,7 @@
   "ui.linksCopied": "{n} links kopieret",
   "share.copy": "Del denne kategori",
   "share.copied": "Kategoriens link er kopieret. Alle med Better Bookmarks for X kan åbne det.",
+  "share.copiedLong": "Kategoriens link er kopieret: {n} tegn. Det er langt, fordi hele listen følger med i det, så der uploades intet nogen steder, og det åbner på x.com. Alle med Better Bookmarks for X kan åbne det.",
   "share.tooMany": "Linket er kopieret med de første {n} opslag. Flere kan der ikke være i et link.",
   "share.by": "Delt af {name}",
   "share.save": "Gem kategori",

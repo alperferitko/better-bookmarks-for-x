@@ -128,6 +128,7 @@
   "ui.linksCopied": "Đã sao chép {n} liên kết",
   "share.copy": "Chia sẻ danh mục này",
   "share.copied": "Đã sao chép liên kết danh mục. Ai có Better Bookmarks for X đều có thể mở.",
+  "share.copiedLong": "Đã sao chép liên kết danh mục: {n} ký tự. Liên kết dài vì toàn bộ danh sách nằm ngay trong đó, nên không có gì được tải lên đâu cả và nó mở trên x.com. Ai có Better Bookmarks for X đều có thể mở.",
   "share.tooMany": "Đã sao chép liên kết kèm {n} bài đăng đầu tiên. Một liên kết không chứa được nhiều hơn.",
   "share.by": "Được chia sẻ bởi {name}",
   "share.save": "Lưu danh mục",

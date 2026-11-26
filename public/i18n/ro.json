@@ -128,6 +128,7 @@
   "ui.linksCopied": "{n} linkuri copiate",
   "share.copy": "Partajează această categorie",
   "share.copied": "Linkul categoriei a fost copiat. Îl poate deschide oricine are Better Bookmarks for X.",
+  "share.copiedLong": "Linkul categoriei a fost copiat: {n} caractere. Este lung pentru că întreaga listă călătorește în interiorul lui, așa că nu se încarcă nimic nicăieri și se deschide pe x.com. Îl poate deschide oricine are Better Bookmarks for X.",
   "share.tooMany": "Linkul a fost copiat cu primele {n} postări. Mai multe nu încap într-un link.",
   "share.by": "Partajată de {name}",
   "share.save": "Salvează categoria",

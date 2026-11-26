@@ -128,6 +128,7 @@
   "ui.linksCopied": "{n} länkar kopierade",
   "share.copy": "Dela den här kategorin",
   "share.copied": "Kategorilänken har kopierats. Alla som har Better Bookmarks for X kan öppna den.",
+  "share.copiedLong": "Kategorilänken har kopierats: {n} tecken. Den är lång eftersom hela listan följer med i den, så ingenting laddas upp någonstans, och den öppnas på x.com. Alla som har Better Bookmarks for X kan öppna den.",
   "share.tooMany": "Länken har kopierats med de första {n} inläggen. Fler får inte plats i en länk.",
   "share.by": "Delad av {name}",
   "share.save": "Spara kategori",
