@@ -1,6 +1,6 @@
 # Privacy Policy — Better Bookmarks for X
 
-Last updated: 26 November 2026 · [Türkçe](PRIVACY.tr.md)
+Last updated: 26 November 2026
 
 Better Bookmarks for X is a browser extension that adds categories, pinning and
 columns to the bookmarks page of x.com. This page says, in plain words, what

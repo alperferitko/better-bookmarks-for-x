@@ -1,7 +1,7 @@
 # Better Bookmarks for X
 
 A free Chrome extension that puts your X bookmarks in order, inside x.com
-itself. No account, no server, nothing shared. [Türkçe](README.tr.md)
+itself. No account, no server, nothing shared.
 
 ## What it adds
 
@@ -33,7 +33,7 @@ page and changes nothing else.
   connect a service yourself, with your own key.
 - **Nothing is shared with anyone**, sold, or used for advertising.
 
-The details are in the [privacy policy](PRIVACY.md) ([Türkçe](PRIVACY.tr.md)).
+The details are in the [privacy policy](PRIVACY.md).
 
 ## Install
 
