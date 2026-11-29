@@ -79,14 +79,14 @@ Bağımsız bir projedir, X Corp. ile bağlantılı değildir.
 | Small promo tile | 440×280 | yes |
 | Marquee promo tile | 1400×560 | no |
 
-Suggested screenshots, from a category of posts that are fine to show (your own
-posts, or public posts of well-known brands):
+The screenshots, in this order (made from a demo account with your own posts
+and public posts of well-known brands; the files are in `store/screens`, which
+is not in git):
 
-1. The bookmarks in two columns, with the category list on the side.
-2. The small window that opens right after bookmarking a post.
-3. A shared category opened from a link.
-4. The settings window (backup, AI sorting off by default).
-5. The same view in light theme or in Turkish.
+1. Before and after: X's own bookmarks page beside the same page with the extension.
+2. The bookmarks in two columns, with the category list on the side.
+3. The small window that opens right after bookmarking a post.
+4. A shared category opened from a link.
 
 **Official URL / homepage:** https://github.com/alperferitko/better-bookmarks-for-x
 
