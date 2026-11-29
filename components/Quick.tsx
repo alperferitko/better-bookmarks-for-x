@@ -6,6 +6,11 @@ import type { Theme } from '@/lib/ui/model';
 import { unbookmarkOnX } from '@/lib/x/command';
 import { BookmarkIcon, CheckIcon, FolderIcon } from './icons';
 
+/** Scroll events closer together than this belong to one scroll. */
+const SETTLE_MS = 250;
+/** How far the page may move before the window goes away, in pixels. */
+const SCROLL_SLACK = 48;
+
 type QuickCategory = Awaited<ReturnType<BbxApi['quickState']>>['categories'][number];
 
 type Props = {
@@ -38,19 +43,35 @@ export function Quick({ tweetId, theme, categories: given, initial, onClose }: P
   const [chosen, setChosen] = useState(initial);
   const [adding, setAdding] = useState<string | null>(null);
 
-  // Goes away on a press or a scroll elsewhere, or on Escape. It never times out.
+  // Goes away on a press elsewhere, when the page is scrolled on, or on Escape.
+  // It never times out.
   useEffect(() => {
     const host = (ref.current?.getRootNode() as ShadowRoot | undefined)?.host;
     const outside = (event: Event) => {
       if (!host || !event.composedPath().includes(host)) onClose();
     };
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
+    // A scroll that was still going on when the post was bookmarked (smooth
+    // scrolling, a touchpad's momentum) only moves the starting point, and the
+    // small moves X makes to the page by itself are let through.
+    let from = window.scrollY;
+    let last = Date.now();
+    let settling = true;
+    const onScroll = (event: Event) => {
+      const target = event.target;
+      if (target !== document && target !== document.documentElement && target !== window) return;
+      const now = Date.now();
+      settling &&= now - last < SETTLE_MS;
+      last = now;
+      if (settling) from = window.scrollY;
+      else if (Math.abs(window.scrollY - from) > SCROLL_SLACK) onClose();
+    };
     document.addEventListener('pointerdown', outside, true);
-    window.addEventListener('scroll', outside, { capture: true, passive: true });
+    window.addEventListener('scroll', onScroll, { capture: true, passive: true });
     window.addEventListener('keydown', onKey, true);
     return () => {
       document.removeEventListener('pointerdown', outside, true);
-      window.removeEventListener('scroll', outside, { capture: true });
+      window.removeEventListener('scroll', onScroll, { capture: true });
       window.removeEventListener('keydown', onKey, true);
     };
   }, [onClose]);
