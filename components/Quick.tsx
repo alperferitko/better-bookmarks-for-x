@@ -7,7 +7,7 @@ import { unbookmarkOnX } from '@/lib/x/command';
 import { BookmarkIcon, CheckIcon, FolderIcon } from './icons';
 
 /** Scroll events closer together than this belong to one scroll. */
-const SETTLE_MS = 250;
+const SETTLE_MS = 400;
 /** How far the page may move before the window goes away, in pixels. */
 const SCROLL_SLACK = 48;
 
