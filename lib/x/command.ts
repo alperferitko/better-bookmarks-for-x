@@ -1,5 +1,7 @@
 import { tweetIdOf } from '../ui/model';
+import type { XOperation } from './endpoints';
 import type { InterceptorCommand, InterceptorMessage } from './interceptor';
+import { parseMutation } from './parse';
 
 const TIMEOUT_MS = 8000;
 /** How long X's new client gets to show that a press on its toggle was taken. It flips the toggle at once. */
@@ -29,23 +31,58 @@ function xToggle(tweetId: string, { action, pressed }: Toggle): HTMLElement | nu
   return null;
 }
 
-/** Presses a toggle and resolves to whether X showed it flipped, which it does once it has taken the press. */
+/** The request a toggle makes X send, as the page side reports it. It reports bookmark requests only. */
+function requestOf({ action, pressed }: Toggle): XOperation | null {
+  if (action !== 'bookmark') return null;
+  return pressed ? 'DeleteBookmark' : 'CreateBookmark';
+}
+
+/** Whether a message from the page side says X's app has just sent `operation` for this post. */
+function xSent(event: MessageEvent, operation: XOperation, tweetId: string): boolean {
+  if (event.source !== window || event.origin !== window.location.origin) return false;
+  const data = event.data as InterceptorMessage | undefined;
+  if (data?.source !== 'bbx-interceptor') return false;
+  const matches = (data.kind === 'capture' && data.operation === operation) || (data.kind === 'saving' && operation === 'CreateBookmark');
+  return matches && parseMutation(data.requestBody)?.tweetId === tweetId;
+}
+
+/**
+ * Presses a toggle and resolves to whether X took the press. X shows that by
+ * flipping the toggle, but it may instead send its request and drop the post
+ * (from its own Bookmarks list, say), so a request for this post, or the
+ * post gone from the page, counts too. Sending the request again then would
+ * do it twice, and X's answer to the second could say it failed.
+ */
 function press(button: HTMLElement, tweetId: string, toggle: Toggle): Promise<boolean> {
-  button.click();
+  const operation = requestOf(toggle);
   const flipped = () => button.getAttribute('aria-pressed') !== String(toggle.pressed) || xToggle(tweetId, { ...toggle, pressed: !toggle.pressed }) !== null;
-  if (flipped()) return Promise.resolve(true);
+  // A post drawn again with its toggle unchanged is still there: only a post with no toggle left is gone.
+  const gone = () => !button.isConnected && xToggle(tweetId, toggle) === null;
   return new Promise((resolve) => {
+    let sent = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const finish = (ok: boolean) => {
+      window.removeEventListener('message', onMessage);
       observer.disconnect();
       clearTimeout(timer);
       resolve(ok);
     };
+    const onMessage = (event: MessageEvent) => {
+      if (!operation || !xSent(event, operation, tweetId)) return;
+      sent = true;
+      finish(true);
+    };
     const observer = new MutationObserver(() => {
       if (flipped()) finish(true);
     });
+    // Listening starts before the click, since the page side may report X's request at once.
+    window.addEventListener('message', onMessage);
+    button.click();
+    if (sent) return;
+    if (flipped()) return finish(true);
     observer.observe(button, { attributes: true, attributeFilter: ['aria-pressed'] });
-    // X may also draw the post again with a new button, so the page is checked once more at the end.
-    const timer = setTimeout(() => finish(flipped()), PRESS_WAIT_MS);
+    // X may also draw the post again with a new button, or drop it, so the page is checked once more at the end.
+    timer = setTimeout(() => finish(flipped() || gone()), PRESS_WAIT_MS);
   });
 }
 

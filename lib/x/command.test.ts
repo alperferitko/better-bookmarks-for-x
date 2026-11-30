@@ -84,6 +84,59 @@ describe('on the new web client', () => {
     posted.mockRestore();
   });
 
+  it('counts the press as taken when X drops the post instead of flipping its toggle', async () => {
+    // As X may do with a post taken out of its own Bookmarks list.
+    vi.useFakeTimers();
+    const post = newArticle('222');
+    post.querySelector('[data-engagement-action="bookmark"] button')!.addEventListener('click', () => post.remove());
+    const posted = vi.spyOn(window, 'postMessage');
+    const result = unbookmarkOnX('222');
+    await vi.advanceTimersByTimeAsync(1600);
+    expect(await result).toBe(true);
+    expect(posted).not.toHaveBeenCalled();
+    posted.mockRestore();
+  });
+
+  it('still asks the page side when X draws the post again with the toggle unchanged', async () => {
+    vi.useFakeTimers();
+    const post = newArticle('222');
+    post.querySelector('[data-engagement-action="bookmark"] button')!.addEventListener('click', () => post.replaceWith(newArticle('222')));
+    const posted = vi.spyOn(window, 'postMessage');
+    const result = unbookmarkOnX('222');
+    await vi.advanceTimersByTimeAsync(1600);
+    expect(posted).toHaveBeenCalledWith(expect.objectContaining({ source: 'bbx-command', kind: 'unbookmark', tweetId: '222' }), window.location.origin);
+    await vi.advanceTimersByTimeAsync(9000);
+    await result;
+    posted.mockRestore();
+  });
+
+  /** What the page side reports when X's app sends one of its bookmark requests. */
+  const xSent = (operation: 'DeleteBookmark' | 'CreateBookmark', tweetId: string) =>
+    window.dispatchEvent(
+      new MessageEvent('message', {
+        source: window,
+        origin: window.location.origin,
+        data: { source: 'bbx-interceptor', kind: 'capture', operation, status: 200, url: '', requestBody: JSON.stringify({ variables: { tweetId } }), responseText: '{}' },
+      }),
+    );
+
+  it('counts the press as taken when X sends its own request for that post', async () => {
+    vi.useFakeTimers();
+    const post = newArticle('222');
+    post.querySelector('[data-engagement-action="bookmark"] button')!.addEventListener('click', () => {
+      xSent('DeleteBookmark', '111'); // another post's: not this press
+      xSent('CreateBookmark', '222'); // the opposite action: not this press
+      setTimeout(() => xSent('DeleteBookmark', '222'), 300);
+    });
+    const posted = vi.spyOn(window, 'postMessage');
+    const result = unbookmarkOnX('222');
+    await vi.advanceTimersByTimeAsync(400);
+    expect(await result).toBe(true);
+    await vi.advanceTimersByTimeAsync(9000);
+    expect(posted).not.toHaveBeenCalled();
+    posted.mockRestore();
+  });
+
   it('asks the page side when the toggle is already in the wanted state', async () => {
     vi.useFakeTimers();
     newArticle('222', { liked: true });
