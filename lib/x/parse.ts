@@ -88,8 +88,9 @@ function tweetText(result: Json): string {
     text = expandUrls(cut(full, source.display_text_range), newShape ? result.url_entities : source.entities?.urls);
   }
   for (const link of mediaLinks(result)) text = text.split(link).join('');
-  // The old client escapes &, < and > in post text; the new one sends it as it was written.
-  return (newShape ? text : decodeEntities(text)).trim();
+  // Both clients escape &, < and > in post text. The display range counts the
+  // escaped text, so the text is cut first and unescaped after.
+  return decodeEntities(text).trim();
 }
 
 function toMedia(raw: unknown): Media | null {
@@ -123,7 +124,6 @@ function toTweet(raw: unknown, allowQuote = true): Tweet | null {
   try {
     const result = unwrap(raw);
     if (!result) return null; // deleted, withheld or otherwise unavailable
-    const newShape = isNewShape(result);
     const legacy: Json = isObject(result.legacy) ? result.legacy : {};
     const details: Json = isObject(result.details) ? result.details : {};
     const counts: Json = isObject(result.counts) ? result.counts : legacy;
@@ -172,7 +172,7 @@ function toTweet(raw: unknown, allowQuote = true): Tweet | null {
       if (typeof translation === 'string' && translation.trim()) {
         const text = expandUrls(translation, entities?.urls);
         tweet.translation = {
-          text: (newShape ? text : decodeEntities(text)).trim(),
+          text: decodeEntities(text).trim(),
           from: typeof source_language === 'string' ? source_language : '',
           to: typeof destination_language === 'string' ? destination_language : '',
         };
@@ -190,8 +190,22 @@ function toTweet(raw: unknown, allowQuote = true): Tweet | null {
 
 // --- whole responses --------------------------------------------------------
 
-/** Keys that hold {result: <post>}: list entries, and the one post of the new client's post page (TweetResultByRestId). */
-const LISTED_KEYS = new Set(['tweet_results', 'tweet_result_by_rest_id']);
+/** The key that holds {result: <post>} for each entry of a list. */
+const LISTED_KEY = 'tweet_results';
+
+/**
+ * The new client's single post (TweetResultByRestId). Its post page
+ * (TweetDetail) sends one too, beside the entries: a slimmer copy of the
+ * opened post, without what the user did to it or its bookmark count. So it
+ * is read only when the response has no other copy of that post.
+ */
+const SPARE_KEY = 'tweet_result_by_rest_id';
+
+/** The tweets, then each spare whose post was not already among them. */
+function withSpares(tweets: Tweet[], spares: Tweet[]): Tweet[] {
+  const ids = new Set(tweets.map((t) => t.id));
+  return [...tweets, ...spares.filter((t) => !ids.has(t.id))];
+}
 
 /**
  * Every tweet listed in a timeline-shaped response, in list order. The walk is
@@ -200,6 +214,7 @@ const LISTED_KEYS = new Set(['tweet_results', 'tweet_result_by_rest_id']);
  */
 export function parseTweets(response: unknown): Tweet[] {
   const tweets: Tweet[] = [];
+  const spares: Tweet[] = [];
   const walk = (node: unknown): void => {
     if (Array.isArray(node)) {
       for (const item of node) walk(item);
@@ -207,24 +222,25 @@ export function parseTweets(response: unknown): Tweet[] {
     }
     if (!isObject(node)) return;
     for (const [key, value] of Object.entries(node)) {
-      if (LISTED_KEYS.has(key)) {
+      if (key === LISTED_KEY || key === SPARE_KEY) {
         const tweet = toTweet(isObject(value) ? value.result : null);
-        if (tweet) tweets.push(tweet);
+        if (tweet) (key === SPARE_KEY ? spares : tweets).push(tweet);
       } else {
         walk(value);
       }
     }
   };
   walk(response);
-  return tweets;
+  return withSpares(tweets, spares);
 }
 
 // quoted_tweet_results is the new client's name for quoted_status_result.
-const NESTED_KEYS = new Set([...LISTED_KEYS, 'retweeted_status_result', 'quoted_status_result', 'quoted_tweet_results']);
+const NESTED_KEYS = new Set([LISTED_KEY, 'retweeted_status_result', 'quoted_status_result', 'quoted_tweet_results']);
 
 /** Like parseTweets, plus the originals behind retweets and the tweets being quoted. */
 export function parseTweetsDeep(response: unknown): Tweet[] {
   const tweets: Tweet[] = [];
+  const spares: Tweet[] = [];
   const walk = (node: unknown): void => {
     if (Array.isArray(node)) {
       for (const item of node) walk(item);
@@ -232,15 +248,15 @@ export function parseTweetsDeep(response: unknown): Tweet[] {
     }
     if (!isObject(node)) return;
     for (const [key, value] of Object.entries(node)) {
-      if (NESTED_KEYS.has(key) && isObject(value)) {
+      if ((NESTED_KEYS.has(key) || key === SPARE_KEY) && isObject(value)) {
         const tweet = toTweet(value.result, false);
-        if (tweet) tweets.push(tweet);
+        if (tweet) (key === SPARE_KEY ? spares : tweets).push(tweet);
       }
       walk(value);
     }
   };
   walk(response);
-  return tweets;
+  return withSpares(tweets, spares);
 }
 
 /** Finds one tweet by id anywhere in a response, including inside a retweet or quote. */
@@ -282,13 +298,19 @@ export function parseThread(response: unknown, rootId: string): Tweet[] {
 
 /**
  * Which post a post page (TweetDetail) is about, read from the response
- * itself, for when the request's address does not say. The posts above it
- * in a reply chain and the post itself are `tweet-<id>` entries; replies come
- * after it as `conversationthread-…` modules. So it is the last `tweet-` entry.
+ * itself, for when the request's address does not say. The new client names
+ * it outright in tweet_result_by_rest_id. Otherwise: the posts above it in a
+ * reply chain and the post itself are `tweet-<id>` entries, and replies come
+ * after it as `conversationthread-…` modules, so it is the last `tweet-`
+ * entry. That guess is wrong for a page of only the posts above it, which is
+ * why X's own answer is preferred.
  */
 export function focalTweetIdOf(response: unknown): string | null {
-  const instructions = (response as Json | null)?.data?.threaded_conversation_with_injections_v2?.instructions;
+  const data = (response as Json | null)?.data;
+  const instructions = data?.threaded_conversation_with_injections_v2?.instructions;
   if (!Array.isArray(instructions)) return null;
+  const named = data.tweet_result_by_rest_id?.rest_id ?? data.tweet_result_by_rest_id?.result?.rest_id;
+  if (typeof named === 'string' && /^\d+$/.test(named)) return named;
   let focal: string | null = null;
   for (const instruction of instructions) {
     for (const entry of Array.isArray(instruction?.entries) ? instruction.entries : []) {

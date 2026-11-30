@@ -117,13 +117,19 @@ describe('parseTweets on the new client', () => {
     expect(tweets[1]!.sensitive).toBeUndefined();
   });
 
-  it('leaves the text as X sends it: the new client does not escape HTML', () => {
+  it('unescapes &, < and > in the text, as the old client did', () => {
     const doc = clone(bookmarks);
     const raw = result(doc, 2);
-    raw.details.full_text = 'a &amp; b & <c>';
-    raw.details.display_text_range = [0, 15];
+    raw.details.full_text = 'a &amp; b &amp; &lt;c&gt;';
+    raw.details.display_text_range = [0, 25];
     raw.url_entities = [];
-    expect(parseTweets(doc)[2]!.text).toBe('a &amp; b & <c>');
+    expect(parseTweets(doc)[2]!.text).toBe('a & b & <c>');
+  });
+
+  it('unescapes a translation too', () => {
+    const doc = clone(bookmarks);
+    result(doc, 2).grok_translated_post_with_availability = { is_available: true, data: { translation: 'x &amp; y', source_language: 'ja', destination_language: 'en' } };
+    expect(parseTweets(doc)[2]!.translation!.text).toBe('x & y');
   });
 
   it('counts emoji as single characters when cutting the text', () => {
@@ -159,10 +165,56 @@ describe('the new client’s other responses', () => {
     expect(ids.length).toBeGreaterThan(1);
   });
 
+  it('cuts an escaped text where X says, and then unescapes it', () => {
+    // A real reply: X's display range counts the escaped text (&amp; is five characters).
+    const reply = parseTweets(detail).find((t) => t.text.includes('&'))!;
+    expect(reply.text).toContain(' & ');
+    expect(reply.text).not.toContain('&amp;');
+    expect(reply.text.startsWith('@')).toBe(false); // the leading @mention is cut off
+    expect(reply.text.endsWith('xxxxx xxx')).toBe(true); // nothing past the range is lost
+  });
+
+  it('reads the opened post once, from its entry, and not again from the slimmer copy X adds', () => {
+    const own = detail.data.tweet_result_by_rest_id.result as any;
+    expect(own.perspective).toBeUndefined();
+    expect(own.counts.bookmark_count).toBeUndefined();
+    for (const tweets of [parseTweets(detail), parseTweetsDeep(detail)]) {
+      const copies = tweets.filter((t) => t.id === '9000000000000000001');
+      expect(copies).toHaveLength(1);
+      expect(copies[0]!.stats!.bookmarks).toBeGreaterThan(0);
+    }
+  });
+
+  it('still reads that copy when it is the only one in the response', () => {
+    const doc = clone(detail) as any;
+    doc.data.threaded_conversation_with_injections_v2.instructions[1].entries.shift(); // drop the opened post's entry
+    const ids = parseTweetsDeep(doc).map((t) => t.id);
+    expect(ids.filter((id) => id === '9000000000000000001')).toHaveLength(1);
+    expect(parseTweets(doc).map((t) => t.id)).toContain('9000000000000000001');
+  });
+
   it('finds which post a post page is about', () => {
     expect(focalTweetIdOf(detail)).toBe('9000000000000000001');
     expect(focalTweetIdOf(bookmarks)).toBeNull();
     expect(focalTweetIdOf(null)).toBeNull();
+  });
+
+  it('takes the post page’s own post from the response, even when only posts above it are listed', () => {
+    // X loading the earlier posts of a long reply chain: ancestors only, then the post X was asked about.
+    const doc = clone(detail) as any;
+    const thread = doc.data.threaded_conversation_with_injections_v2.instructions[1];
+    const ancestor = clone(thread.entries[0]);
+    ancestor.entry_id = 'tweet-9000000000000000777';
+    ancestor.content.content.tweet_results.result.rest_id = '9000000000000000777';
+    thread.entries = [ancestor];
+    expect(focalTweetIdOf(doc)).toBe('9000000000000000001');
+    doc.data.tweet_result_by_rest_id = { result: { rest_id: '9000000000000000001' } };
+    expect(focalTweetIdOf(doc)).toBe('9000000000000000001');
+    // Without it, the last `tweet-` entry is still the best guess (the old client never sends it).
+    delete doc.data.tweet_result_by_rest_id;
+    expect(focalTweetIdOf(doc)).toBe('9000000000000000777');
+    doc.data.tweet_result_by_rest_id = { rest_id: 'not-an-id' };
+    expect(focalTweetIdOf(doc)).toBe('9000000000000000777');
   });
 
   it('returns the author’s own follow-ups as the thread', () => {

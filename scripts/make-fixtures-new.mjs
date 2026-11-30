@@ -79,11 +79,17 @@ if (pages.TweetResultByRestId) {
   write('tweet-result', anonymise({ data: { tweet_result_by_rest_id: { rest_id: r.rest_id, result: pruneResult(r.result) } } }));
 }
 if (pages.TweetDetail) {
-  // The post itself, its first few replies and the cursor.
+  // The post itself, its first few replies, any reply whose text X sent
+  // HTML-escaped (&amp; and the like), and the cursor.
   let replies = 0;
-  const keep = (entry) => !entry.entry_id.startsWith('conversationthread-') || replies++ < 4;
-  const instructions = pages.TweetDetail.data.threaded_conversation_with_injections_v2.instructions;
-  write('tweet-detail', anonymise({ data: { threaded_conversation_with_injections_v2: { instructions: pruneInstructions(instructions, keep) } } }));
+  const escaped = (entry) => /&(?:amp|lt|gt);/.test(JSON.stringify(entry));
+  const keep = (entry) => !entry.entry_id.startsWith('conversationthread-') || replies++ < 4 || escaped(entry);
+  const { threaded_conversation_with_injections_v2: thread, tweet_result_by_rest_id: own } = pages.TweetDetail.data;
+  const data = { threaded_conversation_with_injections_v2: { instructions: pruneInstructions(thread.instructions, keep) } };
+  // The new client also sends its own, slimmer copy of the opened post (no
+  // perspective, no bookmark count) after the entries.
+  if (own?.result) data.tweet_result_by_rest_id = { rest_id: own.rest_id, result: pruneResult(own.result) };
+  write('tweet-detail', anonymise({ data }));
 }
 
 // The server-rendered page: rebuilt in the same streamed form (TanStack Start

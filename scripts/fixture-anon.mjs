@@ -95,11 +95,16 @@ function fakeTwimg(url) {
   return `${u.protocol}//${u.host}${segments.join('/')}`;
 }
 
-/** Same length, same whitespace, punctuation, emoji and t.co links; letters and digits replaced. */
+/**
+ * Same length, same whitespace, punctuation, emoji and t.co links; letters and
+ * digits replaced. The HTML escapes X puts in post text (&amp; &lt; &gt;) are
+ * kept as they are, so the parser's unescaping is tested on real shapes.
+ */
 function fakeText(text) {
-  const parts = text.split(/(https:\/\/t\.co\/\w+)/);
+  const parts = text.split(/(https:\/\/t\.co\/\w+|&(?:amp|lt|gt);)/);
+  const fake = (part) => (part.startsWith('&') ? part : fakeTco(part));
   return parts
-    .map((part, i) => (i % 2 === 1 ? fakeTco(part) : part.replace(/[\p{L}\p{M}]/gu, (ch) => (ch.length === 1 ? 'x' : 'x'.repeat(ch.length))).replace(/\p{N}/gu, '0')))
+    .map((part, i) => (i % 2 === 1 ? fake(part) : part.replace(/[\p{L}\p{M}]/gu, (ch) => (ch.length === 1 ? 'x' : 'x'.repeat(ch.length))).replace(/\p{N}/gu, '0')))
     .join('');
 }
 

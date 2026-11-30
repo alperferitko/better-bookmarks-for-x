@@ -203,6 +203,18 @@ describe('the new web client', () => {
     expect(sent.at(-1)).toEqual({ kind: 'deleted', tweetId: id });
   });
 
+  it('keeps the full copy of a post page’s post when it is bookmarked there', () => {
+    // TweetDetail lists the post, then adds a slimmer copy without the bookmark count or what the user did.
+    const doc = JSON.parse(JSON.stringify(newDetail));
+    const root = doc.data.threaded_conversation_with_injections_v2.instructions[1].entries[0].content.content.tweet_results.result;
+    root.perspective = { bookmarked: false, favorited: true, retweeted: true };
+    const { bridge, of, runIdle } = setup();
+    bridge.handle(capture('Timeline', { url: api('TweetDetail'), responseText: JSON.stringify(doc) }));
+    runIdle();
+    bridge.handle(capture('CreateBookmark', { url: api('BookmarkAdd'), requestBody: newMutation(root.rest_id), responseText: '{"data":{"tweet_bookmark_put":"Done"}}' }));
+    expect(of('created')[0]!.tweet?.stats).toMatchObject({ bookmarks: root.counts.bookmark_count, liked: true, reposted: true });
+  });
+
   it('ignores a bookmark request X answered with an error', () => {
     const { bridge, sent } = setup();
     const refused = '{"errors":[{"message":"Authorization: Denied by access control"}]}';
