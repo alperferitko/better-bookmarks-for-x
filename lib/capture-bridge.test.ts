@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { createBridge } from './capture-bridge';
+import { createBridge, mutationAccepted } from './capture-bridge';
 import type { CaptureEvent } from './types';
 import type { XOperation } from './x/endpoints';
 import bookmarks from './x/fixtures/bookmarks.json';
 import foldersSlice from './x/fixtures/folders-slice.json';
 import home from './x/fixtures/home-timeline.json';
+import newBookmarks from './x/fixtures/new/bookmarks.json';
+import newDetail from './x/fixtures/new/tweet-detail.json';
+import newSingle from './x/fixtures/new/tweet-result.json';
 import type { InterceptorMessage } from './x/interceptor';
 
 const gql = (name: string, variables?: object) =>
@@ -175,6 +178,61 @@ describe('threads', () => {
     bridge.handle(capture('Timeline', { url: gql('TweetDetail', { focalTweetId: '9000000000000000001' }), responseText: JSON.stringify(bookmarks) }));
     runIdle();
     expect(sent).toEqual([]);
+  });
+});
+
+describe('the new web client', () => {
+  const api = (name: string, variables?: object) =>
+    `https://api.x.com/graphql/q/${name}` + (variables ? `?variables=${encodeURIComponent(JSON.stringify(variables))}` : '');
+  const newMutation = (tweetId: string) => JSON.stringify({ queryId: 'q', variables: { tweetId } });
+
+  it('forwards the tweets of the new bookmark list', () => {
+    const { bridge, of } = setup();
+    bridge.handle(capture('Bookmarks', { url: api('BookmarkTimeline', { count: 20, cursor: null }), responseText: JSON.stringify(newBookmarks) }));
+    expect(of('bookmarks')[0]!.tweets).toHaveLength(20);
+    expect(of('health')).toEqual([{ kind: 'health', operation: 'Bookmarks', ok: true, status: 200 }]);
+  });
+
+  it('turns BookmarkAdd and BookmarkDelete into created and deleted', () => {
+    const { bridge, of, sent } = setup();
+    bridge.handle(capture('Timeline', { url: api('TweetResultByRestId'), responseText: JSON.stringify(newSingle) }));
+    const id = newSingle.data.tweet_result_by_rest_id.rest_id;
+    bridge.handle(capture('CreateBookmark', { url: api('BookmarkAdd'), requestBody: newMutation(id), responseText: '{"data":{"tweet_bookmark_put":"Done"}}' }));
+    expect(of('created')[0]!.tweet?.id).toBe(id);
+    bridge.handle(capture('DeleteBookmark', { url: api('BookmarkDelete'), requestBody: newMutation(id), responseText: '{"data":{"tweet_bookmark_delete":"Done"}}' }));
+    expect(sent.at(-1)).toEqual({ kind: 'deleted', tweetId: id });
+  });
+
+  it('ignores a bookmark request X answered with an error', () => {
+    const { bridge, sent } = setup();
+    const refused = '{"errors":[{"message":"Authorization: Denied by access control"}]}';
+    bridge.handle(capture('CreateBookmark', { url: api('BookmarkAdd'), requestBody: newMutation('42'), responseText: refused }));
+    bridge.handle(capture('DeleteBookmark', { url: api('BookmarkDelete'), requestBody: newMutation('42'), responseText: refused }));
+    expect(sent).toEqual([]);
+  });
+
+  it('finds the opened post of a post page in the response when the address does not name it', () => {
+    const doc = JSON.parse(JSON.stringify(newDetail));
+    const all = doc.data.threaded_conversation_with_injections_v2.instructions[1].entries;
+    const root = all[0].content.content.tweet_results.result;
+    const reply = all[1].content.items[0].item.content.tweet_results.result;
+    reply.core = JSON.parse(JSON.stringify(root.core));
+    const { bridge, of, runIdle } = setup();
+
+    bridge.handle(capture('Timeline', { url: api('TweetDetail', { postId: root.rest_id }), responseText: JSON.stringify(doc) }));
+    runIdle();
+
+    expect(of('thread')).toEqual([{ kind: 'thread', tweetId: root.rest_id, thread: [expect.objectContaining({ id: reply.rest_id })] }]);
+  });
+});
+
+describe('mutationAccepted', () => {
+  it('is true only for a 200 that is not an error', () => {
+    expect(mutationAccepted({ status: 200, responseText: '{"data":{"tweet_bookmark_put":"Done"}}' })).toBe(true);
+    expect(mutationAccepted({ status: 200, responseText: '{}' })).toBe(true);
+    expect(mutationAccepted({ status: 200, responseText: '{"errors":[{"message":"no"}]}' })).toBe(false);
+    expect(mutationAccepted({ status: 200, responseText: '{"data":{"tweet_bookmark_put":"Done"},"errors":[{"message":"minor"}]}' })).toBe(true);
+    expect(mutationAccepted({ status: 403, responseText: '{}' })).toBe(false);
   });
 });
 

@@ -1,6 +1,6 @@
 import type { CaptureEvent, Tweet } from './types';
 import type { InterceptorMessage } from './x/interceptor';
-import { findTweet, folderIdFromUrl, parseFolders, parseMutation, parseThread, parseTweets, parseTweetsDeep, safeJson } from './x/parse';
+import { findTweet, focalTweetIdOf, folderIdFromUrl, parseFolders, parseMutation, parseThread, parseTweets, parseTweetsDeep, safeJson } from './x/parse';
 
 const SEEN_LIMIT = 300;
 
@@ -50,7 +50,8 @@ export function createBridge({ send, idle }: Options) {
       const json = safeJson(text);
       remember(parseTweetsDeep(json));
       if (!url.includes('/TweetDetail')) return;
-      const focalId = focalTweetId(url);
+      // The old client names the opened post in the address; the new one may not, but its response still shows it.
+      const focalId = focalTweetId(url) ?? focalTweetIdOf(json);
       if (!focalId) return;
       const thread = parseThread(json, focalId);
       if (thread.length > 0) send({ kind: 'thread', tweetId: focalId, thread });
@@ -91,14 +92,14 @@ export function createBridge({ send, idle }: Options) {
         }
         case 'CreateBookmark':
         case 'BookmarkToFolder': {
-          const target = message.status === 200 ? parseMutation(message.requestBody) : null;
+          const target = mutationAccepted(message) ? parseMutation(message.requestBody) : null;
           if (!target) return;
           const tweet = lookup(target.tweetId);
           send({ kind: 'created', tweetId: target.tweetId, tweet, ...(target.folderId ? { folderId: target.folderId } : {}) });
           return;
         }
         case 'DeleteBookmark': {
-          const target = message.status === 200 ? parseMutation(message.requestBody) : null;
+          const target = mutationAccepted(message) ? parseMutation(message.requestBody) : null;
           if (target) send({ kind: 'deleted', tweetId: target.tweetId });
           return;
         }
@@ -107,10 +108,23 @@ export function createBridge({ send, idle }: Options) {
   };
 }
 
+/**
+ * Whether X did what a bookmark request asked. Besides a failed status, X can
+ * answer 200 with only an error in the body (for example when it refuses).
+ */
+export function mutationAccepted(message: { status: number; responseText: string }): boolean {
+  if (message.status !== 200) return false;
+  const body = safeJson(message.responseText) as { data?: unknown; errors?: unknown } | null;
+  const failed = Array.isArray(body?.errors) && body.errors.length > 0;
+  const done = typeof body?.data === 'object' && body.data !== null && Object.values(body.data).some((value) => value != null);
+  return !failed || done;
+}
+
 function focalTweetId(url: string): string | null {
   try {
     const variables = new URL(url, 'https://x.com').searchParams.get('variables');
-    const id = variables ? (safeJson(variables) as { focalTweetId?: unknown } | null)?.focalTweetId : null;
+    const parsed = variables ? (safeJson(variables) as { focalTweetId?: unknown; focal_tweet_id?: unknown } | null) : null;
+    const id = parsed?.focalTweetId ?? parsed?.focal_tweet_id;
     return typeof id === 'string' ? id : null;
   } catch {
     return null;
