@@ -145,6 +145,50 @@ describe('installInterceptor', () => {
     expect(() => FakeXHR.last.finish(200, '{}')).not.toThrow();
   });
 
+  it('reports the new client’s bookmark list and bookmark requests, sent through fetch to api.x.com', async () => {
+    const posted: InterceptorMessage[] = [];
+    const { win } = fakeWindow(async () => new Response('{"data":{"tweet_bookmark_put":"Done"}}', { status: 200 }));
+    installInterceptor(win as never, (m) => posted.push(m));
+
+    const list = 'https://api.x.com/graphql/1hf8/BookmarkTimeline?variables=%7B%22count%22%3A20%7D';
+    await win.fetch(list, { method: 'GET', headers: { authorization: 'Bearer app' } });
+    await flush();
+    const body = '{"queryId":"q","variables":{"tweetId":"7"}}';
+    await win.fetch('https://api.x.com/graphql/q/BookmarkAdd', { method: 'POST', body });
+    await flush();
+
+    expect(posted[0]).toMatchObject({ kind: 'capture', operation: 'Bookmarks', url: list });
+    expect(posted[1]).toEqual({ source: 'bbx-interceptor', kind: 'saving', requestBody: body });
+    expect(posted[2]).toMatchObject({ kind: 'capture', operation: 'CreateBookmark', requestBody: body, status: 200 });
+  });
+
+  it('reports who is signed in, from the new client’s __INITIAL_DATA__, once and when asked', () => {
+    const posted: InterceptorMessage[] = [];
+    const { win, listeners } = fakeWindow(async () => new Response(''));
+    installInterceptor(win as never, (m) => posted.push(m));
+    const fire = (type: string, event?: unknown) => (listeners[type] ?? []).forEach((cb) => (cb as (e?: unknown) => void)(event));
+
+    fire('DOMContentLoaded');
+    expect(posted).toEqual([]); // the old client has no such data
+    (win as any).__INITIAL_DATA__ = { viewerId: '9000000000000000999', viewerScreenName: 'someone_1' };
+    fire('DOMContentLoaded');
+    fire('load');
+    const viewer = { source: 'bbx-interceptor', kind: 'viewer', id: '9000000000000000999', handle: 'someone_1' };
+    expect(posted).toEqual([viewer]);
+
+    fire('message', { source: win, data: { source: 'bbx-command', kind: 'viewer' } });
+    expect(posted).toEqual([viewer, viewer]);
+  });
+
+  it('ignores a malformed viewer', () => {
+    const posted: InterceptorMessage[] = [];
+    const { win, listeners } = fakeWindow(async () => new Response(''));
+    installInterceptor(win as never, (m) => posted.push(m));
+    (win as any).__INITIAL_DATA__ = { viewerId: '12"; x', viewerScreenName: '<b>' };
+    for (const cb of listeners['DOMContentLoaded'] ?? []) cb();
+    expect(posted).toEqual([]);
+  });
+
   it('reports route changes made through the history API', () => {
     const posted: InterceptorMessage[] = [];
     const { win, listeners } = fakeWindow(async () => new Response(''));
