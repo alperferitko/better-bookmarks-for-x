@@ -4,8 +4,9 @@ import type { Media, Tweet, XFolder } from '../types';
 /**
  * Turns X's internal responses into the extension's own plain shapes. Everything that
  * knows what X's JSON looks like lives in this folder; when X changes its
- * format, this is the file to fix (and scripts/make-fixtures.mjs to re-record
- * the fixtures its tests run on).
+ * format, this is the file to fix (and scripts/make-fixtures.mjs, or
+ * scripts/make-fixtures-new.mjs for the new web client, to re-record the
+ * fixtures its tests run on).
  *
  * Nothing here throws on unexpected input: a tweet that cannot be read is
  * skipped and the rest of the response is still used.

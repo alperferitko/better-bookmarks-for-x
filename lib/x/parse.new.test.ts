@@ -166,7 +166,7 @@ describe('the new client’s other responses', () => {
   });
 
   it('returns the author’s own follow-ups as the thread', () => {
-    const doc = clone(detail);
+    const doc = clone(detail) as any;
     const all = doc.data.threaded_conversation_with_injections_v2.instructions[1].entries;
     const root = all[0].content.content.tweet_results.result;
     const reply = all[1].content.items[0].item.content.tweet_results.result;
