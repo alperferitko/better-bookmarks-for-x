@@ -2,7 +2,7 @@ import { isAccountId, withAccount } from '@/lib/account';
 import { createTagger } from '@/lib/ai/tagger';
 import { api } from '@/lib/api';
 import { handleCapture } from '@/lib/capture';
-import { BOOKMARKS_URL, findXTab } from '@/lib/open-bookmarks';
+import { BOOKMARKS_URL, findXTab, isOnBookmarks } from '@/lib/open-bookmarks';
 import { subscribe } from '@/lib/repo';
 import { CAPTURE_TYPE, CHANGED_TYPE, createRpcHandler, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isTrustedSender, TAG_TYPE } from '@/lib/rpc';
 import type { CaptureEvent } from '@/lib/types';
@@ -36,7 +36,8 @@ export default defineBackground(() => {
       return;
     }
     const tab = tabs.find((t) => t.id === id);
-    const onBookmarks = tab?.url ? new URL(tab.url).pathname.startsWith('/i/bookmarks') : false;
+    // A tab already on the new client's History page is left there, not sent through the old address again.
+    const onBookmarks = isOnBookmarks(tab?.url);
     await browser.tabs.update(id, onBookmarks ? { active: true } : { active: true, url: BOOKMARKS_URL });
     if (tab?.windowId !== undefined) await browser.windows.update(tab.windowId, { focused: true });
   });
