@@ -3,7 +3,7 @@ import { Quick } from '@/components/Quick';
 import { styles } from '@/components/styles';
 import { call } from '@/lib/client';
 import { loadLocale } from '@/lib/locale';
-import { themeFromBackground } from '@/lib/ui/model';
+import { pageTheme } from '@/lib/ui/page';
 
 const HOST_ID = 'bbx-quick';
 /** The window's width (see .quick in the styles) and its distance from the button and the edges. */
@@ -69,7 +69,7 @@ export default defineContentScript({
           render(
             <Quick
               tweetId={tweetId}
-              theme={themeFromBackground(getComputedStyle(document.body).backgroundColor)}
+              theme={pageTheme()}
               categories={state.categories}
               initial={state.categoryIds}
               onClose={() => mine === turn && close()}
