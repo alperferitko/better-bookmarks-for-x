@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { bookmarkButtonToAdd, isNewClient, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, postsIn, sidebarOf, viewerFrom } from './page';
+import { describe, expect, it, vi } from 'vitest';
+import { askForViewer, bookmarkButtonToAdd, isNewClient, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, postsIn, sidebarOf, viewerFrom } from './page';
 import { bookmarksTabSelected, tweetIdOf } from './model';
 
 /** X's new client: an anonymised copy of a real /i/history page (see scripts/make-dom-fixture.mjs). */
@@ -115,6 +115,12 @@ describe('ownerOf', () => {
 });
 
 describe('viewerFrom', () => {
+  it('reads the message exactly as the page side sends it', () => {
+    // The shape lib/x/interceptor.ts posts: { source, kind: 'viewer', id, handle }.
+    expect(viewerFrom({ source: 'bbx-interceptor', kind: 'viewer', id: '123', handle: 'user_1' })).toBe('user_1');
+    expect(viewerFrom({ source: 'bbx-interceptor', kind: 'viewer', id: '123', handle: null })).toBeNull();
+    expect(viewerFrom({ source: 'bbx-interceptor', kind: 'viewer', id: null, handle: null })).toBeNull();
+  });
   it('takes the signed-in handle from the page side’s message', () => {
     expect(viewerFrom({ source: 'bbx-interceptor', kind: 'viewer', screenName: 'user_1' })).toBe('user_1');
     expect(viewerFrom({ source: 'bbx-interceptor', kind: 'viewer', viewerScreenName: 'user_1' })).toBe('user_1');
@@ -124,6 +130,15 @@ describe('viewerFrom', () => {
     expect(viewerFrom({ source: 'other', kind: 'viewer', screenName: 'user_1' })).toBeNull();
     expect(viewerFrom({ source: 'bbx-interceptor', kind: 'viewer', screenName: 'not a handle!' })).toBeNull();
     expect(viewerFrom(null)).toBeNull();
+  });
+});
+
+describe('askForViewer', () => {
+  it('asks the page side, in this window only, to say who is signed in', () => {
+    const post = vi.spyOn(window, 'postMessage').mockImplementation(() => {});
+    askForViewer(window);
+    expect(post).toHaveBeenCalledWith({ source: 'bbx-command', kind: 'viewer' }, window.location.origin);
+    post.mockRestore();
   });
 });
 

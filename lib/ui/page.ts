@@ -125,13 +125,27 @@ export function ownerOf(doc: Document = document, viewer?: string | null): Owner
   return { handle, name: name || handle };
 }
 
-/** The signed-in handle, from the page side's message (it alone can read window.__INITIAL_DATA__). */
+/**
+ * The signed-in handle, from the page side's message (it alone can read
+ * window.__INITIAL_DATA__). The page side sends `{ kind: 'viewer', id, handle }`
+ * (see lib/x/interceptor.ts); `screenName` and `viewerScreenName`, X's own
+ * names for it, are read too in case a message passes them on unchanged.
+ */
 export function viewerFrom(data: unknown): string | null {
   if (typeof data !== 'object' || data === null) return null;
-  const message = data as { source?: unknown; kind?: unknown; screenName?: unknown; viewerScreenName?: unknown };
+  const message = data as { source?: unknown; kind?: unknown; handle?: unknown; screenName?: unknown; viewerScreenName?: unknown };
   if (message.source !== 'bbx-interceptor' || message.kind !== 'viewer') return null;
-  const handle = message.screenName ?? message.viewerScreenName;
+  const handle = message.handle ?? message.screenName ?? message.viewerScreenName;
   return typeof handle === 'string' && HANDLE.test(handle) ? handle : null;
+}
+
+/**
+ * Asks the page side to say again who is signed in, for a script that started
+ * after its first 'viewer' message. The same shape as the page side's
+ * ViewerRequest; a page side that does not know it simply ignores it.
+ */
+export function askForViewer(win: Window = window): void {
+  win.postMessage({ source: 'bbx-command', kind: 'viewer' }, win.location.origin);
 }
 
 /**

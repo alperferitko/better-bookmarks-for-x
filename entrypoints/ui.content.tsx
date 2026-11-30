@@ -6,7 +6,7 @@ import { currentAccount } from '@/lib/client';
 import { loadLocale } from '@/lib/locale';
 import { isBookmarksPath } from '@/lib/rpc';
 import { bookmarksTabSelected, inAppRoute, isPostPath, nextHistoryState } from '@/lib/ui/model';
-import { isNewClient, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, sidebarOf, viewerFrom } from '@/lib/ui/page';
+import { askForViewer, isNewClient, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, sidebarOf, viewerFrom } from '@/lib/ui/page';
 import { createImport, type ImportOutcome } from '@/lib/x/import';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
 
@@ -386,6 +386,9 @@ export default defineContentScript({
       path = data.path;
       sync();
     });
+    // The page side tells who is signed in once, possibly before this script
+    // (or the bridge) was listening; ask it again.
+    if (isNewClient() && !shared.__bbxViewer) askForViewer();
 
     // Switching tabs on the History page does not always change the address,
     // so a click there is a reason to look again once X has updated the tabs.
