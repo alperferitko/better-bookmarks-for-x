@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { askForViewer, bookmarkButtonToAdd, isNewClient, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, postsIn, sidebarOf, viewerFrom } from './page';
+import { afterHydration, askForViewer, bookmarkButtonToAdd, isNewClient, keepConnected, viewParent, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, postsIn, sidebarOf, viewerFrom } from './page';
 import { bookmarksTabSelected, tweetIdOf } from './model';
 
 /** X's new client: an anonymised copy of a real /i/history page (see scripts/make-dom-fixture.mjs). */
@@ -212,5 +212,83 @@ describe('pageTheme', () => {
     const doc = newPage();
     doc.documentElement.style.backgroundColor = 'rgb(21, 32, 43)';
     expect(pageTheme(doc)).toBe('dim');
+  });
+});
+
+describe('viewParent', () => {
+  it('puts the view inside the old client’s <main>, under X’s dialogs', () => {
+    const doc = oldPage();
+    expect(viewParent(listColumn(doc)!, doc)).toBe(doc.querySelector('main'));
+  });
+  it('puts the view straight under <body> on the new client, where React’s hydration leaves foreign nodes alone', () => {
+    const doc = newPage();
+    expect(viewParent(listColumn(doc)!, doc)).toBe(doc.body);
+  });
+});
+
+describe('afterHydration', () => {
+  /** A window whose page is still loading, with its 'load' and frames under the test's control. */
+  const loadingWindow = () => {
+    const listeners: (() => void)[] = [];
+    const frames: (() => void)[] = [];
+    const win = {
+      document: { readyState: 'loading' },
+      addEventListener: (type: string, listener: () => void) => type === 'load' && listeners.push(listener),
+      requestAnimationFrame: (callback: () => void) => frames.push(callback),
+    };
+    return { win: win as unknown as Window, load: () => listeners.forEach((l) => l()), frame: () => frames.splice(0).forEach((f) => f()) };
+  };
+  it('waits for the page’s load and one frame after it', async () => {
+    const { win, load, frame } = loadingWindow();
+    let done = false;
+    void afterHydration(win).then(() => (done = true));
+    await Promise.resolve();
+    frame();
+    await Promise.resolve();
+    expect(done).toBe(false);
+    load();
+    await Promise.resolve();
+    expect(done).toBe(false);
+    frame();
+    await Promise.resolve();
+    expect(done).toBe(true);
+  });
+  it('only waits a frame when the page has already loaded', async () => {
+    const { win, frame } = loadingWindow();
+    (win.document as { readyState: string }).readyState = 'complete';
+    let done = false;
+    void afterHydration(win).then(() => (done = true));
+    frame();
+    await Promise.resolve();
+    expect(done).toBe(true);
+  });
+});
+
+describe('keepConnected', () => {
+  it('reports an element taken out of the page, and stays quiet while it is in', async () => {
+    const doc = newPage();
+    const el = doc.createElement('div');
+    doc.body.append(el);
+    const lost = vi.fn();
+    const stop = keepConnected(() => el, lost, doc);
+    doc.body.append(doc.createElement('span'));
+    await Promise.resolve();
+    expect(lost).not.toHaveBeenCalled();
+    el.remove();
+    await vi.waitFor(() => expect(lost).toHaveBeenCalledTimes(1));
+    stop();
+    doc.body.append(el);
+    el.remove();
+    await Promise.resolve();
+    expect(lost).toHaveBeenCalledTimes(1);
+  });
+  it('reports nothing when there is no element', async () => {
+    const doc = newPage();
+    const lost = vi.fn();
+    const stop = keepConnected(() => null, lost, doc);
+    doc.querySelector('main')!.remove();
+    await Promise.resolve();
+    expect(lost).not.toHaveBeenCalled();
+    stop();
   });
 });

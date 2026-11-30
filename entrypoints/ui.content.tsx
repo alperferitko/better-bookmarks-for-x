@@ -6,7 +6,7 @@ import { currentAccount } from '@/lib/client';
 import { loadLocale } from '@/lib/locale';
 import { isBookmarksPath } from '@/lib/rpc';
 import { bookmarksTabSelected, inAppRoute, isPostPath, nextHistoryState } from '@/lib/ui/model';
-import { askForViewer, isNewClient, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, sidebarOf, viewerFrom } from '@/lib/ui/page';
+import { askForViewer, isNewClient, keepConnected, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, sidebarOf, viewerFrom, viewParent } from '@/lib/ui/page';
 import { createImport, type ImportOutcome } from '@/lib/x/import';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
 
@@ -46,6 +46,8 @@ export default defineContentScript({
     /** How far the view was scrolled, so it comes back there after X has redrawn the page under it. */
     let scrolled = 0;
     let waiting: MutationObserver | null = null;
+    /** Stops watching for X taking the view's host out of the page. */
+    let unguard: (() => void) | null = null;
     let resize: ResizeObserver | null = null;
     /** The bookmarks page the user left to see a post, a quote or X's composer, while they are away. */
     let openedFrom: string | null = null;
@@ -219,6 +221,8 @@ export default defineContentScript({
       waiting = null;
       resize?.disconnect();
       resize = null;
+      unguard?.();
+      unguard = null;
       native.stop();
       importer.stop();
       lockPageScroll(false);
@@ -252,8 +256,8 @@ export default defineContentScript({
     };
 
     const mount = (column: Element) => {
-      // Inside X's own <main>, so X's dialogs and menus still open above the view.
-      const parent = column.closest('main') ?? document.body;
+      // See viewParent: inside the old client's <main>, under the new client's <body>.
+      const parent = viewParent(column);
       const mine = document.createElement('div');
       host = mine;
       host.id = HOST_ID;
@@ -273,6 +277,16 @@ export default defineContentScript({
       place();
       resize = new ResizeObserver(place);
       resize.observe(document.documentElement);
+      // X may redraw the part of the page the host is in (React finishing the
+      // page it drew on the server, or a new <main>). Put it back straight away
+      // rather than at the next route change or click. While the user is on a
+      // post the host waits to be put back on the way back (see sync).
+      unguard = keepConnected(
+        () => host,
+        () => {
+          if (!hidden && !waiting) sync();
+        },
+      );
       // Speak the language X itself is set to; a language other than English
       // or Turkish is fetched first, which takes a moment the first time.
       const language = document.documentElement.lang || 'en';
@@ -335,7 +349,7 @@ export default defineContentScript({
         // X redrew the page we were in (it does on the way back from a post). The view is still
         // alive, with the category and how far down it was, so it only goes back into X's new page.
         if (!column) return waitForPage();
-        (column.closest('main') ?? document.body).append(host);
+        viewParent(column).append(host);
         setHidden(false);
         place();
         return restoreScroll();

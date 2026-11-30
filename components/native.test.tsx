@@ -77,6 +77,40 @@ describe('createNativeButtons', () => {
     expect(document.querySelectorAll('.bbx-actions')).toHaveLength(0);
   });
 
+  it('leaves X’s server-drawn list alone until the page has hydrated', async () => {
+    load(NEW_PAGE);
+    // A page still loading: React may not have taken over X's server-drawn list yet.
+    Object.defineProperty(document, 'readyState', { value: 'loading', configurable: true });
+    try {
+      const native = createNativeButtons('');
+      native.update(state(NEW_IDS));
+      await settle();
+      await settle();
+      expect(document.querySelectorAll('.bbx-actions')).toHaveLength(0);
+      window.dispatchEvent(new Event('load'));
+      await settle();
+      await settle();
+      expect(document.querySelectorAll('.bbx-actions')).toHaveLength(2);
+      native.stop();
+    } finally {
+      delete (document as unknown as { readyState?: string }).readyState;
+    }
+  });
+
+  it('adds nothing once stopped, even when a look at the list was already asked for', async () => {
+    load(NEW_PAGE);
+    const native = createNativeButtons('');
+    native.update(state(NEW_IDS));
+    await settle();
+    // X changes the list, which asks for a look at it in the next frame; the view goes away first.
+    document.querySelector('ul')!.append(document.createElement('li'));
+    await Promise.resolve();
+    native.stop();
+    await settle();
+    await settle();
+    expect(document.querySelectorAll('.bbx-actions')).toHaveLength(0);
+  });
+
   it('still adds them on the old client', async () => {
     load(OLD_PAGE);
     const native = createNativeButtons('');

@@ -1,7 +1,7 @@
 import { render } from 'preact';
 import type { NativeState } from './App';
 import { tweetIdOf } from '@/lib/ui/model';
-import { isNewClient, listColumn, postsIn } from '@/lib/ui/page';
+import { afterHydration, isNewClient, listColumn, postsIn } from '@/lib/ui/page';
 import { PostActions } from './Card';
 
 const HOST_CLASS = 'bbx-actions';
@@ -88,6 +88,8 @@ export function createNativeButtons(css: string) {
   };
 
   const stop = () => {
+    // A look at the list may already be waiting for the next frame; with no state it adds nothing.
+    state = null;
     observer?.disconnect();
     observer = null;
     for (const [host] of hosts) {
@@ -97,11 +99,25 @@ export function createNativeButtons(css: string) {
     hosts.clear();
   };
 
+  /**
+   * The new client's list is drawn on the server and then taken over by React,
+   * which redraws a part of the page that holds a node it did not draw. So the
+   * list is left alone until the page has most likely been hydrated.
+   */
+  let hydrated = false;
+  void afterHydration().then(() => {
+    hydrated = true;
+    if (!state || observer) return;
+    watch();
+    scan();
+  });
+
   return {
     /** Gives the buttons fresh data, or removes them all with `null`. */
     update(next: NativeState | null) {
       state = next;
       if (!next) return stop();
+      if (!hydrated) return;
       if (!observer) watch();
       for (const [host, id] of hosts) if (host.isConnected) draw(host, id);
       schedule();

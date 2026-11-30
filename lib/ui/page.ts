@@ -199,3 +199,44 @@ export function pageTheme(doc: Document = document): Theme {
     styleOf(doc.body).color,
   );
 }
+
+/**
+ * Where the view's host goes. On the old client, inside X's <main>, so X's
+ * dialogs and menus still open above it. The new client is drawn on the server
+ * and then hydrated by React, which throws away (and redraws) a part of the
+ * page that holds a node it did not draw, ours included; it only leaves
+ * foreign nodes alone directly under <head> and <body>. Its <main> starts no
+ * layer of its own (no transform, z-index or containment), so a fixed view
+ * stacks the same from <body>.
+ */
+export function viewParent(column: Element, doc: Document = document): Element {
+  if (isNewClient(doc)) return doc.body;
+  return column.closest('main') ?? doc.body;
+}
+
+/**
+ * Settles once X's page has most likely been hydrated: after its 'load' and
+ * one frame more. Nodes put inside X's server-drawn page before then can make
+ * React redraw that part of the page.
+ */
+export function afterHydration(win: Window = window): Promise<void> {
+  return new Promise((resolve) => {
+    const frame = () => win.requestAnimationFrame(() => resolve());
+    if (win.document.readyState === 'complete') return frame();
+    win.addEventListener('load', frame, { once: true });
+  });
+}
+
+/**
+ * Calls `onLost` when the element `current` gives has been taken out of the
+ * page (X redrew the part it was in), so it can be put back without waiting
+ * for the user to do something. Gives back a function that stops watching.
+ */
+export function keepConnected(current: () => Element | null, onLost: () => void, doc: Document = document): () => void {
+  const observer = new MutationObserver(() => {
+    const el = current();
+    if (el && !el.isConnected) onLost();
+  });
+  observer.observe(doc.documentElement, { childList: true, subtree: true });
+  return () => observer.disconnect();
+}
