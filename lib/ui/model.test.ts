@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import type { Media } from '../types';
-import { bookmarksTabSelected, cardMedia, distribute, estimateHeight, pack, formatCount, formatDuration, isPostPath, mediaRatio, segments, themeFromBackground, viewFilter, viewTitleKey } from './model';
+import { bookmarksTabSelected, cardMedia, distribute, estimateHeight, pack, formatCount, formatDuration, inAppRoute, isOpaque, isPostPath, mediaRatio, nextHistoryState, segments, themeFromBackground, themeFromPage, tweetIdOf, viewFilter, viewTitleKey } from './model';
 
 const photo = (n: number): Media => ({ type: 'photo', previewUrl: `https://pbs.twimg.com/media/${n}.jpg`, width: 10, height: 10 });
 
@@ -160,5 +160,85 @@ describe('first media', () => {
     expect(isPostPath('/someone/status/123/photo/1')).toBe(true);
     expect(isPostPath('/i/bookmarks')).toBe(false);
     expect(isPostPath('/someone')).toBe(false);
+  });
+});
+
+describe('themeFromBackground in other shades', () => {
+  it('takes a dark blue-grey that is not quite X’s old one for dim', () => {
+    expect(themeFromBackground('rgb(22, 32, 42)')).toBe('dim');
+    expect(themeFromBackground('rgb(10, 12, 14)')).toBe('dark');
+  });
+});
+
+describe('isOpaque', () => {
+  it('tells a painted background from a see-through one', () => {
+    expect(isOpaque('rgb(0, 0, 0)')).toBe(true);
+    expect(isOpaque('rgba(255, 255, 255, 1)')).toBe(true);
+    expect(isOpaque('rgba(0, 0, 0, 0)')).toBe(false);
+    expect(isOpaque('transparent')).toBe(false);
+    expect(isOpaque('')).toBe(false);
+  });
+});
+
+describe('themeFromPage', () => {
+  it('uses the first background that is painted', () => {
+    expect(themeFromPage(['rgba(0, 0, 0, 0)', 'rgb(21, 32, 43)', 'rgb(255, 255, 255)'], 'rgb(0, 0, 0)')).toBe('dim');
+    expect(themeFromPage(['rgb(255, 255, 255)'], 'rgb(15, 20, 25)')).toBe('light');
+  });
+  it('falls back to the text colour when nothing is painted: light text means a dark page', () => {
+    expect(themeFromPage(['rgba(0, 0, 0, 0)', ''], 'rgb(231, 233, 234)')).toBe('dark');
+    expect(themeFromPage(['rgba(0, 0, 0, 0)'], 'rgb(15, 20, 25)')).toBe('light');
+    expect(themeFromPage([], '')).toBe('dark');
+  });
+});
+
+describe('tweetIdOf', () => {
+  const make = (html: string, wrapper?: string) => {
+    const box = document.createElement('div');
+    box.innerHTML = wrapper ? wrapper.replace('%', html) : html;
+    return box.querySelector('article')!;
+  };
+  it('reads the old client’s timestamp link', () => {
+    expect(tweetIdOf(make('<article><a href="/a/status/1">quoted</a><a href="/b/status/2"><time></time></a></article>'))).toBe('2');
+  });
+  it('reads the link-like box around a post on the new client, which has no <time>', () => {
+    const wrapper = '<div role="link" data-href="/b/status/22"><a aria-hidden="true" href="/b/status/22"></a>%</div>';
+    expect(tweetIdOf(make('<article><a href="/a/status/11">quoted</a></article>', wrapper))).toBe('22');
+  });
+  it('falls back to the first post link', () => {
+    expect(tweetIdOf(make('<article><a href="/b/status/3">Nov 25</a><a href="/b/status/3/analytics"></a></article>'))).toBe('3');
+    expect(tweetIdOf(make('<article></article>'))).toBeNull();
+  });
+});
+
+describe('nextHistoryState', () => {
+  it('keeps the new client’s router count going, so a post opened from here reads as a step forward', () => {
+    expect(nextHistoryState({ __TSR_index: 4, __TSR_key: 'old', key: 'old' }, 'abc')).toEqual({ __TSR_index: 5, __TSR_key: 'abc', key: 'abc' });
+  });
+  it('is empty for the old client', () => {
+    expect(nextHistoryState(null, 'abc')).toEqual({});
+    expect(nextHistoryState({ key: 'x' }, 'abc')).toEqual({});
+  });
+});
+
+describe('inAppRoute', () => {
+  const origin = 'https://x.com';
+  it('keeps the path and query of a post or a profile, on either client', () => {
+    expect(inAppRoute('https://x.com/someone/status/1#top', origin, false)).toEqual({ path: '/someone/status/1', reload: false });
+    expect(inAppRoute('https://twitter.com/someone/status/1', origin, true)).toEqual({ path: '/someone/status/1', reload: false });
+    expect(inAppRoute('/someone', origin, true)).toEqual({ path: '/someone', reload: false });
+  });
+  it('opens the old client’s composer links as they are', () => {
+    expect(inAppRoute('https://x.com/intent/post?in_reply_to=5', origin, false)).toEqual({ path: '/intent/post?in_reply_to=5', reload: false });
+  });
+  it('sends a reply to the new client’s own composer page', () => {
+    expect(inAppRoute('https://x.com/intent/post?in_reply_to=5', origin, true)).toEqual({ path: '/compose/post?in_reply_to=5', reload: false });
+  });
+  it('loads other composer links in full on the new client, whose in-page routes for them are not known', () => {
+    const quote = '/intent/post?url=https%3A%2F%2Fx.com%2Fa%2Fstatus%2F1';
+    expect(inAppRoute(`https://x.com${quote}`, origin, true)).toEqual({ path: quote, reload: true });
+  });
+  it('gives null for something that is not an address', () => {
+    expect(inAppRoute('http://[', origin, true)).toBeNull();
   });
 });

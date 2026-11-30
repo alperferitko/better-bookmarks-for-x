@@ -1,0 +1,201 @@
+// @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { bookmarkButtonToAdd, isNewClient, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, postsIn, sidebarOf, viewerFrom } from './page';
+import { bookmarksTabSelected, tweetIdOf } from './model';
+
+/** X's new client: an anonymised copy of a real /i/history page (see scripts/make-dom-fixture.mjs). */
+const NEW_PAGE = readFileSync(resolve(import.meta.dirname, 'fixtures/new-client.html'), 'utf8');
+/** Puts a page into the test's window, where computed styles work. */
+const load = (parsed: Document): Document => {
+  document.replaceChild(document.importNode(parsed.documentElement, true), document.documentElement);
+  return document;
+};
+const newPage = () => load(new DOMParser().parseFromString(NEW_PAGE, 'text/html'));
+
+/** The parts of X's old client this extension relies on. */
+const oldPage = () =>
+  load(new DOMParser().parseFromString(
+    `<html><body>
+      <header role="banner"><div><div style="position: fixed"><nav></nav><a data-testid="AppTabBar_Profile_Link" href="/olduser">Profile</a>
+        <button data-testid="SideNav_AccountSwitcher_Button">Old Name@olduser</button></div></div></header>
+      <main><div data-testid="primaryColumn">
+        <div role="tablist"><a role="tab" aria-selected="true">Bookmarks</a><a role="tab" aria-selected="false">Likes</a></div>
+        <article data-testid="tweet"><a href="/a/status/7"><time></time></a><div role="group"><button data-testid="bookmark"><svg></svg></button></div></article>
+      </div><div data-testid="sidebarColumn"></div></main>
+    </body></html>`,
+    'text/html',
+  ));
+
+describe('isNewClient', () => {
+  it('knows the new client by the version on <html>', () => {
+    expect(isNewClient(newPage())).toBe(true);
+    expect(isNewClient(oldPage())).toBe(false);
+  });
+});
+
+describe('listColumn and sidebarOf', () => {
+  it('finds X’s list in <main> on the new client, and its right column in the cell beside it', () => {
+    const doc = newPage();
+    const column = listColumn(doc)!;
+    expect(column.tagName).toBe('MAIN');
+    expect(sidebarOf(column, doc)?.tagName).toBe('ASIDE');
+    expect(bookmarksTabSelected(column)).toBe(true);
+  });
+  it('finds the old client’s columns by their test ids', () => {
+    const doc = oldPage();
+    const column = listColumn(doc)!;
+    expect(column.getAttribute('data-testid')).toBe('primaryColumn');
+    expect(sidebarOf(column, doc)?.getAttribute('data-testid')).toBe('sidebarColumn');
+  });
+  it('sees the Likes tab of the new client as not the bookmarks', () => {
+    const doc = newPage();
+    const [bookmarks, likes] = doc.querySelectorAll('main [role="tab"]');
+    bookmarks!.setAttribute('aria-selected', 'false');
+    likes!.setAttribute('aria-selected', 'true');
+    expect(bookmarksTabSelected(listColumn(doc)!)).toBe(false);
+  });
+});
+
+describe('pageSettled', () => {
+  it('waits until X’s menu marks History as the page shown, while <main> may still hold the page the user left', () => {
+    const doc = newPage();
+    expect(pageSettled(doc)).toBe(true);
+    doc.querySelector('a[href="/i/history"]')!.removeAttribute('aria-current');
+    doc.querySelector('a[href="/home"][aria-label="Home"]')!.setAttribute('aria-current', 'page');
+    expect(pageSettled(doc)).toBe(false);
+  });
+  it('does not hold the page back when X’s menu has no History link at all', () => {
+    const doc = newPage();
+    doc.querySelector('a[href="/i/history"]')!.remove();
+    expect(pageSettled(doc)).toBe(true);
+  });
+  it('is always settled on the old client', () => {
+    expect(pageSettled(oldPage())).toBe(true);
+  });
+});
+
+describe('leftMenu', () => {
+  it('takes the whole left column of the new client, the box that holds the menu but not the list', () => {
+    const doc = newPage();
+    const menu = leftMenu(doc)!;
+    expect(menu.querySelector('nav')).not.toBeNull();
+    expect(menu.contains(doc.querySelector('main'))).toBe(false);
+    expect(menu.parentElement!.contains(doc.querySelector('main'))).toBe(true);
+  });
+  it('takes the old client’s fixed box under the banner', () => {
+    const doc = oldPage();
+    expect(leftMenu(doc)?.getAttribute('style')).toBe('position: fixed');
+  });
+  it('gives null without a page to look in', () => {
+    expect(leftMenu(load(new DOMParser().parseFromString('<p></p>', 'text/html')))).toBeNull();
+  });
+});
+
+describe('ownerOf', () => {
+  it('reads name and handle from the new client’s account button', () => {
+    expect(ownerOf(newPage())).toEqual({ handle: 'user_1', name: 'User Name' });
+  });
+  it('finds the account button by its place when its label is in another language', () => {
+    const doc = newPage();
+    doc.querySelector('button[aria-label="Account menu"]')!.setAttribute('aria-label', 'Hesap menüsü');
+    expect(ownerOf(doc)).toEqual({ handle: 'user_1', name: 'User Name' });
+  });
+  it('prefers the handle the page itself gave, and then only trusts a name shown for that handle', () => {
+    expect(ownerOf(newPage(), 'user_1')).toEqual({ handle: 'user_1', name: 'User Name' });
+    expect(ownerOf(newPage(), 'other')).toEqual({ handle: 'other', name: 'other' });
+  });
+  it('reads the old client’s profile link and account button', () => {
+    expect(ownerOf(oldPage())).toEqual({ handle: 'olduser', name: 'Old Name' });
+  });
+  it('gives null when nobody is shown', () => {
+    expect(ownerOf(load(new DOMParser().parseFromString('<p></p>', 'text/html')))).toBeNull();
+  });
+});
+
+describe('viewerFrom', () => {
+  it('takes the signed-in handle from the page side’s message', () => {
+    expect(viewerFrom({ source: 'bbx-interceptor', kind: 'viewer', screenName: 'user_1' })).toBe('user_1');
+    expect(viewerFrom({ source: 'bbx-interceptor', kind: 'viewer', viewerScreenName: 'user_1' })).toBe('user_1');
+  });
+  it('ignores anything else', () => {
+    expect(viewerFrom({ source: 'bbx-interceptor', kind: 'route', path: '/x' })).toBeNull();
+    expect(viewerFrom({ source: 'other', kind: 'viewer', screenName: 'user_1' })).toBeNull();
+    expect(viewerFrom({ source: 'bbx-interceptor', kind: 'viewer', screenName: 'not a handle!' })).toBeNull();
+    expect(viewerFrom(null)).toBeNull();
+  });
+});
+
+describe('bookmarkButtonToAdd', () => {
+  it('is the new client’s bookmark button when pressing it adds a bookmark', () => {
+    const doc = newPage();
+    const [, second] = doc.querySelectorAll('article');
+    const button = second!.querySelector('[data-engagement-action="bookmark"] > button')!;
+    expect(bookmarkButtonToAdd(button.querySelector('svg'))).toBe(button);
+  });
+  it('is nothing when the press takes a bookmark away', () => {
+    const doc = newPage();
+    const first = doc.querySelector('article')!.querySelector('[data-engagement-action="bookmark"] > button')!;
+    expect(first.getAttribute('aria-pressed')).toBe('true');
+    expect(bookmarkButtonToAdd(first)).toBeNull();
+  });
+  it('is the old client’s bookmark button', () => {
+    const doc = oldPage();
+    expect(bookmarkButtonToAdd(doc.querySelector('[data-testid="bookmark"] svg'))).toBe(doc.querySelector('[data-testid="bookmark"]'));
+  });
+  it('is nothing for other presses', () => {
+    const doc = newPage();
+    expect(bookmarkButtonToAdd(doc.querySelector('[data-engagement-action="like"] button'))).toBeNull();
+    expect(bookmarkButtonToAdd(null)).toBeNull();
+    expect(bookmarkButtonToAdd(doc as unknown as EventTarget)).toBeNull();
+  });
+});
+
+describe('postsIn', () => {
+  it('lists each post of the new client with its row of buttons', () => {
+    const doc = newPage();
+    const posts = postsIn(listColumn(doc)!, true);
+    expect(posts.map((p) => tweetIdOf(p.article))).toEqual(['9000000000000000002', '9000000000000000003']);
+    for (const { group } of posts) {
+      expect(group.getAttribute('role')).toBe('group');
+      expect(group.querySelector('[data-engagement-action="bookmark"]')).not.toBeNull();
+    }
+  });
+  it('leaves out a quoted post drawn as an article inside another', () => {
+    const doc = newPage();
+    const body = doc.querySelector('article [lang]')!;
+    body.insertAdjacentHTML('afterend', '<article><a href="/q/status/5">quoted</a><div role="group"></div></article>');
+    expect(postsIn(listColumn(doc)!, true)).toHaveLength(2);
+  });
+  it('picks the row that holds X’s buttons, not another group drawn first', () => {
+    const doc = newPage();
+    doc.querySelector('article [lang]')!.insertAdjacentHTML('afterend', '<div role="group" id="poll"></div>');
+    const [first] = postsIn(listColumn(doc)!, true);
+    expect(first!.group.id).not.toBe('poll');
+  });
+  it('lists the old client’s posts by their test id', () => {
+    const doc = oldPage();
+    const posts = postsIn(listColumn(doc)!, false);
+    expect(posts).toHaveLength(1);
+    expect(tweetIdOf(posts[0]!.article)).toBe('7');
+  });
+});
+
+describe('pageTheme', () => {
+  it('reads the old client’s body colour', () => {
+    const doc = oldPage();
+    doc.body.style.backgroundColor = 'rgb(21, 32, 43)';
+    expect(pageTheme(doc)).toBe('dim');
+  });
+  it('looks further up and around the list when the new client leaves the body unpainted', () => {
+    const doc = newPage();
+    (doc.querySelector('main')!.parentElement!.parentElement as HTMLElement).style.backgroundColor = 'rgb(255, 255, 255)';
+    expect(pageTheme(doc)).toBe('light');
+  });
+  it('takes a colour painted on <html>', () => {
+    const doc = newPage();
+    doc.documentElement.style.backgroundColor = 'rgb(21, 32, 43)';
+    expect(pageTheme(doc)).toBe('dim');
+  });
+});

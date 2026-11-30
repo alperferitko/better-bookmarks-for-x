@@ -2,13 +2,43 @@ import type { Media } from '../types';
 
 export type Theme = 'light' | 'dim' | 'dark';
 
-/** X has three themes; the page background tells which one is on. */
-export function themeFromBackground(color: string): Theme {
+const channels = (color: string): [number, number, number] | null => {
   const rgb = /rgba?\(\s*(\d+)\D+(\d+)\D+(\d+)/.exec(color);
+  return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : null;
+};
+
+/**
+ * X has three themes; the page background tells which one is on. Dim is a dark
+ * blue-grey: the old client's exact one, or any dark colour clearly bluer than
+ * it is red, since the new client may use a slightly different shade.
+ */
+export function themeFromBackground(color: string): Theme {
+  const rgb = channels(color);
   if (!rgb) return 'dark';
-  const [r, g, b] = [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
-  if (r === 21 && g === 32 && b === 43) return 'dim';
-  return (r + g + b) / 3 > 128 ? 'light' : 'dark';
+  const [r, g, b] = rgb;
+  const light = (r + g + b) / 3 > 128;
+  if (!light && b - r >= 16) return 'dim';
+  return light ? 'light' : 'dark';
+}
+
+/** Whether a computed background colour paints anything ('transparent' and a zero alpha do not). */
+export function isOpaque(color: string): boolean {
+  if (!channels(color)) return false;
+  const alpha = /rgba\([^)]*,\s*([\d.]+)\s*\)/.exec(color)?.[1];
+  return alpha === undefined || Number(alpha) > 0;
+}
+
+/**
+ * The theme from the backgrounds of the page's boxes, in the order they are
+ * worth trusting. When none is painted, X's text colour still tells light from
+ * dark: light text is on a dark page.
+ */
+export function themeFromPage(backgrounds: string[], text: string): Theme {
+  const painted = backgrounds.find(isOpaque);
+  if (painted) return themeFromBackground(painted);
+  const rgb = channels(text);
+  if (!rgb) return 'dark';
+  return (rgb[0] + rgb[1] + rgb[2]) / 3 > 128 ? 'dark' : 'light';
 }
 
 /**
@@ -182,8 +212,49 @@ export function isPostPath(path: string): boolean {
   return /^\/[^/]+\/status\/\d+(\/|$)/.test(path);
 }
 
-/** The id of the post an X `<article>` shows, read from its timestamp link. */
+/**
+ * The id of the post an X `<article>` shows. The old client wraps a <time> in
+ * the post's own link. The new client has no <time>; it draws each post of a
+ * list inside a link-like box whose data-href is the post's address, which a
+ * quoted post's link cannot be mistaken for. Otherwise the first link to a
+ * post is taken, which on both clients is the timestamp in the post's header.
+ */
 export function tweetIdOf(article: Element): string | null {
-  const link = article.querySelector('a[href*="/status/"]:has(time)') ?? article.querySelector('a[href*="/status/"]');
-  return /\/status\/(\d+)/.exec(link?.getAttribute('href') ?? '')?.[1] ?? null;
+  const href =
+    article.querySelector('a[href*="/status/"]:has(time)')?.getAttribute('href') ??
+    article.closest('[role="link"][data-href*="/status/"]')?.getAttribute('data-href') ??
+    article.querySelector('a[href*="/status/"]')?.getAttribute('href') ??
+    '';
+  return /\/status\/(\d+)/.exec(href)?.[1] ?? null;
+}
+
+/**
+ * The history entry for a page opened from the view. The new client's router
+ * (TanStack Router) counts its entries in history.state and reads a jump of one
+ * as a step forward; an entry without its count is treated as a jump of unknown
+ * size. The old client keeps nothing there that needs carrying on.
+ */
+export function nextHistoryState(current: unknown, key: string): Record<string, unknown> {
+  const index = (current as { __TSR_index?: unknown } | null)?.__TSR_index;
+  return typeof index === 'number' ? { __TSR_index: index + 1, __TSR_key: key, key } : {};
+}
+
+/**
+ * Where X shows a link opened from the view, inside the page: the path and
+ * query only, so an x.com or twitter.com address both stay in this tab. The
+ * new client's own reply links go to /compose/post, so a reply goes there. Its
+ * in-page route for other /intent/ links (a quote) is not known, so those are
+ * loaded in full, which X answers on any client.
+ */
+export function inAppRoute(url: string, origin: string, newClient: boolean): { path: string; reload: boolean } | null {
+  let parsed: URL;
+  try {
+    parsed = new URL(url, origin);
+  } catch {
+    return null;
+  }
+  const path = parsed.pathname + parsed.search;
+  if (!newClient || !parsed.pathname.startsWith('/intent/')) return { path, reload: false };
+  if (parsed.pathname === '/intent/post' && parsed.searchParams.has('in_reply_to')) return { path: `/compose/post${parsed.search}`, reload: false };
+  return { path, reload: true };
 }
