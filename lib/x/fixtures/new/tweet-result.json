@@ -1,0 +1,80 @@
+{
+ "data": {
+  "tweet_result_by_rest_id": {
+   "rest_id": "9000000000000000001",
+   "result": {
+    "__typename": "Tweet",
+    "rest_id": "9000000000000000001",
+    "core": {
+     "user_results": {
+      "result": {
+       "__typename": "User",
+       "rest_id": "90000003",
+       "core": {
+        "name": "User Name",
+        "screen_name": "user_1"
+       },
+       "avatar": {
+        "image_url": "https://pbs.twimg.com/profile_images/9000000000000000004/file88_normal.jpg"
+       },
+       "legacy": {}
+      }
+     }
+    },
+    "details": {
+     "full_text": "xxxxxx xx xxxxxxxx xxx xxxxxxxxxxxxxx xx xxx xxxxxx xxx xxxxxxx xx xxxx xxxx xxxxxxxxxxxxxx. xx xxxxxxx xxxxxxxxx xx xxx xxxxxxx xxxxxxxx xxxxx xxxxxxx xxxxxx xxxxxx xx xxx xxxx xxxxxxxxxx xx xxxxxxxxx.\n \nxxxxx, xx xxx xxxxxxxxxx xxx xxxxxx xxxxx xx xxxxxxxx xx xxxxxxxx xxxxxxxx",
+     "created_at_ms": 1795634519000,
+     "display_text_range": [
+      0,
+      279
+     ]
+    },
+    "counts": {
+     "reply_count": 231,
+     "retweet_count": 232,
+     "favorite_count": 233,
+     "quote_count": 234,
+     "bookmark_count": 235
+    },
+    "legacy": {
+     "conversation_id_str": "9000000000000000001",
+     "lang": "en",
+     "entities": {}
+    },
+    "media_entities2": [],
+    "url_entities": [],
+    "perspective": {
+     "bookmarked": true,
+     "favorited": false,
+     "retweeted": false
+    },
+    "views": {
+     "count": "10136"
+    },
+    "grok_translated_post_with_availability": {
+     "is_available": false
+    },
+    "note_tweet": {
+     "note_tweet_results": {
+      "result": {
+       "text": "xxxxxx xx xxxxxxxx xxx xxxxxxxxxxxxxx xx xxx xxxxxx xxx xxxxxxx xx xxxx xxxx xxxxxxxxxxxxxx. xx xxxxxxx xxxxxxxxx xx xxx xxxxxxx xxxxxxxx xxxxx xxxxxxx xxxxxx xxxxxx xx xxx xxxx xxxxxxxxxx xx xxxxxxxxx.\n \nxxxxx, xx xxx xxxxxxxxxx xxx xxxxxx xxxxx xx xxxxxxxx xx xxxxxxxx xxxxxxxx xx xxxx xxx xxxx xxxxxxxxxx x xxxxx xx xxxxxxxx x xxxx xxxxxxxx xxxxxx → https://t.co/aaaaaaaaa1",
+       "entity_set": {
+        "urls": [
+         {
+          "url": "https://t.co/aaaaaaaaa1",
+          "expanded_url": "https://example.com/page-76",
+          "display_url": "example.com/page-76",
+          "indices": [
+           353,
+           376
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

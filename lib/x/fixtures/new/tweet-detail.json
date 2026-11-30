@@ -1,0 +1,447 @@
+{
+ "data": {
+  "threaded_conversation_with_injections_v2": {
+   "instructions": [
+    {
+     "__typename": "TimelineClearCache"
+    },
+    {
+     "__typename": "TimelineAddEntries",
+     "entries": [
+      {
+       "entry_id": "tweet-9000000000000000001",
+       "sort_index": "9000000000000000070",
+       "content": {
+        "__typename": "TimelineTimelineItem",
+        "content": {
+         "__typename": "TimelineTweet",
+         "display_type": "Tweet",
+         "tweet_results": {
+          "rest_id": "9000000000000000001",
+          "result": {
+           "__typename": "Tweet",
+           "rest_id": "9000000000000000001",
+           "core": {
+            "user_results": {
+             "result": {
+              "__typename": "User",
+              "rest_id": "90000003",
+              "core": {
+               "name": "User Name",
+               "screen_name": "user_1"
+              },
+              "avatar": {
+               "image_url": "https://pbs.twimg.com/profile_images/9000000000000000004/file89_normal.jpg"
+              },
+              "legacy": {}
+             }
+            }
+           },
+           "details": {
+            "full_text": "xxxxxx xx xxxxxxxx xxx xxxxxxxxxxxxxx xx xxx xxxxxx xxx xxxxxxx xx xxxx xxxx xxxxxxxxxxxxxx. xx xxxxxxx xxxxxxxxx xx xxx xxxxxxx xxxxxxxx xxxxx xxxxxxx xxxxxx xxxxxx xx xxx xxxx xxxxxxxxxx xx xxxxxxxxx.\n \nxxxxx, xx xxx xxxxxxxxxx xxx xxxxxx xxxxx xx xxxxxxxx xx xxxxxxxx xxxxxxxx",
+            "created_at_ms": 1795634519000,
+            "display_text_range": [
+             0,
+             279
+            ]
+           },
+           "counts": {
+            "reply_count": 237,
+            "retweet_count": 238,
+            "favorite_count": 239,
+            "quote_count": 240,
+            "bookmark_count": 241
+           },
+           "legacy": {
+            "conversation_id_str": "9000000000000000001",
+            "lang": "en",
+            "entities": {}
+           },
+           "media_entities2": [],
+           "url_entities": [],
+           "perspective": {
+            "bookmarked": true,
+            "favorited": false,
+            "retweeted": false
+           },
+           "views": {
+            "count": "10142"
+           },
+           "grok_translated_post_with_availability": {
+            "is_available": false
+           },
+           "note_tweet": {
+            "note_tweet_results": {
+             "result": {
+              "text": "xxxxxx xx xxxxxxxx xxx xxxxxxxxxxxxxx xx xxx xxxxxx xxx xxxxxxx xx xxxx xxxx xxxxxxxxxxxxxx. xx xxxxxxx xxxxxxxxx xx xxx xxxxxxx xxxxxxxx xxxxx xxxxxxx xxxxxx xxxxxx xx xxx xxxx xxxxxxxxxx xx xxxxxxxxx.\n \nxxxxx, xx xxx xxxxxxxxxx xxx xxxxxx xxxxx xx xxxxxxxx xx xxxxxxxx xxxxxxxx xx xxxx xxx xxxx xxxxxxxxxx x xxxxx xx xxxxxxxx x xxxx xxxxxxxx xxxxxx → https://t.co/aaaaaaaaa1",
+              "entity_set": {
+               "urls": [
+                {
+                 "url": "https://t.co/aaaaaaaaa1",
+                 "expanded_url": "https://example.com/page-77",
+                 "display_url": "example.com/page-77",
+                 "indices": [
+                  353,
+                  376
+                 ]
+                }
+               ]
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "entry_id": "conversationthread-9000000000000000071",
+       "sort_index": "9000000000000000072",
+       "content": {
+        "__typename": "TimelineTimelineModule",
+        "display_type": "VerticalConversation",
+        "items": [
+         {
+          "entry_id": "conversationthread-9000000000000000071-tweet-9000000000000000071",
+          "item": {
+           "__typename": "TimelineTimelineItem",
+           "content": {
+            "__typename": "TimelineTweet",
+            "display_type": "Tweet",
+            "tweet_results": {
+             "rest_id": "9000000000000000071",
+             "result": {
+              "__typename": "Tweet",
+              "rest_id": "9000000000000000071",
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "rest_id": "9000000000000000073",
+                 "core": {
+                  "name": "User Name",
+                  "screen_name": "user_9"
+                 },
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/9000000000000000074/file90_normal.jpg"
+                 },
+                 "legacy": {}
+                }
+               }
+              },
+              "details": {
+               "full_text": "@xxxxxx xxxx xxxx, xxxx. https://t.co/aaaaaaaa43",
+               "created_at_ms": 1795634862000,
+               "display_text_range": [
+                8,
+                24
+               ]
+              },
+              "counts": {
+               "reply_count": 243,
+               "retweet_count": 244,
+               "favorite_count": 245,
+               "quote_count": 246,
+               "bookmark_count": 247
+              },
+              "legacy": {
+               "conversation_id_str": "9000000000000000001",
+               "lang": "en",
+               "possibly_sensitive": false,
+               "entities": {
+                "media": [
+                 {
+                  "expanded_url": "https://example.com/page-78"
+                 }
+                ]
+               }
+              },
+              "media_entities2": [
+               {
+                "type": "photo",
+                "indices": [
+                 25,
+                 48
+                ],
+                "media_url_https": "https://pbs.twimg.com/media/file91.jpg",
+                "original_info": {
+                 "width": 1382,
+                 "height": 360
+                },
+                "expanded_url": "https://example.com/page-79"
+               }
+              ],
+              "url_entities": [],
+              "perspective": {
+               "favorited": false,
+               "retweeted": false
+              },
+              "views": {
+               "count": "10148"
+              },
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              }
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "entry_id": "conversationthread-9000000000000000075",
+       "sort_index": "9000000000000000076",
+       "content": {
+        "__typename": "TimelineTimelineModule",
+        "display_type": "VerticalConversation",
+        "items": [
+         {
+          "entry_id": "conversationthread-9000000000000000075-tweet-9000000000000000075",
+          "item": {
+           "__typename": "TimelineTimelineItem",
+           "content": {
+            "__typename": "TimelineTweet",
+            "display_type": "Tweet",
+            "tweet_results": {
+             "rest_id": "9000000000000000075",
+             "result": {
+              "__typename": "Tweet",
+              "rest_id": "9000000000000000075",
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "rest_id": "900000000000000077",
+                 "core": {
+                  "name": "User Name",
+                  "screen_name": "user_10"
+                 },
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/9000000000000000078/file92_normal.jpg"
+                 },
+                 "legacy": {}
+                }
+               }
+              },
+              "details": {
+               "full_text": "@xxxxxx xxxxxxx xxx xxxxxxxxx xxxx xxxx xxxx xxxxxxxxxxxx.",
+               "created_at_ms": 1795645273000,
+               "display_text_range": [
+                8,
+                58
+               ]
+              },
+              "counts": {
+               "reply_count": 249,
+               "retweet_count": 250,
+               "favorite_count": 251,
+               "quote_count": 252,
+               "bookmark_count": 253
+              },
+              "legacy": {
+               "conversation_id_str": "9000000000000000001",
+               "lang": "en",
+               "entities": {}
+              },
+              "media_entities2": [],
+              "url_entities": [],
+              "perspective": {
+               "favorited": false,
+               "retweeted": false
+              },
+              "views": {
+               "count": "10154"
+              },
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              }
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "entry_id": "conversationthread-9000000000000000079",
+       "sort_index": "9000000000000000080",
+       "content": {
+        "__typename": "TimelineTimelineModule",
+        "display_type": "VerticalConversation",
+        "items": [
+         {
+          "entry_id": "conversationthread-9000000000000000079-tweet-9000000000000000079",
+          "item": {
+           "__typename": "TimelineTimelineItem",
+           "content": {
+            "__typename": "TimelineTweet",
+            "display_type": "Tweet",
+            "tweet_results": {
+             "rest_id": "9000000000000000079",
+             "result": {
+              "__typename": "Tweet",
+              "rest_id": "9000000000000000079",
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "rest_id": "9000000000000000081",
+                 "core": {
+                  "name": "User Name",
+                  "screen_name": "user_11"
+                 },
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/9000000000000000082/file93_normal.jpg"
+                 },
+                 "legacy": {}
+                }
+               }
+              },
+              "details": {
+               "full_text": "@xxxxxx xxxx xx xxxx x xxxxx xxxxxxx! xxxxx xxx xxxxxxxxx xxxxx xxx xxxxxxxx xxxxx xxxxxxxx! xxxxx xxx xxxxxxx xxxx xxx xxx xxxxx xxxxxxxx xxxx xxxx xxxx. xxxxx xxx xxxxxx xxxxxxxx xxx xxxx xxx xxxxxxxx xxxx xxxxxxxxxxxx. xxx xxxxx xxx xxxx xxx xxxxxx xxx xxxx xxxxxxx xxxxxxxxxx.",
+               "created_at_ms": 1795636662000,
+               "display_text_range": [
+                8,
+                280
+               ]
+              },
+              "counts": {
+               "reply_count": 255,
+               "retweet_count": 256,
+               "favorite_count": 257,
+               "quote_count": 258,
+               "bookmark_count": 259
+              },
+              "legacy": {
+               "conversation_id_str": "9000000000000000001",
+               "lang": "en",
+               "entities": {}
+              },
+              "media_entities2": [],
+              "url_entities": [],
+              "perspective": {
+               "favorited": false,
+               "retweeted": false
+              },
+              "views": {
+               "count": "10160"
+              },
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              },
+              "note_tweet": {
+               "note_tweet_results": {
+                "result": {
+                 "text": "xxxx xx xxxx x xxxxx xxxxxxx! xxxxx xxx xxxxxxxxx xxxxx xxx xxxxxxxx xxxxx xxxxxxxx! xxxxx xxx xxxxxxx xxxx xxx xxx xxxxx xxxxxxxx xxxx xxxx xxxx. xxxxx xxx xxxxxx xxxxxxxx xxx xxxx xxx xxxxxxxx xxxx xxxxxxxxxxxx. xxx xxxxx xxx xxxx xxx xxxxxx xxx xxxx xxxxxxx xxxxxxxxxx. xxxxxxxxx xx xxxxxxx'x xxxxx xxxxxx xxxxxxxxxx xx xxxxxxx xx xxx xxxxxxxx xxx xxxxxxx!",
+                 "entity_set": {
+                  "urls": []
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "entry_id": "conversationthread-9000000000000000083",
+       "sort_index": "9000000000000000084",
+       "content": {
+        "__typename": "TimelineTimelineModule",
+        "display_type": "VerticalConversation",
+        "items": [
+         {
+          "entry_id": "conversationthread-9000000000000000083-tweet-9000000000000000083",
+          "item": {
+           "__typename": "TimelineTimelineItem",
+           "content": {
+            "__typename": "TimelineTweet",
+            "display_type": "Tweet",
+            "tweet_results": {
+             "rest_id": "9000000000000000083",
+             "result": {
+              "__typename": "Tweet",
+              "rest_id": "9000000000000000083",
+              "core": {
+               "user_results": {
+                "result": {
+                 "__typename": "User",
+                 "rest_id": "900000085",
+                 "core": {
+                  "name": "User Name",
+                  "screen_name": "user_12"
+                 },
+                 "avatar": {
+                  "image_url": "https://pbs.twimg.com/profile_images/9000000000000000086/file94_normal.jpg"
+                 },
+                 "legacy": {}
+                }
+               }
+              },
+              "details": {
+               "full_text": "@xxxxxx xxxxxxxx xx xxxxxxxx xxxx xxx xxxxx xx xxx x xxxxx xx xxxxxx 🚀\n\nxxx xxxxxx xxxx x xxxxxxx xxxx 😂",
+               "created_at_ms": 1795635042000,
+               "display_text_range": [
+                8,
+                104
+               ]
+              },
+              "counts": {
+               "reply_count": 261,
+               "retweet_count": 262,
+               "favorite_count": 263,
+               "quote_count": 264,
+               "bookmark_count": 265
+              },
+              "legacy": {
+               "conversation_id_str": "9000000000000000001",
+               "lang": "en",
+               "entities": {}
+              },
+              "media_entities2": [],
+              "url_entities": [],
+              "perspective": {
+               "favorited": false,
+               "retweeted": false
+              },
+              "views": {
+               "count": "10166"
+              },
+              "grok_translated_post_with_availability": {
+               "is_available": false
+              }
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "entry_id": "cursor-bottom-9000000000000000087",
+       "sort_index": "9000000000000000087",
+       "content": {
+        "__typename": "TimelineTimelineCursor",
+        "cursor_type": "Bottom",
+        "value": "cursor-80"
+       }
+      }
+     ]
+    },
+    {
+     "__typename": "TimelineTerminateTimeline",
+     "direction": "Top"
+    }
+   ]
+  }
+ }
+}
