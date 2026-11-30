@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { unbookmarkOnX } from './command';
+import { likeOnX, unbookmarkOnX } from './command';
 import { installInterceptor, type InterceptorMessage } from './interceptor';
+import { parseMutation } from './parse';
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -33,6 +34,66 @@ describe('unbookmarkOnX', () => {
     const result = unbookmarkOnX('333');
     await vi.advanceTimersByTimeAsync(9000);
     expect(await result).toBe(false);
+  });
+});
+
+/** A post as X's new web client draws it: no data-testid, toggles marked with aria-pressed. */
+function newArticle(id: string, { liked = false, bookmarked = true } = {}): HTMLElement {
+  const el = document.createElement('article');
+  el.innerHTML =
+    `<a href="/someone">Someone</a><span><a href="/someone/status/${id}">Nov 25</a></span>` +
+    `<div role="group"><div data-engagement-action="like"><button aria-pressed="${liked}"></button></div>` +
+    `<div><span data-engagement-action="bookmark"><button aria-pressed="${bookmarked}"></button></span></div></div>`;
+  document.body.append(el);
+  return el;
+}
+
+/** X's own handler: flips the toggle, as the new client does at once when pressed. */
+const reacts = (button: HTMLElement) => button.addEventListener('click', () => button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true')));
+
+describe('on the new web client', () => {
+  it('presses X’s own bookmark toggle and waits for X to take it', async () => {
+    newArticle('111');
+    const button = newArticle('222').querySelector<HTMLElement>('[data-engagement-action="bookmark"] button')!;
+    reacts(button);
+    const posted = vi.spyOn(window, 'postMessage');
+    expect(await unbookmarkOnX('222')).toBe(true);
+    expect(button.getAttribute('aria-pressed')).toBe('false');
+    expect(posted).not.toHaveBeenCalled();
+    posted.mockRestore();
+  });
+
+  it('likes and unlikes with X’s own toggle, only when it is in the other state', async () => {
+    const like = newArticle('222').querySelector<HTMLElement>('[data-engagement-action="like"] button')!;
+    reacts(like);
+    expect(await likeOnX('222', true)).toBe(true);
+    expect(like.getAttribute('aria-pressed')).toBe('true');
+    expect(await likeOnX('222', false)).toBe(true);
+    expect(like.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('asks the page side instead when X does not react to the press', async () => {
+    vi.useFakeTimers();
+    newArticle('222'); // nothing flips the toggle
+    const posted = vi.spyOn(window, 'postMessage');
+    const result = unbookmarkOnX('222');
+    await vi.advanceTimersByTimeAsync(1600);
+    expect(posted).toHaveBeenCalledWith(expect.objectContaining({ source: 'bbx-command', kind: 'unbookmark', tweetId: '222' }), window.location.origin);
+    await vi.advanceTimersByTimeAsync(9000);
+    expect(await result).toBe(false);
+    posted.mockRestore();
+  });
+
+  it('asks the page side when the toggle is already in the wanted state', async () => {
+    vi.useFakeTimers();
+    newArticle('222', { liked: true });
+    const posted = vi.spyOn(window, 'postMessage');
+    const result = likeOnX('222', true);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(posted).toHaveBeenCalledWith(expect.objectContaining({ kind: 'like', tweetId: '222' }), window.location.origin);
+    await vi.advanceTimersByTimeAsync(9000);
+    await result;
+    posted.mockRestore();
   });
 });
 
@@ -115,6 +176,124 @@ describe('the page side removing a bookmark', () => {
     command('42');
     await settle();
     expect(fetchImpl).not.toHaveBeenCalled();
+    expect(posted).toContainEqual({ source: 'bbx-interceptor', kind: 'result', id: 'n1', ok: false });
+  });
+});
+
+describe('the page side on the new web client', () => {
+  function setup(answer = '{"data":{"done":"Done"}}') {
+    const fetchImpl = vi.fn(async (..._args: unknown[]) => new Response(answer, { status: 200 }));
+    class FakeXHR {
+      open() {}
+      send() {}
+      addEventListener() {}
+    }
+    const listeners: Record<string, ((event: unknown) => void)[]> = {};
+    const win = {
+      fetch: fetchImpl as unknown as typeof fetch,
+      XMLHttpRequest: FakeXHR,
+      history: { pushState: vi.fn(), replaceState: vi.fn() },
+      location: { pathname: '/i/history' },
+      addEventListener: (type: string, cb: (event: unknown) => void) => {
+        (listeners[type] ??= []).push(cb);
+      },
+    };
+    const posted: InterceptorMessage[] = [];
+    installInterceptor(win as never, (message) => posted.push(message));
+    const command = (kind: string, tweetId: string) => {
+      for (const cb of listeners['message'] ?? []) cb({ source: win, data: { source: 'bbx-command', kind, id: 'n1', tweetId } });
+    };
+    const signed = { authorization: 'Bearer app', 'x-csrf-token': 'csrf', 'x-client-transaction-id': 'one-time', 'content-type': 'application/json' };
+    /** X's new app calls its API through fetch, with the headers in a plain object. */
+    const appFetch = (url: string, body?: object, headers: HeadersInit = signed) =>
+      win.fetch(url, { method: body ? 'POST' : 'GET', headers, ...(body ? { body: JSON.stringify(body) } : {}) });
+    /** The request the extension itself sent last. */
+    const sent = () => {
+      const [url, init] = fetchImpl.mock.calls.at(-1) as unknown as [string, RequestInit];
+      return { url, init, body: JSON.parse(init.body as string) };
+    };
+    const settle = () => new Promise((r) => setTimeout(r, 0));
+    return { fetchImpl, posted, command, appFetch, sent, settle };
+  }
+
+  it('signs its request with the headers X’s app put on a fetch, and sends it to api.x.com', async () => {
+    const { posted, command, appFetch, sent, settle } = setup();
+    await appFetch('https://api.x.com/graphql/abc/BookmarkTimeline?variables=%7B%7D');
+    command('unbookmark', '42');
+    await settle();
+    const { url, init, body } = sent();
+    // Before X's own BookmarkDelete has been seen: the old request, on the new API.
+    expect(url).toBe('https://api.x.com/graphql/Wlmlj2-xzyS1GN3a6cj-mQ/DeleteBookmark');
+    expect(body).toEqual({ variables: { tweet_id: '42' }, queryId: 'Wlmlj2-xzyS1GN3a6cj-mQ' });
+    expect(init).toMatchObject({ method: 'POST', credentials: 'include' });
+    expect(init.headers).toMatchObject({ authorization: 'Bearer app', 'x-csrf-token': 'csrf', 'content-type': 'application/json' });
+    expect(init.headers).not.toHaveProperty('x-client-transaction-id');
+    expect(posted).toContainEqual({ source: 'bbx-interceptor', kind: 'result', id: 'n1', ok: true });
+  });
+
+  it('reads headers given as a Headers object too', async () => {
+    const { command, appFetch, sent, settle } = setup();
+    await appFetch('https://api.x.com/graphql/abc/BookmarkTimeline', undefined, new Headers({ Authorization: 'Bearer h', 'X-Csrf-Token': 't' }));
+    command('like', '42');
+    await settle();
+    expect(sent().init.headers).toMatchObject({ authorization: 'Bearer h', 'x-csrf-token': 't' });
+  });
+
+  it('once X’s own BookmarkDelete has been seen, sends that, and tells the archive', async () => {
+    const { posted, command, appFetch, sent, settle } = setup('{"data":{"tweet_bookmark_delete":"Done"}}');
+    await appFetch('https://api.x.com/graphql/NEWQ/BookmarkDelete', { queryId: 'NEWQ', variables: { tweetId: '1' } });
+    command('unbookmark', '42');
+    await settle();
+    expect(sent().url).toBe('https://api.x.com/graphql/NEWQ/BookmarkDelete');
+    expect(sent().body).toEqual({ variables: { tweetId: '42' }, queryId: 'NEWQ' });
+    const removal = posted.filter((m) => m.kind === 'capture' && m.operation === 'DeleteBookmark' && m.requestBody?.includes('"42"'));
+    expect(removal).toHaveLength(1);
+    expect(parseMutation((removal[0] as { requestBody: string }).requestBody)).toEqual({ tweetId: '42' });
+  });
+
+  it('copies the variables X’s own unlike and unrepost requests carry', async () => {
+    const { command, appFetch, sent, settle } = setup();
+    await appFetch('https://api.x.com/graphql/UNL/likeButtonControlUnfavoriteMutation', { queryId: 'UNL', variables: { tweet_id: '1', source: 'post' } });
+    await appFetch('https://api.x.com/graphql/UNR/retweetButtonUnretweetMutation', { queryId: 'UNR', variables: { sourceTweetId: '1', darkRequest: false } });
+    command('unlike', '42');
+    await settle();
+    expect(sent().url).toBe('https://api.x.com/graphql/UNL/likeButtonControlUnfavoriteMutation');
+    expect(sent().body.variables).toEqual({ tweet_id: '42', source: 'post' });
+    command('unrepost', '43');
+    await settle();
+    expect(sent().url).toBe('https://api.x.com/graphql/UNR/retweetButtonUnretweetMutation');
+    expect(sent().body.variables).toEqual({ sourceTweetId: '43', darkRequest: false });
+  });
+
+  it('uses the camelCase id for a new action seen only by its address', async () => {
+    const { command, appFetch, sent, settle } = setup();
+    await appFetch('https://api.x.com/graphql/FAV/FavoriteTweet');
+    command('like', '42');
+    await settle();
+    expect(sent().url).toBe('https://api.x.com/graphql/FAV/FavoriteTweet');
+    expect(sent().body.variables).toEqual({ tweetId: '42' });
+  });
+
+  it('falls back to the old requests for actions X has not sent yet', async () => {
+    const { command, appFetch, sent, settle } = setup();
+    await appFetch('https://api.x.com/graphql/abc/BookmarkTimeline');
+    command('repost', '42');
+    await settle();
+    expect(sent().url).toBe('https://api.x.com/graphql/ojPdsZsimiJrUGLR1sjUtA/CreateRetweet');
+    expect(sent().body.variables).toEqual({ tweet_id: '42', dark_request: false });
+    command('unrepost', '42');
+    await settle();
+    expect(sent().url).toBe('https://api.x.com/graphql/iQtK4dl5hBmXewYZuEOKVw/DeleteRetweet');
+    expect(sent().body.variables).toEqual({ source_tweet_id: '42', dark_request: false });
+  });
+
+  it('does nothing before it has seen how X’s app signs its requests', async () => {
+    const { fetchImpl, posted, command, appFetch, settle } = setup();
+    await appFetch('https://api.x.com/graphql/abc/BookmarkTimeline', undefined, { 'content-type': 'application/json' });
+    const before = fetchImpl.mock.calls.length;
+    command('like', '42');
+    await settle();
+    expect(fetchImpl.mock.calls.length).toBe(before);
     expect(posted).toContainEqual({ source: 'bbx-interceptor', kind: 'result', id: 'n1', ok: false });
   });
 });
