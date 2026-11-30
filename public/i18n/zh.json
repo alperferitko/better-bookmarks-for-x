@@ -29,6 +29,8 @@
   "ui.pinned": "已置顶",
   "ui.pin": "置顶",
   "ui.unpin": "取消置顶",
+  "ui.copyLink": "复制链接",
+  "ui.linkCopied": "链接已复制",
   "ui.openOnX": "在 X 上打开帖子",
   "ui.category": "分类",
   "ui.chooseCategory": "添加到分类",

@@ -29,6 +29,8 @@
   "ui.pinned": "المثبّتة",
   "ui.pin": "تثبيت في الأعلى",
   "ui.unpin": "إلغاء التثبيت",
+  "ui.copyLink": "نسخ الرابط",
+  "ui.linkCopied": "تم نسخ الرابط",
   "ui.openOnX": "فتح المنشور في X",
   "ui.category": "التصنيف",
   "ui.chooseCategory": "إضافة إلى تصنيفات",

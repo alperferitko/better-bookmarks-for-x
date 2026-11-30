@@ -29,6 +29,8 @@
   "ui.pinned": "Naka-pin",
   "ui.pin": "I-pin sa itaas",
   "ui.unpin": "I-unpin",
+  "ui.copyLink": "Kopyahin ang link",
+  "ui.linkCopied": "Nakopya ang link",
   "ui.openOnX": "Buksan ang post sa X",
   "ui.category": "Kategorya",
   "ui.chooseCategory": "Idagdag sa mga kategorya",

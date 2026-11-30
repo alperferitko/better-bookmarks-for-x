@@ -29,6 +29,8 @@
   "ui.pinned": "Pinned",
   "ui.pin": "Pin to top",
   "ui.unpin": "Unpin",
+  "ui.copyLink": "Copy link",
+  "ui.linkCopied": "Link copied",
   "ui.openOnX": "Open post on X",
   "ui.category": "Category",
   "ui.chooseCategory": "Add to categories",

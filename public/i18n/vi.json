@@ -29,6 +29,8 @@
   "ui.pinned": "Đã ghim",
   "ui.pin": "Ghim lên đầu",
   "ui.unpin": "Bỏ ghim",
+  "ui.copyLink": "Sao chép liên kết",
+  "ui.linkCopied": "Đã sao chép liên kết",
   "ui.openOnX": "Mở bài đăng trên X",
   "ui.category": "Danh mục",
   "ui.chooseCategory": "Thêm vào danh mục",

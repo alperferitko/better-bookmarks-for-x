@@ -29,6 +29,8 @@
   "ui.pinned": "Fijadas",
   "ui.pin": "Fijar arriba",
   "ui.unpin": "Dejar de fijar",
+  "ui.copyLink": "Copiar enlace",
+  "ui.linkCopied": "Enlace copiado",
   "ui.openOnX": "Abrir publicación en X",
   "ui.category": "Categoría",
   "ui.chooseCategory": "Añadir a categorías",

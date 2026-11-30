@@ -29,6 +29,8 @@
   "ui.pinned": "Fastgjort",
   "ui.pin": "Fastgør øverst",
   "ui.unpin": "Frigør",
+  "ui.copyLink": "Kopiér link",
+  "ui.linkCopied": "Link kopieret",
   "ui.openOnX": "Åbn opslag på X",
   "ui.category": "Kategori",
   "ui.chooseCategory": "Føj til kategorier",

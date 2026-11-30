@@ -29,6 +29,8 @@
   "ui.pinned": "পিন করা",
   "ui.pin": "উপরে পিন করুন",
   "ui.unpin": "পিন সরান",
+  "ui.copyLink": "লিংক কপি করুন",
+  "ui.linkCopied": "লিংক কপি হয়েছে",
   "ui.openOnX": "X-এ পোস্ট খুলুন",
   "ui.category": "ক্যাটাগরি",
   "ui.chooseCategory": "ক্যাটাগরিতে যোগ করুন",

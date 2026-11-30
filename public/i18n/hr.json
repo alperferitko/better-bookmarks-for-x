@@ -29,6 +29,8 @@
   "ui.pinned": "Prikvačeno",
   "ui.pin": "Prikvači na vrh",
   "ui.unpin": "Otkvači",
+  "ui.copyLink": "Kopiraj poveznicu",
+  "ui.linkCopied": "Poveznica kopirana",
   "ui.openOnX": "Otvori objavu na X-u",
   "ui.category": "Kategorija",
   "ui.chooseCategory": "Dodaj u kategorije",

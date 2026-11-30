@@ -29,6 +29,8 @@
   "ui.pinned": "Disematkan",
   "ui.pin": "Sematkan ke atas",
   "ui.unpin": "Lepas sematan",
+  "ui.copyLink": "Salin tautan",
+  "ui.linkCopied": "Tautan disalin",
   "ui.openOnX": "Buka postingan di X",
   "ui.category": "Kategori",
   "ui.chooseCategory": "Tambahkan ke kategori",

@@ -29,6 +29,8 @@
   "ui.pinned": "已釘選",
   "ui.pin": "釘選至頂端",
   "ui.unpin": "取消釘選",
+  "ui.copyLink": "複製連結",
+  "ui.linkCopied": "已複製連結",
   "ui.openOnX": "在 X 上開啟貼文",
   "ui.category": "分類",
   "ui.chooseCategory": "加入分類",

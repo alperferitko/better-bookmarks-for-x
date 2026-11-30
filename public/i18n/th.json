@@ -29,6 +29,8 @@
   "ui.pinned": "ปักหมุดแล้ว",
   "ui.pin": "ปักหมุดไว้ด้านบน",
   "ui.unpin": "เลิกปักหมุด",
+  "ui.copyLink": "คัดลอกลิงก์",
+  "ui.linkCopied": "คัดลอกลิงก์แล้ว",
   "ui.openOnX": "เปิดโพสต์บน X",
   "ui.category": "หมวดหมู่",
   "ui.chooseCategory": "เพิ่มลงในหมวดหมู่",

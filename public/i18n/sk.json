@@ -29,6 +29,8 @@
   "ui.pinned": "Pripnuté",
   "ui.pin": "Pripnúť navrch",
   "ui.unpin": "Odpnúť",
+  "ui.copyLink": "Kopírovať odkaz",
+  "ui.linkCopied": "Odkaz skopírovaný",
   "ui.openOnX": "Otvoriť príspevok na X",
   "ui.category": "Kategória",
   "ui.chooseCategory": "Pridať do kategórií",

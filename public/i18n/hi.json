@@ -29,6 +29,8 @@
   "ui.pinned": "पिन किए गए",
   "ui.pin": "ऊपर पिन करें",
   "ui.unpin": "अनपिन करें",
+  "ui.copyLink": "लिंक कॉपी करें",
+  "ui.linkCopied": "लिंक कॉपी किया गया",
   "ui.openOnX": "पोस्ट X पर खोलें",
   "ui.category": "श्रेणी",
   "ui.chooseCategory": "श्रेणियों में जोड़ें",

@@ -29,6 +29,8 @@
   "ui.pinned": "מוצמדים",
   "ui.pin": "הצמדה לראש הדף",
   "ui.unpin": "ביטול הצמדה",
+  "ui.copyLink": "העתקת קישור",
+  "ui.linkCopied": "הקישור הועתק",
   "ui.openOnX": "פתיחת הפוסט ב-X",
   "ui.category": "קטגוריה",
   "ui.chooseCategory": "הוספה לקטגוריות",

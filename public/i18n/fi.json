@@ -29,6 +29,8 @@
   "ui.pinned": "Kiinnitetyt",
   "ui.pin": "Kiinnitä ylös",
   "ui.unpin": "Poista kiinnitys",
+  "ui.copyLink": "Kopioi linkki",
+  "ui.linkCopied": "Linkki kopioitu",
   "ui.openOnX": "Avaa julkaisu X:ssä",
   "ui.category": "Luokka",
   "ui.chooseCategory": "Lisää luokkiin",

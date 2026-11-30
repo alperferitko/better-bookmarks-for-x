@@ -29,6 +29,8 @@
   "ui.pinned": "Vastgezet",
   "ui.pin": "Bovenaan vastzetten",
   "ui.unpin": "Losmaken",
+  "ui.copyLink": "Link kopiëren",
+  "ui.linkCopied": "Link gekopieerd",
   "ui.openOnX": "Post openen op X",
   "ui.category": "Categorie",
   "ui.chooseCategory": "Toevoegen aan categorieën",

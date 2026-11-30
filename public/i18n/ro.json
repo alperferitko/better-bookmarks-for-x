@@ -29,6 +29,8 @@
   "ui.pinned": "Fixate",
   "ui.pin": "Fixează sus",
   "ui.unpin": "Anulează fixarea",
+  "ui.copyLink": "Copiază linkul",
+  "ui.linkCopied": "Link copiat",
   "ui.openOnX": "Deschide postarea pe X",
   "ui.category": "Categorie",
   "ui.chooseCategory": "Adaugă la categorii",

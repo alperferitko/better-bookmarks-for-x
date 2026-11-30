@@ -29,6 +29,8 @@
   "ui.pinned": "سنجاق‌شده",
   "ui.pin": "سنجاق در بالا",
   "ui.unpin": "برداشتن سنجاق",
+  "ui.copyLink": "کپی پیوند",
+  "ui.linkCopied": "پیوند کپی شد",
   "ui.openOnX": "باز کردن پست در X",
   "ui.category": "دسته‌بندی",
   "ui.chooseCategory": "افزودن به دسته‌بندی‌ها",

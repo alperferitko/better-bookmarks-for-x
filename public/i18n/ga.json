@@ -29,6 +29,8 @@
   "ui.pinned": "Greamaithe",
   "ui.pin": "Greamaigh ar barr",
   "ui.unpin": "Díghreamaigh",
+  "ui.copyLink": "Cóipeáil nasc",
+  "ui.linkCopied": "Nasc cóipeáilte",
   "ui.openOnX": "Oscail an poist ar X",
   "ui.category": "Catagóir",
   "ui.chooseCategory": "Cuir le catagóirí",

@@ -29,6 +29,8 @@
   "ui.pinned": "Kitűzött",
   "ui.pin": "Kitűzés felülre",
   "ui.unpin": "Kitűzés megszüntetése",
+  "ui.copyLink": "Link másolása",
+  "ui.linkCopied": "Link kimásolva",
   "ui.openOnX": "Bejegyzés megnyitása az X-en",
   "ui.category": "Kategória",
   "ui.chooseCategory": "Hozzáadás kategóriákhoz",

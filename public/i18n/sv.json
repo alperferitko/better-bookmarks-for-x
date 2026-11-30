@@ -29,6 +29,8 @@
   "ui.pinned": "Fästa",
   "ui.pin": "Fäst överst",
   "ui.unpin": "Ta bort fästning",
+  "ui.copyLink": "Kopiera länk",
+  "ui.linkCopied": "Länk kopierad",
   "ui.openOnX": "Öppna inlägget på X",
   "ui.category": "Kategori",
   "ui.chooseCategory": "Lägg till i kategorier",

@@ -162,7 +162,8 @@ svg { flex: none; }
 .stat[data-on="reposted"] { color: var(--reposted); }
 .actions { display: flex; flex: none; align-items: center; margin-left: auto; }
 /* A narrow card keeps the one line by giving up room, then the view count. */
-@container (max-width: 360px) { .stats { gap: 4px 12px; } }
+@container (max-width: 360px) { .stats { gap: 4px 12px; } .actions .icon { min-width: 32px; padding: 0 7px; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 
 .icon { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 36px; height: 36px; padding: 0 9px; border-radius: 999px; color: var(--sub); }

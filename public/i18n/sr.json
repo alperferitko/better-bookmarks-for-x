@@ -29,6 +29,8 @@
   "ui.pinned": "Закачено",
   "ui.pin": "Закачи при врху",
   "ui.unpin": "Откачи",
+  "ui.copyLink": "Копирај везу",
+  "ui.linkCopied": "Веза копирана",
   "ui.openOnX": "Отвори објаву на X-у",
   "ui.category": "Категорија",
   "ui.chooseCategory": "Додај у категорије",

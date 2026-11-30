@@ -29,6 +29,8 @@
   "ui.pinned": "Fixades",
   "ui.pin": "Fixa a dalt",
   "ui.unpin": "Deixa de fixar",
+  "ui.copyLink": "Copia l'enllaç",
+  "ui.linkCopied": "Enllaç copiat",
   "ui.openOnX": "Obre la publicació a X",
   "ui.category": "Categoria",
   "ui.chooseCategory": "Afegeix a categories",

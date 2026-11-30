@@ -29,6 +29,8 @@
   "ui.pinned": "பின் செய்தவை",
   "ui.pin": "மேலே பின் செய்",
   "ui.unpin": "பின்னை நீக்கு",
+  "ui.copyLink": "இணைப்பை நகலெடு",
+  "ui.linkCopied": "இணைப்பு நகலெடுக்கப்பட்டது",
   "ui.openOnX": "X-இல் போஸ்ட்டைத் திற",
   "ui.category": "வகை",
   "ui.chooseCategory": "வகைகளில் சேர்",

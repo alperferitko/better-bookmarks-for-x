@@ -29,6 +29,8 @@
   "ui.pinned": "고정됨",
   "ui.pin": "맨 위에 고정",
   "ui.unpin": "고정 해제",
+  "ui.copyLink": "링크 복사",
+  "ui.linkCopied": "링크 복사됨",
   "ui.openOnX": "X에서 게시물 열기",
   "ui.category": "카테고리",
   "ui.chooseCategory": "카테고리에 추가",

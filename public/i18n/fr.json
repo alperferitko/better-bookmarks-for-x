@@ -29,6 +29,8 @@
   "ui.pinned": "Épinglés",
   "ui.pin": "Épingler en haut",
   "ui.unpin": "Désépingler",
+  "ui.copyLink": "Copier le lien",
+  "ui.linkCopied": "Lien copié",
   "ui.openOnX": "Ouvrir le post sur X",
   "ui.category": "Catégorie",
   "ui.chooseCategory": "Ajouter aux catégories",

@@ -29,6 +29,8 @@
   "ui.pinned": "Festet",
   "ui.pin": "Fest øverst",
   "ui.unpin": "Løsne",
+  "ui.copyLink": "Kopier lenke",
+  "ui.linkCopied": "Lenke kopiert",
   "ui.openOnX": "Åpne innlegget på X",
   "ui.category": "Kategori",
   "ui.chooseCategory": "Legg til i kategorier",

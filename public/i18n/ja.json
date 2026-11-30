@@ -29,6 +29,8 @@
   "ui.pinned": "固定済み",
   "ui.pin": "先頭に固定",
   "ui.unpin": "固定を解除",
+  "ui.copyLink": "リンクをコピー",
+  "ui.linkCopied": "リンクをコピーしました",
   "ui.openOnX": "Xでポストを開く",
   "ui.category": "カテゴリ",
   "ui.chooseCategory": "カテゴリに追加",

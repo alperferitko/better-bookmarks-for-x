@@ -1,8 +1,8 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { getLocale, languageName, t } from '@/lib/i18n';
 import type { Bookmark, Category, Tweet } from '@/lib/types';
 import { cardMedia, formatCount, formatDate, segments } from '@/lib/ui/model';
-import { BookmarkIcon, EditIcon, FolderIcon, LikeIcon, PinIcon, ReplyIcon, RepostIcon, TrashIcon, ViewsIcon } from './icons';
+import { BookmarkIcon, CheckIcon, EditIcon, FolderIcon, LinkIcon, LikeIcon, PinIcon, ReplyIcon, RepostIcon, TrashIcon, ViewsIcon } from './icons';
 import { MediaStrip } from './Media';
 import { CategoryIcon, CategoryMenu, Popover } from './Popover';
 
@@ -24,11 +24,54 @@ export type PostHandlers = {
 type ActionsProps = PostHandlers & {
   bookmark: Bookmark;
   categories: Category[];
-  /** X's own page already has a bookmark button, so ours is left out there. */
+  /** X's own page already has a bookmark button, and "Copy link" in its share menu, so ours are left out there. */
   withRemove?: boolean;
 };
 
-/** The buttons this extension adds under a post: categories, pin and remove. */
+/** Copies text the old way, for when the clipboard API is refused (the page is not focused, or a policy blocks it). */
+function copyByHand(text: string): boolean {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+  document.body.append(area);
+  area.select();
+  try {
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    area.remove();
+  }
+}
+
+/** Puts the post's address on the clipboard, and shows a tick for a moment when it is there. */
+function CopyLink({ url }: { url: string }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 1500);
+    return () => clearTimeout(timer);
+  }, [copied]);
+  const label = copied ? t('ui.linkCopied') : t('ui.copyLink');
+  const copy = () =>
+    void navigator.clipboard.writeText(url).then(
+      () => setCopied(true),
+      () => copyByHand(url) && setCopied(true),
+    );
+  return (
+    <>
+      <button class={copied ? 'icon active' : 'icon'} type="button" aria-label={label} title={label} onClick={copy}>
+        {copied ? <CheckIcon /> : <LinkIcon />}
+      </button>
+      <span class="sr-only" role="status">
+        {copied ? t('ui.linkCopied') : ''}
+      </span>
+    </>
+  );
+}
+
+/** The buttons this extension adds under a post: categories, copy link, pin and remove. */
 export function PostActions({ bookmark, categories, withRemove = true, onPin, onCategory, onCreateCategory, onRemove }: ActionsProps) {
   const mine = categories.filter((c) => bookmark.categoryIds.includes(c.id));
   const pinLabel = bookmark.pinned ? t('ui.unpin') : t('ui.pin');
@@ -44,6 +87,7 @@ export function PostActions({ bookmark, categories, withRemove = true, onPin, on
           />
         )}
       </Popover>
+      {withRemove && <CopyLink key={bookmark.id} url={bookmark.url} />}
       <button class={bookmark.pinned ? 'icon active' : 'icon'} type="button" aria-pressed={bookmark.pinned} aria-label={pinLabel} title={pinLabel} data-tip="pin" onClick={() => onPin(bookmark.id, !bookmark.pinned)}>
         <PinIcon filled={bookmark.pinned} />
       </button>

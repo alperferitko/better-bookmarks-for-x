@@ -29,6 +29,8 @@
   "ui.pinned": "Disemat",
   "ui.pin": "Semat ke atas",
   "ui.unpin": "Nyahsemat",
+  "ui.copyLink": "Salin pautan",
+  "ui.linkCopied": "Pautan disalin",
   "ui.openOnX": "Buka siaran di X",
   "ui.category": "Kategori",
   "ui.chooseCategory": "Tambah ke kategori",

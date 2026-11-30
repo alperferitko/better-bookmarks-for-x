@@ -279,4 +279,39 @@ describe('Card', () => {
     click(done.querySelector('.stats [role="menuitem"]'));
     expect(onRepost).toHaveBeenLastCalledWith('1', false);
   });
+  it('copies the link of the post and says so for a moment', async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    const root = mount(bookmark());
+    click(button(root, 'Copy link'));
+    expect(writeText).toHaveBeenCalledWith('https://x.com/someone/status/1');
+    await act(async () => {});
+    expect(button(root, 'Link copied')).not.toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(button(root, 'Copy link')).not.toBeNull();
+    vi.useRealTimers();
+  });
+
+  it('copies a working link for a post whose content has not come yet', () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    const root = mount(bookmark({ incomplete: true, text: '', url: 'https://x.com/i/status/1', author: { id: '', name: '', handle: '', avatarUrl: '' } }));
+    click(button(root, 'Copy link'));
+    expect(writeText).toHaveBeenCalledWith('https://x.com/i/status/1');
+  });
+  it('falls back to the old way of copying when the clipboard is refused', async () => {
+    const writeText = vi.fn(() => Promise.reject(new Error('Document is not focused')));
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
+    const execCommand = vi.fn(() => true);
+    Object.defineProperty(document, 'execCommand', { value: execCommand, configurable: true });
+    const root = mount(bookmark());
+    click(button(root, 'Copy link'));
+    await act(async () => {});
+    expect(execCommand).toHaveBeenCalledWith('copy');
+    expect(button(root, 'Link copied')).not.toBeNull();
+    expect(root.querySelector('[role="status"]')!.textContent).toBe('Link copied');
+  });
 });

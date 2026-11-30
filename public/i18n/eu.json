@@ -29,6 +29,8 @@
   "ui.pinned": "Finkatuak",
   "ui.pin": "Finkatu goian",
   "ui.unpin": "Desfinkatu",
+  "ui.copyLink": "Kopiatu esteka",
+  "ui.linkCopied": "Esteka kopiatu da",
   "ui.openOnX": "Ireki argitalpena X-en",
   "ui.category": "Kategoria",
   "ui.chooseCategory": "Gehitu kategoriei",
