@@ -1,4 +1,4 @@
-import { themeFromPage, type Theme } from './model';
+import { rgbaOf, themeFromPage, type Theme } from './model';
 
 /**
  * Where things are on X's own page. X serves two web clients: the old one,
@@ -194,10 +194,37 @@ export function pageTheme(doc: Document = document): Theme {
   const main = doc.querySelector('main');
   for (let el = main?.parentElement; el && el !== doc.body && el !== doc.documentElement; el = el.parentElement) boxes.push(el);
   if (main) boxes.push(main);
+  const readable = sRgb(doc);
   return themeFromPage(
-    boxes.map((el) => styleOf(el).backgroundColor),
-    styleOf(doc.body).color,
+    boxes.map((el) => readable(styleOf(el).backgroundColor)),
+    readable(styleOf(doc.body).color),
   );
+}
+
+/**
+ * Turns a computed colour that rgbaOf cannot read (lab(), lch(), a
+ * color-mix() Chrome keeps as it is, …) into rgba() by having the browser
+ * paint it on a one-pixel canvas and reading the pixel back. A colour rgbaOf
+ * reads, or one the canvas cannot paint, is given back unchanged.
+ */
+function sRgb(doc: Document): (color: string) => string {
+  let context: CanvasRenderingContext2D | null | undefined;
+  return (color) => {
+    if (rgbaOf(color) || !/^[a-z-]+\(/i.test(color.trim())) return color;
+    try {
+      context ??= doc.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      if (!context) return color;
+      context.clearRect(0, 0, 1, 1);
+      // A colour the canvas does not know leaves fillStyle as it was: transparent, so nothing is painted.
+      context.fillStyle = 'rgba(0, 0, 0, 0)';
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data;
+      return `rgba(${r}, ${g}, ${b}, ${(a ?? 0) / 255})`;
+    } catch {
+      return color;
+    }
+  };
 }
 
 /**

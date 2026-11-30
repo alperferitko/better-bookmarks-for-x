@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import type { Media } from '../types';
-import { bookmarksTabSelected, cardMedia, distribute, estimateHeight, pack, formatCount, formatDuration, inAppRoute, isOpaque, isPostPath, mediaRatio, nextHistoryState, segments, themeFromBackground, themeFromPage, tweetIdOf, viewFilter, viewTitleKey } from './model';
+import { bookmarksTabSelected, cardMedia, distribute, estimateHeight, pack, formatCount, formatDuration, inAppRoute, isOpaque, rgbaOf, isPostPath, mediaRatio, nextHistoryState, segments, themeFromBackground, themeFromPage, tweetIdOf, viewFilter, viewTitleKey } from './model';
 
 const photo = (n: number): Media => ({ type: 'photo', previewUrl: `https://pbs.twimg.com/media/${n}.jpg`, width: 10, height: 10 });
 
@@ -240,5 +240,44 @@ describe('inAppRoute', () => {
   });
   it('gives null for something that is not an address', () => {
     expect(inAppRoute('http://[', origin, true)).toBeNull();
+  });
+});
+
+describe('rgbaOf', () => {
+  it('reads rgb() in both its comma and space forms', () => {
+    expect(rgbaOf('rgb(255, 255, 255)')).toEqual([255, 255, 255, 1]);
+    expect(rgbaOf('rgba(0, 0, 0, 0)')).toEqual([0, 0, 0, 0]);
+    expect(rgbaOf('rgb(21 32 43 / 0.5)')).toEqual([21, 32, 43, 0.5]);
+    expect(rgbaOf('transparent')).toEqual([0, 0, 0, 0]);
+  });
+  // The new client is built with Tailwind v4, whose colours Chrome keeps in their own space when it computes them.
+  it('turns oklch(), oklab() and color(srgb …) into sRGB', () => {
+    expect(rgbaOf('oklch(1 0 0)')).toEqual([255, 255, 255, 1]);
+    expect(rgbaOf('oklch(0 0 0)')).toEqual([0, 0, 0, 1]);
+    expect(rgbaOf('oklch(100% 0 none)')).toEqual([255, 255, 255, 1]);
+    expect(rgbaOf('oklab(0.2 0 0 / 0)')?.[3]).toBe(0);
+    expect(rgbaOf('oklch(0.2385 0.0264 248.99)')).toEqual([21, 32, 43, 1]);
+    expect(rgbaOf('oklab(0.2385 -0.00947 -0.02465 / 0.8)')).toEqual([21, 32, 43, 0.8]);
+    expect(rgbaOf('color(srgb 0.08 0.13 0.17)')).toEqual([20, 33, 43, 1]);
+    expect(rgbaOf('color(srgb 1 1 1 / 50%)')).toEqual([255, 255, 255, 0.5]);
+  });
+  it('gives null for what it cannot read', () => {
+    expect(rgbaOf('')).toBeNull();
+    expect(rgbaOf('nonsense')).toBeNull();
+    expect(rgbaOf('lab(50 0 0)')).toBeNull();
+    expect(rgbaOf('rgb(1, 2)')).toBeNull();
+  });
+});
+
+describe('the theme from the new client’s colours', () => {
+  it('reads oklch(), oklab() and color() backgrounds and text', () => {
+    expect(themeFromBackground('oklch(1 0 0)')).toBe('light');
+    expect(themeFromBackground('color(srgb 0.08 0.13 0.17)')).toBe('dim');
+    expect(themeFromBackground('oklch(0 0 0)')).toBe('dark');
+    expect(isOpaque('oklch(1 0 0)')).toBe(true);
+    expect(isOpaque('oklab(0.2 0 0 / 0)')).toBe(false);
+    expect(themeFromPage(['oklab(0.2 0 0 / 0)', 'oklch(1 0 0)'], 'oklch(0.19 0.013 248.5)')).toBe('light');
+    expect(themeFromPage(['oklab(0.2 0 0 / 0)'], 'oklch(0.19 0.013 248.5)')).toBe('light');
+    expect(themeFromPage(['oklab(0.2 0 0 / 0)'], 'oklch(0.93 0 0)')).toBe('dark');
   });
 });

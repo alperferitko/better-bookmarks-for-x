@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { afterHydration, askForViewer, bookmarkButtonToAdd, isNewClient, keepConnected, viewParent, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, postsIn, sidebarOf, viewerFrom } from './page';
 import { bookmarksTabSelected, tweetIdOf } from './model';
 
@@ -198,6 +198,9 @@ describe('postsIn', () => {
 });
 
 describe('pageTheme', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
   it('reads the old client’s body colour', () => {
     const doc = oldPage();
     doc.body.style.backgroundColor = 'rgb(21, 32, 43)';
@@ -207,6 +210,40 @@ describe('pageTheme', () => {
     const doc = newPage();
     (doc.querySelector('main')!.parentElement!.parentElement as HTMLElement).style.backgroundColor = 'rgb(255, 255, 255)';
     expect(pageTheme(doc)).toBe('light');
+  });
+  it('reads the new client’s oklch() and oklab() colours', () => {
+    const doc = newPage();
+    const real = window.getComputedStyle.bind(window);
+    const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((el) => {
+      const style = real(el);
+      const colours: Record<string, string> = { backgroundColor: el === doc.documentElement ? 'oklch(1 0 0)' : 'oklab(0.2 0 0 / 0)', color: 'oklch(0.19 0.013 248.5)' };
+      return new Proxy(style, { get: (target, key) => (typeof key === 'string' && key in colours ? colours[key] : Reflect.get(target, key)) });
+    });
+    expect(pageTheme(doc)).toBe('light');
+    expect(computed).toHaveBeenCalled();
+  });
+  it('has the browser turn any other colour (lab(), color-mix() …) into sRGB by painting it', () => {
+    const doc = newPage();
+    const real = window.getComputedStyle.bind(window);
+    const computed = vi.spyOn(window, 'getComputedStyle').mockImplementation((el) => {
+      const style = real(el);
+      const background = el === doc.body ? 'lab(100 0 0)' : 'rgba(0, 0, 0, 0)';
+      return new Proxy(style, { get: (target, key) => (key === 'backgroundColor' ? background : Reflect.get(target, key)) });
+    });
+    // jsdom paints nothing; a canvas that paints the colour it is given as white stands in for the browser's.
+    const painted: string[] = [];
+    const context = {
+      fillStyle: '',
+      clearRect: () => {},
+      fillRect() {
+        painted.push(this.fillStyle);
+      },
+      getImageData: () => ({ data: Uint8ClampedArray.from([255, 255, 255, 255]) }),
+    };
+    const canvas = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context as unknown as CanvasRenderingContext2D);
+    expect(pageTheme(doc)).toBe('light');
+    expect(painted).toContain('lab(100 0 0)');
+    expect(canvas).toHaveBeenCalled();
   });
   it('takes a colour painted on <html>', () => {
     const doc = newPage();

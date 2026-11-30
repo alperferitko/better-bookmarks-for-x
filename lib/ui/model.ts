@@ -2,10 +2,87 @@ import type { Media } from '../types';
 
 export type Theme = 'light' | 'dim' | 'dark';
 
-const channels = (color: string): [number, number, number] | null => {
-  const rgb = /rgba?\(\s*(\d+)\D+(\d+)\D+(\d+)/.exec(color);
-  return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : null;
-};
+/** A colour as sRGB bytes (0-255) and an alpha (0-1). */
+export type Rgba = [number, number, number, number];
+
+/** One number of a CSS colour: a percentage is a share of `full`, 'none' is zero. */
+function amount(token: string | undefined, full: number): number | null {
+  if (token === undefined) return null;
+  if (token === 'none') return 0;
+  const match = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%|deg)?$/.exec(token);
+  if (!match) return null;
+  const value = Number(match[1]);
+  return match[2] === '%' ? (value / 100) * full : value;
+}
+
+const byte = (unit: number) => Math.round(Math.min(1, Math.max(0, unit)) * 255);
+/** sRGB's gamma, from light as measured to the value a screen is sent. */
+const encode = (linear: number) => (linear <= 0.0031308 ? 12.92 * linear : 1.055 * linear ** (1 / 2.4) - 0.055);
+
+/** OKLab to sRGB, by the formulas of its author (Björn Ottosson). */
+function fromOklab(l: number, a: number, b: number): [number, number, number] {
+  const cube = (x: number) => x * x * x;
+  const long = cube(l + 0.3963377774 * a + 0.2158037573 * b);
+  const medium = cube(l - 0.1055613458 * a - 0.0638541728 * b);
+  const short = cube(l - 0.0894841775 * a - 1.291485548 * b);
+  return [
+    byte(encode(4.0767416621 * long - 3.3077115913 * medium + 0.2309699292 * short)),
+    byte(encode(-1.2684380046 * long + 2.6097574011 * medium - 0.3413193965 * short)),
+    byte(encode(-0.0041960863 * long - 0.7034186147 * medium + 1.707614701 * short)),
+  ];
+}
+
+/**
+ * A computed CSS colour as sRGB, or null when it is in a form not read here.
+ * The old client's colours come as rgb(). The new one is built with Tailwind
+ * v4, whose colours Chrome keeps in their own space when it computes them:
+ * oklch(), oklab() (also what color-mix() gives) or color(srgb …).
+ */
+export function rgbaOf(color: string): Rgba | null {
+  const text = color.trim().toLowerCase();
+  if (text === 'transparent') return [0, 0, 0, 0];
+  const call = /^([a-z]+)\((.*)\)$/.exec(text);
+  if (!call) return null;
+  const [main = '', alphaText, extra] = call[2]!.split('/');
+  if (extra !== undefined) return null;
+  const parts = main.replace(/,/g, ' ').trim().split(/\s+/);
+  const space = call[1] === 'color' ? parts.shift() : call[1];
+  // The old comma form puts the alpha fourth.
+  const alphaToken = alphaText?.trim() ?? (parts.length === 4 ? parts.pop() : undefined);
+  if (parts.length !== 3) return null;
+  const alpha = alphaToken === undefined ? 1 : amount(alphaToken, 1);
+  if (alpha === null) return null;
+  const rgb = channelsIn(space, parts);
+  return rgb ? [...rgb, Math.min(1, Math.max(0, alpha))] : null;
+}
+
+/** The three channels of a colour in `space`, as sRGB bytes. */
+function channelsIn(space: string | undefined, parts: string[]): [number, number, number] | null {
+  // A percentage of a, b or chroma is a share of 0.4 in OKLab and OKLCh.
+  const full = space === 'rgb' || space === 'rgba' ? [255, 255, 255] : space === 'oklab' || space === 'oklch' ? [1, 0.4, space === 'oklch' ? 360 : 0.4] : [1, 1, 1];
+  const values = parts.map((part, index) => amount(part, full[index]!));
+  if (values.some((value) => value === null)) return null;
+  const [x, y, z] = values as [number, number, number];
+  switch (space) {
+    case 'rgb':
+    case 'rgba':
+      return [byte(x / 255), byte(y / 255), byte(z / 255)];
+    // display-p3 is a little wider than sRGB; read as sRGB, its colours are close enough to tell a theme.
+    case 'srgb':
+    case 'display-p3':
+      return [byte(x), byte(y), byte(z)];
+    case 'srgb-linear':
+      return [byte(encode(x)), byte(encode(y)), byte(encode(z))];
+    case 'oklab':
+      return fromOklab(x, y, z);
+    case 'oklch': {
+      const hue = (z * Math.PI) / 180;
+      return fromOklab(x, y * Math.cos(hue), y * Math.sin(hue));
+    }
+    default:
+      return null;
+  }
+}
 
 /**
  * X has three themes; the page background tells which one is on. Dim is a dark
@@ -13,7 +90,7 @@ const channels = (color: string): [number, number, number] | null => {
  * it is red, since the new client may use a slightly different shade.
  */
 export function themeFromBackground(color: string): Theme {
-  const rgb = channels(color);
+  const rgb = rgbaOf(color);
   if (!rgb) return 'dark';
   const [r, g, b] = rgb;
   const light = (r + g + b) / 3 > 128;
@@ -23,9 +100,8 @@ export function themeFromBackground(color: string): Theme {
 
 /** Whether a computed background colour paints anything ('transparent' and a zero alpha do not). */
 export function isOpaque(color: string): boolean {
-  if (!channels(color)) return false;
-  const alpha = /rgba\([^)]*,\s*([\d.]+)\s*\)/.exec(color)?.[1];
-  return alpha === undefined || Number(alpha) > 0;
+  const rgba = rgbaOf(color);
+  return rgba !== null && rgba[3] > 0;
 }
 
 /**
@@ -36,7 +112,7 @@ export function isOpaque(color: string): boolean {
 export function themeFromPage(backgrounds: string[], text: string): Theme {
   const painted = backgrounds.find(isOpaque);
   if (painted) return themeFromBackground(painted);
-  const rgb = channels(text);
+  const rgb = rgbaOf(text);
   if (!rgb) return 'dark';
   return (rgb[0] + rgb[1] + rgb[2]) / 3 > 128 ? 'dark' : 'light';
 }
