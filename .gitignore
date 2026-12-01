@@ -12,3 +12,6 @@ CLAUDE.local.md
 
 # Store packages
 /store/
+
+# Early-warning watcher: snapshots, chunk cache, the canary's signed-in browser profile
+scripts/watch/.state/
