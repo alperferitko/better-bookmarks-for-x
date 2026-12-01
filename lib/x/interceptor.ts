@@ -1,4 +1,4 @@
-import { classifyRequest, graphqlRequest, type XOperation } from './endpoints';
+import { classifyRequestLoosely, graphqlRequest, type XOperation } from './endpoints';
 import { createSsrReader, watchInlineScripts, type SsrResponse } from './ssr';
 
 export type InterceptorMessage =
@@ -156,7 +156,7 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
         const fromRequest = typeof input === 'object' && !(input instanceof URL) ? headersOf(input.headers) : {};
         noteApiRequest(url, { ...fromRequest, ...headersOf(init?.headers) }, requestBody);
       }
-      const operation = classifyRequest(url);
+      const operation = classifyRequestLoosely(url);
       if (operation) {
         if (operation === 'CreateBookmark') safePost({ source: 'bbx-interceptor', kind: 'saving', requestBody });
         promise
@@ -186,7 +186,7 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
     try {
       const href = String(url);
       if (graphqlRequest(href)) building.set(this, { url: href, headers: {} });
-      const operation = classifyRequest(href);
+      const operation = classifyRequestLoosely(href);
       if (operation) tracked.set(this, { url: href, operation });
     } catch {
       // Untracked requests simply pass through.
@@ -275,7 +275,7 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
       return;
     }
     const url = `https://api.x.com/graphql/${response.queryId}/${response.name}?variables=${encodeURIComponent(response.variables)}`;
-    const operation = classifyRequest(url);
+    const operation = classifyRequestLoosely(url);
     if (operation) safePost({ source: 'bbx-interceptor', kind: 'capture', operation, status: 200, url, requestBody: null, responseText: response.responseText, ssr: true });
   };
   try {

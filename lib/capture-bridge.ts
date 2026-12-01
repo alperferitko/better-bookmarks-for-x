@@ -1,8 +1,14 @@
 import type { CaptureEvent, Tweet } from './types';
 import type { InterceptorMessage } from './x/interceptor';
-import { findTweet, focalTweetIdOf, folderIdFromUrl, parseFolders, parseMutation, parseThread, parseTweets, parseTweetsDeep, safeJson } from './x/parse';
+import { operationNameOf } from './x/endpoints';
+import { findTweetLoosely, focalTweetIdOf, folderIdFromUrl, isBookmarkListShape, parseFolders, parseListed, parseListedDeep, parseMutation, parseThread, safeJson } from './x/parse';
 
 const SEEN_LIMIT = 300;
+
+/** Says on the console (only there) that posts were read by the fallback reader: X has most likely renamed something. */
+function noteFallback(operation: string, url: string, count: number): void {
+  console.info(`[bbx] read ${count} post(s) with the fallback reader (${operation} ${operationNameOf(url) || url}): X has likely changed its format`);
+}
 
 type Options = {
   send: (event: CaptureEvent) => void;
@@ -37,7 +43,7 @@ export function createBridge({ send, idle }: Options) {
     if (known) return known;
     for (const text of unread) {
       if (!text.includes(id)) continue;
-      const tweet = findTweet(safeJson(text), id);
+      const tweet = findTweetLoosely(safeJson(text), id);
       if (tweet) return tweet;
     }
     return null;
@@ -48,7 +54,9 @@ export function createBridge({ send, idle }: Options) {
     idle(() => {
       if (!unread.delete(text)) return;
       const json = safeJson(text);
-      remember(parseTweetsDeep(json));
+      const { tweets, fallback } = parseListedDeep(json);
+      if (fallback) noteFallback('Timeline', url, tweets.length);
+      remember(tweets);
       if (!url.includes('/TweetDetail')) return;
       // The old client names the opened post in the address; the new one may not, but its response still shows it.
       const focalId = focalTweetId(url) ?? focalTweetIdOf(json);
@@ -58,19 +66,44 @@ export function createBridge({ send, idle }: Options) {
     });
   };
 
-  const readBookmarkList = (message: Extract<InterceptorMessage, { kind: 'capture' }>) => {
+  const readBookmarkList = (message: Extract<InterceptorMessage, { kind: 'capture' }>, parsed?: unknown) => {
     const health = (ok: boolean) => send({ kind: 'health', operation: message.operation, ok, status: message.status });
     if (message.status !== 200) return health(false);
-    const json = safeJson(message.responseText);
+    const json = parsed ?? safeJson(message.responseText);
     if (json === null) return health(false);
-    const tweets = parseTweets(json);
+    const { tweets, fallback } = parseListed(json);
     // Tweets are mentioned but none could be read: X has most likely changed its format.
     if (tweets.length === 0 && message.responseText.includes('"tweet_results"')) return health(false);
     health(true);
     if (tweets.length === 0) return;
+    if (fallback) noteFallback(message.operation, message.url, tweets.length);
     remember(tweets);
-    const folderId = message.operation === 'BookmarkFolderTimeline' ? folderIdFromUrl(message.url) : null;
+    // A renamed folder list still names its folder in the request's variables.
+    const folderId = message.operation === 'BookmarkFolderTimeline' || message.operation === 'Unknown' ? folderIdFromUrl(message.url) : null;
     send(folderId ? { kind: 'bookmarks', tweets, folderId } : { kind: 'bookmarks', tweets });
+  };
+
+  /**
+   * An operation the extension does not know by name (X may have renamed
+   * one). It is read when the browser is idle, like a timeline; if its shape
+   * is a bookmark list, it is taken as one, otherwise its posts are only
+   * remembered, as a timeline's are.
+   */
+  const readUnknown = (message: Extract<InterceptorMessage, { kind: 'capture' }>) => {
+    if (message.status !== 200) return;
+    const text = message.responseText;
+    unread.add(text);
+    idle(() => {
+      if (!unread.delete(text)) return;
+      const json = safeJson(text);
+      if (json === null) return;
+      if (isBookmarkListShape(json, operationNameOf(message.url))) {
+        console.info(`[bbx] took the unknown operation ${operationNameOf(message.url) || message.url} as a bookmark list, by its shape`);
+        return readBookmarkList(message, json);
+      }
+      const { tweets } = parseListedDeep(json);
+      remember(tweets);
+    });
   };
 
   return {
@@ -83,6 +116,9 @@ export function createBridge({ send, idle }: Options) {
         case 'Bookmarks':
         case 'BookmarkFolderTimeline':
           readBookmarkList(message);
+          return;
+        case 'Unknown':
+          readUnknown(message);
           return;
         case 'BookmarkFoldersSlice': {
           if (message.status !== 200) return;

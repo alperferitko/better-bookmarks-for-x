@@ -281,7 +281,7 @@ export function findTweet(response: unknown, id: string): Tweet | null {
 
 /** The follow-up tweets the root's author added to the same conversation, oldest first. */
 export function parseThread(response: unknown, rootId: string): Tweet[] {
-  const tweets = parseTweets(response);
+  const tweets = parseListed(response).tweets;
   const root = tweets.find((t) => t.id === rootId);
   if (!root) return [];
   const later = (id: string) => {
@@ -356,4 +356,219 @@ export function folderIdFromUrl(url: string): string | null {
   } catch {
     return null;
   }
+}
+
+// --- when X renames something -------------------------------------------------
+//
+// The readers above know X's operation names and the keys posts sit under
+// (tweet_results, tweet_result_by_rest_id, …). When X renames one, they find
+// nothing, and without a fallback the data is silently lost until a release.
+// The fallback below looks for post-shaped objects anywhere in the JSON
+// instead. A post it can read in full (the post object itself kept its shape)
+// is as good as one the exact readers find; one it can only partly read is
+// marked `partial`, shown with what is known, and completed by the next
+// response that carries it in a known shape.
+
+/** How deep and how wide the fallback walks, so an unexpected response costs a bounded amount. */
+const WALK_LIMITS = { depth: 48, nodes: 250_000 };
+
+const ID = /^\d{1,25}$/;
+const HANDLE = /^\w{1,15}$/;
+
+/** Keys under which a post carries other posts: never mistaken for the post's own author. */
+const OTHER_POSTS = /quot|retweet|repost|parent|reply|thread|conversation/i;
+
+const asId = (value: unknown): string | null => (typeof value === 'string' && ID.test(value) ? value : null);
+const firstString = (...values: unknown[]): string | null => (values.find((v) => typeof v === 'string') as string | undefined) ?? null;
+
+/** The user in either schema family: a handle, and whatever else is there. */
+function looseUser(node: Json): Tweet['author'] | null {
+  const handle = firstString(node.core?.screen_name, node.legacy?.screen_name, node.screen_name, node.handle, node.username);
+  if (!handle || !HANDLE.test(handle)) return null;
+  const name = firstString(node.core?.name, node.legacy?.name, node.name);
+  const avatar = firstString(node.avatar?.image_url, node.legacy?.profile_image_url_https, node.profile_image_url_https, node.avatar_url);
+  return { id: asId(node.rest_id) ?? asId(node.id_str) ?? asId(node.id) ?? '', name: name || handle, handle, avatarUrl: avatar ?? '' };
+}
+
+/** The post's author: a user object a few levels down, not inside a quoted or reposted post. */
+function looseAuthor(post: Json): Tweet['author'] | null {
+  let level: Json[] = [post];
+  for (let depth = 0; depth < 4 && level.length > 0; depth++) {
+    const next: Json[] = [];
+    for (const node of level) {
+      for (const [key, value] of Object.entries(node)) {
+        if (!isObject(value) || Array.isArray(value) || OTHER_POSTS.test(key)) continue;
+        const user = looseUser(value);
+        if (user) return user;
+        next.push(value);
+      }
+    }
+    level = next.slice(0, 50);
+  }
+  return null;
+}
+
+/** The post's own text: on it, or one level down (details, legacy, a long post's note), never in a user. */
+function looseText(post: Json): string | null {
+  const note = post.note_tweet?.note_tweet_results?.result?.text;
+  if (typeof note === 'string') return note;
+  const own = firstString(post.full_text, post.text);
+  if (own !== null) return own;
+  for (const [key, value] of Object.entries(post)) {
+    if (!isObject(value) || Array.isArray(value) || OTHER_POSTS.test(key) || looseUser(value)) continue;
+    const inner = firstString(value.full_text, value.text);
+    if (inner !== null) return inner;
+  }
+  return null;
+}
+
+/**
+ * What can be read of a post-shaped object whose shape is not fully known: an
+ * id, a text and an author with a handle, at the least. Null for anything else.
+ */
+function looseTweet(node: Json): Tweet | null {
+  const id = asId(node.rest_id) ?? asId(node.id_str) ?? asId(node.legacy?.id_str) ?? asId(node.id);
+  if (!id) return null;
+  const rawText = looseText(node);
+  if (rawText === null) return null;
+  const author = looseAuthor(node);
+  if (!author) return null;
+  const legacy: Json = isObject(node.legacy) ? node.legacy : {};
+  const details: Json = isObject(node.details) ? node.details : {};
+  const createdMs = Number(details.created_at_ms ?? node.created_at_ms);
+  const createdText = firstString(legacy.created_at, node.created_at, details.created_at);
+  const rawMedia = [legacy.extended_entities?.media, node.media_entities2, node.extended_entities?.media, node.media].find(Array.isArray) ?? [];
+  let text = rawText;
+  try {
+    // Where the post still has a known shape, its text is cleaned up the same way.
+    if (isObject(node.legacy) || isObject(node.details)) text = tweetText(node);
+  } catch {
+    // Keep the raw text.
+  }
+  return {
+    id,
+    url: `https://x.com/${author.handle}/status/${id}`,
+    author,
+    text: decodeEntities(text).trim(),
+    createdAt: createdMs > 0 ? createdMs : (createdText ? Date.parse(createdText) : 0) || 0,
+    media: (rawMedia as unknown[]).map(toMedia).filter((m): m is Media => m !== null),
+    conversationId: asId(legacy.conversation_id_str) ?? asId(node.conversation_id_str) ?? id,
+    partial: true,
+  };
+}
+
+/** A post found by the fallback, with the object it was read from. */
+type Found = { tweet: Tweet; node: Json };
+
+/**
+ * Every post-shaped object in a response, in document order, each once. A
+ * post the exact reader can still read is read by it; anything else
+ * post-shaped is read loosely and marked partial. With `deep`, the posts
+ * inside posts (quoted, reposted) are listed too; without, only the
+ * outermost ones, as in a list.
+ */
+function walkPosts(response: unknown, deep: boolean): Found[] {
+  const found: Found[] = [];
+  const ids = new Set<string>();
+  let budget = WALK_LIMITS.nodes;
+  const walk = (node: unknown, depth: number): void => {
+    if (budget-- <= 0 || depth > WALK_LIMITS.depth) return;
+    if (Array.isArray(node)) {
+      for (const item of node) walk(item, depth + 1);
+      return;
+    }
+    if (!isObject(node)) return;
+    // A post whose own shape is known but whose author has moved is still read loosely.
+    const tweet = (isTweetNode(node) ? toTweet(node, !deep) : null) ?? looseTweet(node);
+    if (tweet) {
+      if (!ids.has(tweet.id)) {
+        ids.add(tweet.id);
+        found.push({ tweet, node });
+      }
+      if (!deep) return;
+    }
+    for (const value of Object.values(node)) walk(value, depth + 1);
+  };
+  walk(response, 0);
+  return found;
+}
+
+/** The fallback alone: every post-shaped object in a response (see walkPosts). */
+export function findPostsLoosely(response: unknown, deep = false): Tweet[] {
+  return walkPosts(response, deep).map((f) => f.tweet);
+}
+
+/**
+ * The posts listed in a response: the exact reader's, or when it finds none,
+ * the fallback's. `fallback` says which one answered, so a caller can note
+ * that X's format has drifted.
+ */
+export function parseListed(response: unknown): { tweets: Tweet[]; fallback: boolean } {
+  const tweets = parseTweets(response);
+  if (tweets.length > 0) return { tweets, fallback: false };
+  const loose = findPostsLoosely(response);
+  return { tweets: loose, fallback: loose.length > 0 };
+}
+
+/** Like parseListed, with the posts inside posts (see parseTweetsDeep). */
+export function parseListedDeep(response: unknown): { tweets: Tweet[]; fallback: boolean } {
+  const tweets = parseTweetsDeep(response);
+  if (tweets.length > 0) return { tweets, fallback: false };
+  const loose = findPostsLoosely(response, true);
+  return { tweets: loose, fallback: loose.length > 0 };
+}
+
+/** findTweet, then the fallback when X's shape has drifted. */
+export function findTweetLoosely(response: unknown, id: string): Tweet | null {
+  return findTweet(response, id) ?? findPostsLoosely(response, true).find((t) => t.id === id) ?? null;
+}
+
+/** Whether X says the signed-in user has bookmarked this post, in either client's shape; undefined when it does not say. */
+function bookmarkedFlag(node: Json): boolean | undefined {
+  const inner = isObject(node.tweet) ? node.tweet : node;
+  const flag = inner.perspective?.bookmarked ?? inner.legacy?.bookmarked ?? inner.bookmarked;
+  return typeof flag === 'boolean' ? flag : undefined;
+}
+
+const entryIdOf = (entry: Json): string => String(entry.entry_id ?? entry.entryId ?? '');
+const isCursorEntry = (entry: Json): boolean =>
+  /^cursor-/.test(entryIdOf(entry)) ||
+  /cursor/i.test(String(entry.content?.__typename ?? '')) ||
+  typeof (entry.content?.cursor_type ?? entry.content?.cursorType) === 'string';
+
+/**
+ * Whether a response is a list of the user's bookmarks, told by its shape
+ * rather than its name: a timeline (entries, with cursor entries to page on)
+ * whose post entries are bookmarks. They are, when the operation's name or a
+ * key on the way to the entries says so, or when X marks every listed post
+ * as bookmarked by the viewer. A home timeline has the same entries, which is
+ * why the bookmark mark is required too.
+ */
+export function isBookmarkListShape(response: unknown, operationName = ''): boolean {
+  let budget = WALK_LIMITS.nodes;
+  let verdict = false;
+  const named = /bookmark/i.test(operationName);
+  const walk = (node: unknown, path: string, depth: number): void => {
+    if (verdict || budget-- <= 0 || depth > WALK_LIMITS.depth || !isObject(node)) return;
+    if (Array.isArray(node)) {
+      const entries = node.filter((item): item is Json => isObject(item) && entryIdOf(item) !== '');
+      if (entries.length > 0 && entries.length === node.length) {
+        verdict = judgeEntries(entries, named || /bookmark/i.test(path));
+        if (verdict) return;
+      }
+      for (const item of node) walk(item, path, depth + 1);
+      return;
+    }
+    for (const [key, value] of Object.entries(node)) walk(value, `${path}/${key}`, depth + 1);
+  };
+  walk(response, '', 0);
+  return verdict;
+}
+
+function judgeEntries(entries: Json[], named: boolean): boolean {
+  if (!entries.some(isCursorEntry)) return false;
+  const posts = entries.filter((entry) => !isCursorEntry(entry)).flatMap((entry) => walkPosts(entry, false));
+  if (posts.length === 0) return false;
+  if (named) return true;
+  return posts.every(({ node }) => bookmarkedFlag(node) === true);
 }

@@ -76,6 +76,21 @@ describe('installInterceptor', () => {
     expect(posted).toEqual([]);
   });
 
+  it('forwards a post-reading operation it does not know by name, as Unknown, and nothing else unknown', async () => {
+    const posted: InterceptorMessage[] = [];
+    const { win } = fakeWindow(async () => new Response('{"data":{}}', { status: 200 }));
+    installInterceptor(win as never, (m) => posted.push(m));
+
+    await win.fetch('https://api.x.com/graphql/q/BookmarkTimelineV2?variables=%7B%7D');
+    await win.fetch('https://api.x.com/graphql/q/DataSaverMode');
+    await win.fetch('https://api.x.com/graphql/q/BookmarkAddV2', { method: 'POST', body: '{}' });
+    await flush();
+
+    expect(posted.map((m) => (m.kind === 'capture' ? [m.operation, m.url] : m.kind))).toEqual([
+      ['Unknown', 'https://api.x.com/graphql/q/BookmarkTimelineV2?variables=%7B%7D'],
+    ]);
+  });
+
   it('includes the request body of a fetch mutation', async () => {
     const posted: InterceptorMessage[] = [];
     const { win } = fakeWindow(async () => new Response('{}', { status: 200 }));

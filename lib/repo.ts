@@ -111,7 +111,10 @@ export async function upsertBookmarks(
       if (removed.has(tweet.id)) continue;
       const current = existing.get(tweet.id);
       if (current) {
-        const next: Bookmark = { ...current, ...tweet, incomplete: false, removedOnX: false };
+        // A partly read copy (see Tweet.partial) never replaces a fully read one; a full copy completes a partial one.
+        const keep = tweet.partial === true && !current.incomplete && current.partial !== true;
+        const next: Bookmark = keep ? { ...current, incomplete: false, removedOnX: false } : { ...current, ...tweet, incomplete: false, removedOnX: false };
+        if (tweet.partial !== true) delete next.partial;
         if (opts.categoryId !== undefined) {
           if (!current.categoryIds.includes(opts.categoryId)) {
             next.categoryIds = [...current.categoryIds, opts.categoryId];

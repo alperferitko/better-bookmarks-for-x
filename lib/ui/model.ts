@@ -1,4 +1,5 @@
 import type { Media } from '../types';
+import { postIdChain, resolveAnchor } from './anchors';
 
 export type Theme = 'light' | 'dim' | 'dark';
 
@@ -294,14 +295,10 @@ export function isPostPath(path: string): boolean {
  * list inside a link-like box whose data-href is the post's address, which a
  * quoted post's link cannot be mistaken for. Otherwise the first link to a
  * post is taken, which on both clients is the timestamp in the post's header.
+ * See postIdChain in anchors.ts.
  */
 export function tweetIdOf(article: Element): string | null {
-  const href =
-    article.querySelector('a[href*="/status/"]:has(time)')?.getAttribute('href') ??
-    article.closest('[role="link"][data-href*="/status/"]')?.getAttribute('data-href') ??
-    article.querySelector('a[href*="/status/"]')?.getAttribute('href') ??
-    '';
-  return /\/status\/(\d+)/.exec(href)?.[1] ?? null;
+  return resolveAnchor(postIdChain, article)?.value ?? null;
 }
 
 /**

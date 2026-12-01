@@ -101,6 +101,25 @@ describe('upsertBookmarks', () => {
     expect(await get('a')).toMatchObject({ incomplete: false, text: 'tweet a' });
   });
 
+  it('never lets a partly read copy replace a fully read one', async () => {
+    await upsertBookmarks([tweet('1', { text: 'full', stats: { replies: 1, reposts: 2, likes: 3, bookmarks: 4, views: 5 } })], { position: 'top' });
+    await upsertBookmarks([tweet('1', { text: 'partial', partial: true })], { position: 'top' });
+    const [kept] = await listBookmarks({});
+    expect(kept!.text).toBe('full');
+    expect(kept!.stats?.likes).toBe(3);
+    expect(kept!.partial).toBeUndefined();
+  });
+
+  it('completes a partly read bookmark with the next full copy', async () => {
+    const added = await upsertBookmarks([tweet('1', { text: 'partial', partial: true })], { position: 'top' });
+    expect(added.added).toEqual(['1']);
+    expect((await listBookmarks({}))[0]!.partial).toBe(true);
+    await upsertBookmarks([tweet('1', { text: 'full' })], { position: 'top' });
+    const [done] = await listBookmarks({});
+    expect(done!.text).toBe('full');
+    expect(done!.partial).toBeUndefined();
+  });
+
   it('files a new bookmark into the given category as a manual placement', async () => {
     const cat = await createCategory('Folder');
     await upsertBookmarks([tweet('a')], { position: 'bottom', categoryId: cat.id });

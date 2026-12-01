@@ -27,6 +27,12 @@ export type Tweet = {
   sensitive?: boolean;
   /** The translation X itself attached, when the post is in another language. */
   translation?: { text: string; from: string; to: string };
+  /**
+   * Read by the fallback reader from a response whose shape was not fully
+   * known (X renamed something): what is here is right, but parts may be
+   * missing. A later capture in a known shape completes it.
+   */
+  partial?: true;
 };
 
 export type TweetStats = {
