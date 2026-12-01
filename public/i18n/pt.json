@@ -169,5 +169,18 @@
   "ui.wideOffer": "Há espaço vazio à esquerda do menu do X. Mover o menu para a borda para dar mais espaço aos seus itens salvos? Todos os botões do X continuam funcionando.",
   "ui.wideOn": "Mover",
   "ui.saveSettings": "Salvar e fechar",
-  "ui.savedAsYouGo": "Cada alteração é salva no mesmo instante."
+  "ui.savedAsYouGo": "Cada alteração é salva no mesmo instante.",
+  "safe.title": "O X mudou a página dele",
+  "safe.body": "O Better Bookmarks está esperando uma atualização e saiu do caminho, então o X funciona como sempre. Suas categorias e posts salvos estão seguros neste navegador.",
+  "safe.openArchive": "Abrir meu arquivo",
+  "safe.report": "Relatar um problema",
+  "safe.dismiss": "Dispensar",
+  "ui.openArchive": "Abrir a página do arquivo",
+  "ui.openArchiveNote": "Suas categorias e posts em uma página própria. Funciona até com o x.com fechado.",
+  "archive.title": "Arquivo",
+  "archive.note": "Lido deste navegador, sem o x.com. Os posts abrem no x.com.",
+  "archive.account": "Conta do X",
+  "archive.accountId": "Conta {id}",
+  "archive.empty": "Ainda não há arquivo neste navegador. Abra seus itens salvos no x.com uma vez para começar um.",
+  "archive.openX": "Abrir itens salvos no X"
 }

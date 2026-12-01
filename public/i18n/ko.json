@@ -169,5 +169,18 @@
   "ui.wideOffer": "X 메뉴 왼쪽에 빈 공간이 있습니다. 북마크가 더 넓게 보이도록 메뉴를 가장자리로 옮길까요? X의 모든 버튼은 그대로 작동합니다.",
   "ui.wideOn": "옮기기",
   "ui.saveSettings": "저장하고 닫기",
-  "ui.savedAsYouGo": "변경 사항은 바로 저장됩니다."
+  "ui.savedAsYouGo": "변경 사항은 바로 저장됩니다.",
+  "safe.title": "X가 페이지를 바꿨어요",
+  "safe.body": "Better Bookmarks가 업데이트를 기다리며 잠시 물러나 있어서 X는 평소처럼 작동해요. 카테고리와 저장한 게시물은 이 브라우저에 안전하게 있어요.",
+  "safe.openArchive": "내 아카이브 열기",
+  "safe.report": "문제 신고",
+  "safe.dismiss": "닫기",
+  "ui.openArchive": "아카이브 페이지 열기",
+  "ui.openArchiveNote": "카테고리와 게시물을 별도 페이지에서 볼 수 있어요. x.com이 닫혀 있어도 작동해요.",
+  "archive.title": "아카이브",
+  "archive.note": "x.com 없이 이 브라우저에서 불러와요. 게시물은 x.com에서 열려요.",
+  "archive.account": "X 계정",
+  "archive.accountId": "계정 {id}",
+  "archive.empty": "이 브라우저에는 아직 아카이브가 없어요. x.com에서 북마크를 한 번 열면 만들어져요.",
+  "archive.openX": "X에서 북마크 열기"
 }

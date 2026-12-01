@@ -1,19 +1,36 @@
 import { browser } from 'wxt/browser';
 import { accountFromCookie } from './account-id';
 import type { BbxApi } from './api';
-import { CHANGED_TYPE, RPC_TYPE, type RpcResult, TAG_TYPE } from './rpc';
+import { CHANGED_TYPE, OPEN_ARCHIVE_TYPE, RPC_TYPE, type RpcResult, TAG_TYPE } from './rpc';
 import type { TableName } from './types';
 
-/** Calls the archive in the background from the interface on x.com. */
+/** The account the archive page shows; on x.com the signed-in one is read from the page instead. */
+let chosenAccount: string | null = null;
+
+/** For the archive page, which has no X cookie to read the account from. */
+export function chooseAccount(account: string | null): void {
+  chosenAccount = account;
+}
+
+/** Calls the archive in the background from the interface on x.com, or from the archive page. */
 export async function call<K extends keyof BbxApi>(method: K, ...args: Parameters<BbxApi[K]>): Promise<Awaited<ReturnType<BbxApi[K]>>> {
-  const result = (await browser.runtime.sendMessage({ type: RPC_TYPE, method, args, account: accountFromCookie(document.cookie) })) as RpcResult | undefined;
+  const result = (await browser.runtime.sendMessage({ type: RPC_TYPE, method, args, account: currentAccount() })) as RpcResult | undefined;
   if (!result) throw new Error('No response from the extension');
   if (!result.ok) throw new Error(result.error);
   return result.value as Awaited<ReturnType<BbxApi[K]>>;
 }
 
-/** The X account signed in on this page. */
-export const currentAccount = (): string | null => accountFromCookie(document.cookie);
+/** The X account signed in on this page (or the one chosen on the archive page). */
+export const currentAccount = (): string | null => chosenAccount ?? accountFromCookie(document.cookie);
+
+/** Asks the background to open the archive page in a new tab. */
+export function openArchive(): void {
+  try {
+    void browser.runtime.sendMessage({ type: OPEN_ARCHIVE_TYPE }).catch(() => {});
+  } catch {
+    // The extension was reloaded; this copy of the page's script is no longer connected.
+  }
+}
 
 /** Asks the background to tag and file the posts that are still waiting. */
 export function startTagging(): void {

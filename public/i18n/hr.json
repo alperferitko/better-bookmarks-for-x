@@ -169,5 +169,18 @@
   "ui.wideOffer": "Lijevo od izbornika X-a ima praznog prostora. Premjestiti izbornik do ruba da tvoje oznake dobiju više mjesta? Svi gumbi X-a i dalje rade.",
   "ui.wideOn": "Premjesti",
   "ui.saveSettings": "Spremi i zatvori",
-  "ui.savedAsYouGo": "Svaka se promjena sprema odmah."
+  "ui.savedAsYouGo": "Svaka se promjena sprema odmah.",
+  "safe.title": "X je promijenio svoju stranicu",
+  "safe.body": "Better Bookmarks čeka ažuriranje i povukao se sa strane, pa X radi kao i obično. Tvoje kategorije i spremljene objave sigurne su u ovom pregledniku.",
+  "safe.openArchive": "Otvori moj arhiv",
+  "safe.report": "Prijavi problem",
+  "safe.dismiss": "Odbaci",
+  "ui.openArchive": "Otvori stranicu arhiva",
+  "ui.openArchiveNote": "Tvoje kategorije i objave na zasebnoj stranici. Radi čak i kad je x.com zatvoren.",
+  "archive.title": "Arhiv",
+  "archive.note": "Čita se iz ovog preglednika, bez x.com-a. Objave se otvaraju na x.com-u.",
+  "archive.account": "X račun",
+  "archive.accountId": "Račun {id}",
+  "archive.empty": "U ovom pregledniku još nema arhiva. Jednom otvori svoje oznake na x.com-u da bi se pokrenuo.",
+  "archive.openX": "Otvori oznake na X-u"
 }

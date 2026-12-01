@@ -174,6 +174,19 @@ const en = {
   'share.loading': 'Loading posts…',
   'share.missing': '{n} posts could not be loaded. They may have been deleted or made private.',
   'share.invalid': 'This category link could not be read.',
+  'safe.title': "X changed its page",
+  'safe.body': "Better Bookmarks is waiting for an update and has stepped aside, so X works as usual. Your categories and saved posts are safe in this browser.",
+  'safe.openArchive': "Open my archive",
+  'safe.report': "Report a problem",
+  'safe.dismiss': "Dismiss",
+  'ui.openArchive': "Open the archive page",
+  'ui.openArchiveNote': "Your categories and posts on a page of their own. It works even when x.com is closed.",
+  'archive.title': "Archive",
+  'archive.note': "Read from this browser, without x.com. Posts open on x.com.",
+  'archive.account': "X account",
+  'archive.accountId': "Account {id}",
+  'archive.empty': "There is no archive in this browser yet. Open your bookmarks on x.com once to start one.",
+  'archive.openX': "Open bookmarks on X",
 } as const;
 
 export type MessageKey = keyof typeof en;
@@ -350,6 +363,19 @@ const tr: Record<MessageKey, string> = {
   'share.loading': 'Gönderiler yükleniyor…',
   'share.missing': '{n} gönderi yüklenemedi. Silinmiş ya da gizlenmiş olabilirler.',
   'share.invalid': 'Bu kategori bağlantısı okunamadı.',
+  'safe.title': "X sayfasını değiştirdi",
+  'safe.body': "Better Bookmarks bir güncelleme bekliyor ve X olağan şekilde çalışsın diye kenara çekildi. Kategorilerin ve kayıtlı gönderilerin bu tarayıcıda güvende.",
+  'safe.openArchive': "Arşivimi aç",
+  'safe.report': "Sorun bildir",
+  'safe.dismiss': "Kapat",
+  'ui.openArchive': "Arşiv sayfasını aç",
+  'ui.openArchiveNote': "Kategorilerin ve gönderilerin kendi sayfasında. x.com kapalıyken de çalışır.",
+  'archive.title': "Arşiv",
+  'archive.note': "x.com olmadan, bu tarayıcıdan okunur. Gönderiler x.com’da açılır.",
+  'archive.account': "X hesabı",
+  'archive.accountId': "Hesap {id}",
+  'archive.empty': "Bu tarayıcıda henüz arşiv yok. Başlatmak için x.com’da yer işaretlerini bir kez aç.",
+  'archive.openX': "X’te yer işaretlerini aç",
 };
 
 const messages: Record<string, Partial<Record<MessageKey, string>>> = { en, tr };

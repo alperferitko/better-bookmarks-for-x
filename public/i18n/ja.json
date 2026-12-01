@@ -169,5 +169,18 @@
   "ui.wideOffer": "X のメニューの左側に空きスペースがあります。メニューを端に寄せて、ブックマークの表示スペースを広げますか？X のボタンはすべて今までどおり使えます。",
   "ui.wideOn": "寄せる",
   "ui.saveSettings": "保存して閉じる",
-  "ui.savedAsYouGo": "変更はすぐに自動保存されます。"
+  "ui.savedAsYouGo": "変更はすぐに自動保存されます。",
+  "safe.title": "Xがページを変更しました",
+  "safe.body": "Better Bookmarksはアップデートを待っており、いったん身を引いているため、Xはいつも通り使えます。カテゴリと保存したポストは、このブラウザーで安全に保管されています。",
+  "safe.openArchive": "アーカイブを開く",
+  "safe.report": "問題を報告",
+  "safe.dismiss": "閉じる",
+  "ui.openArchive": "アーカイブページを開く",
+  "ui.openArchiveNote": "カテゴリとポストを専用のページで。x.comを閉じていても使えます。",
+  "archive.title": "アーカイブ",
+  "archive.note": "x.comを使わず、このブラウザーから読み込みます。ポストはx.comで開きます。",
+  "archive.account": "Xアカウント",
+  "archive.accountId": "アカウント {id}",
+  "archive.empty": "このブラウザーにはまだアーカイブがありません。x.comでブックマークを一度開くと作成が始まります。",
+  "archive.openX": "Xでブックマークを開く"
 }

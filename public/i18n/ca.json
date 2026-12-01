@@ -169,5 +169,18 @@
   "ui.wideOffer": "Hi ha espai buit a l’esquerra del menú de X. Vols moure el menú a la vora perquè els teus marcadors tinguin més espai? Tots els botons de X continuen funcionant.",
   "ui.wideOn": "Mou-lo",
   "ui.saveSettings": "Desa i tanca",
-  "ui.savedAsYouGo": "Cada canvi es desa en el moment de fer-lo."
+  "ui.savedAsYouGo": "Cada canvi es desa en el moment de fer-lo.",
+  "safe.title": "X ha canviat la pàgina",
+  "safe.body": "Better Bookmarks espera una actualització i s'ha apartat, així que X funciona com sempre. Les teves categories i publicacions desades estan segures en aquest navegador.",
+  "safe.openArchive": "Obre el meu arxiu",
+  "safe.report": "Informa d'un problema",
+  "safe.dismiss": "Descarta",
+  "ui.openArchive": "Obre la pàgina de l'arxiu",
+  "ui.openArchiveNote": "Les teves categories i publicacions en una pàgina pròpia. Funciona fins i tot quan x.com està tancat.",
+  "archive.title": "Arxiu",
+  "archive.note": "Es llegeix des d'aquest navegador, sense x.com. Les publicacions s'obren a x.com.",
+  "archive.account": "Compte d'X",
+  "archive.accountId": "Compte {id}",
+  "archive.empty": "Encara no hi ha cap arxiu en aquest navegador. Obre els teus marcadors a x.com una vegada per començar-ne un.",
+  "archive.openX": "Obre els marcadors a X"
 }

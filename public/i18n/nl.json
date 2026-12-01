@@ -169,5 +169,18 @@
   "ui.wideOffer": "Links van het menu van X is ruimte over. Het menu naar de rand verplaatsen, zodat je bladwijzers meer ruimte krijgen? Alle knoppen van X blijven werken.",
   "ui.wideOn": "Verplaatsen",
   "ui.saveSettings": "Opslaan en sluiten",
-  "ui.savedAsYouGo": "Elke wijziging wordt direct opgeslagen."
+  "ui.savedAsYouGo": "Elke wijziging wordt direct opgeslagen.",
+  "safe.title": "X heeft zijn pagina aangepast",
+  "safe.body": "Better Bookmarks wacht op een update en houdt zich op de achtergrond, zodat X gewoon werkt. Je categorieën en opgeslagen posts zijn veilig in deze browser.",
+  "safe.openArchive": "Mijn archief openen",
+  "safe.report": "Een probleem melden",
+  "safe.dismiss": "Sluiten",
+  "ui.openArchive": "Archiefpagina openen",
+  "ui.openArchiveNote": "Je categorieën en posts op een eigen pagina. Werkt ook als x.com gesloten is.",
+  "archive.title": "Archief",
+  "archive.note": "Gelezen uit deze browser, zonder x.com. Posts openen op x.com.",
+  "archive.account": "X-account",
+  "archive.accountId": "Account {id}",
+  "archive.empty": "Er is nog geen archief in deze browser. Open je bladwijzers één keer op x.com om er een te starten.",
+  "archive.openX": "Bladwijzers openen op X"
 }

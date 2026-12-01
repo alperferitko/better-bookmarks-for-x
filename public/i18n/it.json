@@ -169,5 +169,18 @@
   "ui.wideOffer": "C’è spazio libero a sinistra del menu di X. Spostare il menu sul bordo per dare più spazio ai tuoi segnalibri? Tutti i pulsanti di X continuano a funzionare.",
   "ui.wideOn": "Sposta",
   "ui.saveSettings": "Salva e chiudi",
-  "ui.savedAsYouGo": "Ogni modifica viene salvata subito."
+  "ui.savedAsYouGo": "Ogni modifica viene salvata subito.",
+  "safe.title": "X ha cambiato la sua pagina",
+  "safe.body": "Better Bookmarks è in attesa di un aggiornamento e si è messo da parte, così X funziona come sempre. Le tue categorie e i post salvati sono al sicuro in questo browser.",
+  "safe.openArchive": "Apri il mio archivio",
+  "safe.report": "Segnala un problema",
+  "safe.dismiss": "Chiudi",
+  "ui.openArchive": "Apri la pagina dell’archivio",
+  "ui.openArchiveNote": "Le tue categorie e i tuoi post in una pagina tutta loro. Funziona anche quando x.com è chiuso.",
+  "archive.title": "Archivio",
+  "archive.note": "Letto da questo browser, senza x.com. I post si aprono su x.com.",
+  "archive.account": "Account X",
+  "archive.accountId": "Account {id}",
+  "archive.empty": "In questo browser non c’è ancora nessun archivio. Apri i tuoi segnalibri su x.com una volta per avviarne uno.",
+  "archive.openX": "Apri i segnalibri su X"
 }

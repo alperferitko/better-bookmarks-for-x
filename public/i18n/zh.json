@@ -169,5 +169,18 @@
   "ui.wideOffer": "X 菜单左侧有空白空间。要把菜单移到边缘，让你的书签有更多空间吗？X 的所有按钮都能照常使用。",
   "ui.wideOn": "移过去",
   "ui.saveSettings": "保存并关闭",
-  "ui.savedAsYouGo": "每项更改都会立即保存。"
+  "ui.savedAsYouGo": "每项更改都会立即保存。",
+  "safe.title": "X 改了页面",
+  "safe.body": "Better Bookmarks 正在等待更新并已暂时让开，所以 X 可以照常使用。你的分类和已保存的帖子都安全地保存在这个浏览器中。",
+  "safe.openArchive": "打开我的存档",
+  "safe.report": "报告问题",
+  "safe.dismiss": "关闭",
+  "ui.openArchive": "打开存档页面",
+  "ui.openArchiveNote": "你的分类和帖子放在单独的页面上。即使 x.com 已关闭也能使用。",
+  "archive.title": "存档",
+  "archive.note": "从这个浏览器读取，无需 x.com。帖子会在 x.com 上打开。",
+  "archive.account": "X 账号",
+  "archive.accountId": "账号 {id}",
+  "archive.empty": "这个浏览器里还没有存档。在 x.com 上打开一次你的书签即可开始创建。",
+  "archive.openX": "在 X 上打开书签"
 }

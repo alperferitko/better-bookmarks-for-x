@@ -169,5 +169,18 @@
   "ui.wideOffer": "X:n valikon vasemmalla puolella on tyhjää tilaa. Siirretäänkö valikko reunaan, jotta kirjanmerkeillesi jää enemmän tilaa? Kaikki X:n painikkeet toimivat edelleen.",
   "ui.wideOn": "Siirrä",
   "ui.saveSettings": "Tallenna ja sulje",
-  "ui.savedAsYouGo": "Jokainen muutos tallentuu heti."
+  "ui.savedAsYouGo": "Jokainen muutos tallentuu heti.",
+  "safe.title": "X muutti sivuaan",
+  "safe.body": "Better Bookmarks odottaa päivitystä ja on väistynyt, joten X toimii normaalisti. Luokkasi ja tallennetut julkaisusi ovat turvassa tässä selaimessa.",
+  "safe.openArchive": "Avaa arkistoni",
+  "safe.report": "Ilmoita ongelmasta",
+  "safe.dismiss": "Sulje",
+  "ui.openArchive": "Avaa arkistosivu",
+  "ui.openArchiveNote": "Luokkasi ja julkaisusi omalla sivullaan. Toimii, vaikka x.com olisi suljettu.",
+  "archive.title": "Arkisto",
+  "archive.note": "Luetaan tästä selaimesta ilman x.com-sivustoa. Julkaisut aukeavat x.com-sivustolla.",
+  "archive.account": "X-tili",
+  "archive.accountId": "Tili {id}",
+  "archive.empty": "Tässä selaimessa ei ole vielä arkistoa. Avaa kirjanmerkkisi x.com-sivustolla kerran, niin arkisto alkaa kertyä.",
+  "archive.openX": "Avaa kirjanmerkit X:ssä"
 }

@@ -1,6 +1,7 @@
 import { useEffect } from 'preact/hooks';
 import type { BbxApi } from '@/lib/api';
 import { t } from '@/lib/i18n';
+import { openArchive } from '@/lib/client';
 import { feedbackUrl } from '@/lib/links';
 import type { Columns } from '@/lib/types';
 import { CheckIcon, ChevronRight, CloseIcon } from './icons';
@@ -75,6 +76,20 @@ export function Settings({ settings, onSet, onStep, onClose, onBackup, onRestore
             {step('intro', t('ui.importAll'))}
             {step('ai', t('ui.aiSettings'))}
             {step('privacy', t('ui.privacy'))}
+            <button
+              class="item"
+              type="button"
+              onClick={() => {
+                onClose();
+                openArchive();
+              }}
+            >
+              <span class="item-label wrap">
+                {t('ui.openArchive')}
+                <small>{t('ui.openArchiveNote')}</small>
+              </span>
+              <ChevronRight />
+            </button>
             <a class="item" href={feedbackUrl(browser.runtime.getManifest().version, document.documentElement.lang || 'en')} target="_blank" rel="noopener noreferrer">
               <span class="item-label wrap">
                 {t('ui.feedback')}

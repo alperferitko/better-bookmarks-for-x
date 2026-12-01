@@ -169,5 +169,18 @@
   "ui.wideOffer": "Det finns tomt utrymme till vänster om X:s meny. Vill du flytta menyn ut till kanten så att dina bokmärken får mer plats? Alla knappar i X fungerar som förut.",
   "ui.wideOn": "Flytta den",
   "ui.saveSettings": "Spara och stäng",
-  "ui.savedAsYouGo": "Varje ändring sparas direkt."
+  "ui.savedAsYouGo": "Varje ändring sparas direkt.",
+  "safe.title": "X har ändrat sin sida",
+  "safe.body": "Better Bookmarks väntar på en uppdatering och har klivit åt sidan, så X fungerar som vanligt. Dina kategorier och sparade inlägg är säkra i den här webbläsaren.",
+  "safe.openArchive": "Öppna mitt arkiv",
+  "safe.report": "Rapportera ett problem",
+  "safe.dismiss": "Stäng",
+  "ui.openArchive": "Öppna arkivsidan",
+  "ui.openArchiveNote": "Dina kategorier och inlägg på en egen sida. Fungerar även när x.com är stängt.",
+  "archive.title": "Arkiv",
+  "archive.note": "Läses från den här webbläsaren, utan x.com. Inlägg öppnas på x.com.",
+  "archive.account": "X-konto",
+  "archive.accountId": "Konto {id}",
+  "archive.empty": "Det finns inget arkiv i den här webbläsaren än. Öppna dina bokmärken på x.com en gång för att starta ett.",
+  "archive.openX": "Öppna bokmärken på X"
 }

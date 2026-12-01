@@ -169,5 +169,18 @@
   "ui.wideOffer": "There is empty room left of X's menu. Move the menu to the edge to give your bookmarks more space? Every X button keeps working.",
   "ui.wideOn": "Move it",
   "ui.saveSettings": "Save and close",
-  "ui.savedAsYouGo": "Every change is saved the moment you make it."
+  "ui.savedAsYouGo": "Every change is saved the moment you make it.",
+  "safe.title": "X changed its page",
+  "safe.body": "Better Bookmarks is waiting for an update and has stepped aside, so X works as usual. Your categories and saved posts are safe in this browser.",
+  "safe.openArchive": "Open my archive",
+  "safe.report": "Report a problem",
+  "safe.dismiss": "Dismiss",
+  "ui.openArchive": "Open the archive page",
+  "ui.openArchiveNote": "Your categories and posts on a page of their own. It works even when x.com is closed.",
+  "archive.title": "Archive",
+  "archive.note": "Read from this browser, without x.com. Posts open on x.com.",
+  "archive.account": "X account",
+  "archive.accountId": "Account {id}",
+  "archive.empty": "There is no archive in this browser yet. Open your bookmarks on x.com once to start one.",
+  "archive.openX": "Open bookmarks on X"
 }

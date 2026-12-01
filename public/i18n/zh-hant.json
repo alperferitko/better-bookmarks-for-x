@@ -169,5 +169,18 @@
   "ui.wideOffer": "X 選單的左側有空白空間。要把選單移到邊緣，讓你的書籤有更多空間嗎？X 的所有按鈕都能照常使用。",
   "ui.wideOn": "移過去",
   "ui.saveSettings": "儲存並關閉",
-  "ui.savedAsYouGo": "每項變更都會立即儲存。"
+  "ui.savedAsYouGo": "每項變更都會立即儲存。",
+  "safe.title": "X 更動了頁面",
+  "safe.body": "Better Bookmarks 正在等待更新並已暫時退讓，所以 X 能照常運作。你的分類和已儲存的貼文都安全保存在這個瀏覽器中。",
+  "safe.openArchive": "開啟我的封存",
+  "safe.report": "回報問題",
+  "safe.dismiss": "關閉",
+  "ui.openArchive": "開啟封存頁面",
+  "ui.openArchiveNote": "你的分類和貼文放在獨立的頁面上。即使 x.com 關閉也能使用。",
+  "archive.title": "封存",
+  "archive.note": "從這個瀏覽器讀取，不需要 x.com。貼文會在 x.com 上開啟。",
+  "archive.account": "X 帳號",
+  "archive.accountId": "帳號 {id}",
+  "archive.empty": "這個瀏覽器還沒有封存。在 x.com 開啟一次你的書籤即可開始建立。",
+  "archive.openX": "在 X 上開啟書籤"
 }

@@ -169,5 +169,18 @@
   "ui.wideOffer": "Terdapat ruang kosong di sebelah kiri menu X. Alihkan menu ke tepi supaya penanda buku anda mendapat lebih banyak ruang? Semua butang X terus berfungsi.",
   "ui.wideOn": "Alihkan",
   "ui.saveSettings": "Simpan dan tutup",
-  "ui.savedAsYouGo": "Setiap perubahan disimpan serta-merta."
+  "ui.savedAsYouGo": "Setiap perubahan disimpan serta-merta.",
+  "safe.title": "X telah mengubah halamannya",
+  "safe.body": "Better Bookmarks sedang menunggu kemas kini dan telah mengetepi, jadi X berfungsi seperti biasa. Kategori dan siaran tersimpan anda selamat dalam pelayar ini.",
+  "safe.openArchive": "Buka arkib saya",
+  "safe.report": "Laporkan masalah",
+  "safe.dismiss": "Tutup",
+  "ui.openArchive": "Buka halaman arkib",
+  "ui.openArchiveNote": "Kategori dan siaran anda pada halaman tersendiri. Ia berfungsi walaupun x.com ditutup.",
+  "archive.title": "Arkib",
+  "archive.note": "Dibaca daripada pelayar ini, tanpa x.com. Siaran dibuka di x.com.",
+  "archive.account": "Akaun X",
+  "archive.accountId": "Akaun {id}",
+  "archive.empty": "Belum ada arkib dalam pelayar ini. Buka tanda buku anda di x.com sekali untuk memulakannya.",
+  "archive.openX": "Buka tanda buku di X"
 }

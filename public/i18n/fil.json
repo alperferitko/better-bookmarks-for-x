@@ -169,5 +169,18 @@
   "ui.wideOffer": "May bakanteng espasyo sa kaliwa ng menu ng X. Ilipat ang menu sa gilid para mas lumuwag ang mga bookmark mo? Gagana pa rin ang lahat ng button ng X.",
   "ui.wideOn": "Ilipat",
   "ui.saveSettings": "I-save at isara",
-  "ui.savedAsYouGo": "Nase-save agad ang bawat pagbabago."
+  "ui.savedAsYouGo": "Nase-save agad ang bawat pagbabago.",
+  "safe.title": "Binago ng X ang page nito",
+  "safe.body": "Naghihintay ng update ang Better Bookmarks at umatras muna, kaya gumagana ang X gaya ng dati. Ligtas sa browser na ito ang iyong mga kategorya at naka-save na post.",
+  "safe.openArchive": "Buksan ang aking archive",
+  "safe.report": "Mag-ulat ng problema",
+  "safe.dismiss": "Isara",
+  "ui.openArchive": "Buksan ang pahina ng archive",
+  "ui.openArchiveNote": "Ang iyong mga kategorya at post sa sarili nilang pahina. Gumagana ito kahit sarado ang x.com.",
+  "archive.title": "Archive",
+  "archive.note": "Binabasa mula sa browser na ito, nang walang x.com. Nagbubukas ang mga post sa x.com.",
+  "archive.account": "X account",
+  "archive.accountId": "Account {id}",
+  "archive.empty": "Wala pang archive sa browser na ito. Buksan nang isang beses ang iyong mga bookmark sa x.com para magsimula ng isa.",
+  "archive.openX": "Buksan ang mga bookmark sa X"
 }

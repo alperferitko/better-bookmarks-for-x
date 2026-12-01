@@ -169,5 +169,18 @@
   "ui.wideOffer": "Bên trái menu của X còn trống. Chuyển menu sát lề để dấu trang của bạn có thêm chỗ? Mọi nút của X vẫn hoạt động bình thường.",
   "ui.wideOn": "Chuyển",
   "ui.saveSettings": "Lưu và đóng",
-  "ui.savedAsYouGo": "Mọi thay đổi được lưu ngay khi bạn thực hiện."
+  "ui.savedAsYouGo": "Mọi thay đổi được lưu ngay khi bạn thực hiện.",
+  "safe.title": "X đã thay đổi trang của mình",
+  "safe.body": "Better Bookmarks đang chờ bản cập nhật và đã tạm lùi lại, nên X vẫn hoạt động như bình thường. Danh mục và bài đăng đã lưu của bạn vẫn an toàn trong trình duyệt này.",
+  "safe.openArchive": "Mở kho lưu trữ của tôi",
+  "safe.report": "Báo cáo sự cố",
+  "safe.dismiss": "Đóng",
+  "ui.openArchive": "Mở trang kho lưu trữ",
+  "ui.openArchiveNote": "Danh mục và bài đăng của bạn trên một trang riêng. Vẫn dùng được khi x.com đã đóng.",
+  "archive.title": "Kho lưu trữ",
+  "archive.note": "Đọc từ trình duyệt này, không cần x.com. Bài đăng mở trên x.com.",
+  "archive.account": "Tài khoản X",
+  "archive.accountId": "Tài khoản {id}",
+  "archive.empty": "Trình duyệt này chưa có kho lưu trữ nào. Hãy mở dấu trang trên x.com một lần để bắt đầu.",
+  "archive.openX": "Mở dấu trang trên X"
 }

@@ -169,5 +169,18 @@
   "ui.wideOffer": "Vlevo od nabídky X je volné místo. Přesunout nabídku k okraji, aby měly vaše záložky víc prostoru? Všechna tlačítka X dál fungují.",
   "ui.wideOn": "Přesunout",
   "ui.saveSettings": "Uložit a zavřít",
-  "ui.savedAsYouGo": "Každá změna se uloží okamžitě."
+  "ui.savedAsYouGo": "Každá změna se uloží okamžitě.",
+  "safe.title": "X změnil svou stránku",
+  "safe.body": "Better Bookmarks čeká na aktualizaci a ustoupil stranou, takže X funguje jako obvykle. Tvé kategorie a uložené příspěvky jsou v tomto prohlížeči v bezpečí.",
+  "safe.openArchive": "Otevřít můj archiv",
+  "safe.report": "Nahlásit problém",
+  "safe.dismiss": "Zavřít",
+  "ui.openArchive": "Otevřít stránku archivu",
+  "ui.openArchiveNote": "Tvé kategorie a příspěvky na samostatné stránce. Funguje i při zavřeném x.com.",
+  "archive.title": "Archiv",
+  "archive.note": "Čte se z tohoto prohlížeče, bez x.com. Příspěvky se otevírají na x.com.",
+  "archive.account": "Účet X",
+  "archive.accountId": "Účet {id}",
+  "archive.empty": "V tomto prohlížeči zatím není žádný archiv. Otevři své záložky na x.com a archiv se začne vytvářet.",
+  "archive.openX": "Otevřít záložky na X"
 }

@@ -169,5 +169,18 @@
   "ui.wideOffer": "Az X menüjétől balra üres hely van. Áthelyezed a menüt a szélére, hogy a könyvjelzőid több helyet kapjanak? Az X összes gombja továbbra is működik.",
   "ui.wideOn": "Áthelyezés",
   "ui.saveSettings": "Mentés és bezárás",
-  "ui.savedAsYouGo": "Minden módosítás azonnal mentésre kerül."
+  "ui.savedAsYouGo": "Minden módosítás azonnal mentésre kerül.",
+  "safe.title": "Az X megváltoztatta az oldalát",
+  "safe.body": "A Better Bookmarks frissítésre vár, és félreállt, így az X a megszokott módon működik. A kategóriáid és a mentett bejegyzéseid biztonságban vannak ebben a böngészőben.",
+  "safe.openArchive": "Archívumom megnyitása",
+  "safe.report": "Hiba jelentése",
+  "safe.dismiss": "Bezárás",
+  "ui.openArchive": "Archívumoldal megnyitása",
+  "ui.openArchiveNote": "A kategóriáid és a bejegyzéseid egy külön oldalon. Akkor is működik, ha az x.com be van zárva.",
+  "archive.title": "Archívum",
+  "archive.note": "Ebből a böngészőből olvassa, x.com nélkül. A bejegyzések az x.com-on nyílnak meg.",
+  "archive.account": "X-fiók",
+  "archive.accountId": "{id} fiók",
+  "archive.empty": "Ebben a böngészőben még nincs archívum. Nyisd meg egyszer a könyvjelzőidet az x.com-on, hogy elinduljon.",
+  "archive.openX": "Könyvjelzők megnyitása az X-en"
 }

@@ -346,6 +346,24 @@ select.field { appearance: none; background: var(--bg); cursor: pointer; }
 .link:hover { text-decoration: underline; }
 .item-label.wrap { white-space: normal; }
 
+/* --- the one notice shown when X's page could not be understood (safe mode) --- */
+.safe { position: relative; width: min(360px, calc(100vw - 32px)); padding: 14px 40px 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); box-shadow: var(--shadow); }
+.safe h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.safe h2 svg { color: var(--accent); }
+.safe p { margin: 0 0 12px; color: var(--sub); font-size: 14px; line-height: 18px; }
+.safe-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.safe-actions a { font-size: 14px; }
+.safe .close { position: absolute; top: 8px; inset-inline-end: 8px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; color: var(--sub); }
+.safe .close:hover { background: var(--hover); color: var(--text); }
+.safe .close svg { width: 16px; height: 16px; }
+[dir="rtl"] .safe { padding: 14px 16px 14px 40px; }
+
+/* --- the archive page: the same view, on a page of the extension's own --- */
+.archive-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.archive-head h1 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 20px; font-weight: 800; }
+.archive-head p { flex: 1 1 240px; margin: 0; color: var(--sub); font-size: 14px; }
+.archive-head select { height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; }
+
 @media (prefers-reduced-motion: no-preference) {
   .card, .icon, .arrow, .controls, .item, .nav { transition: background-color 0.2s, opacity 0.2s, color 0.2s; }
 }

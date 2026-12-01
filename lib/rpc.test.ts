@@ -32,6 +32,14 @@ describe('createRpcHandler', () => {
     expect(await handle(message, { ...fromX, url: 'https://evil.example/' })).toEqual({ ok: false, error: 'Forbidden' });
     expect(await handle(message, { ...fromX, url: 'https://x.com.evil.example/' })).toEqual({ ok: false, error: 'Forbidden' });
     expect(await handle(message, { id: OWN_ID })).toEqual({ ok: false, error: 'Forbidden' });
+    // Another extension's page, or a page of this one claimed by someone else.
+    expect(await handle(message, { id: OWN_ID, url: 'chrome-extension://other-extension/archive.html' })).toEqual({ ok: false, error: 'Forbidden' });
+    expect(await handle(message, { id: 'other-extension', url: `chrome-extension://${OWN_ID}/archive.html` })).toEqual({ ok: false, error: 'Forbidden' });
+  });
+
+  it('accepts the extension’s own archive page, which works without x.com', async () => {
+    const message = { type: RPC_TYPE, method: 'add', args: [1, 2] };
+    expect(await handle(message, { id: OWN_ID, url: `chrome-extension://${OWN_ID}/archive.html`, tab: { id: 2 } })).toEqual({ ok: true, value: 3 });
   });
 
   it('ignores messages that are not RPC calls', () => {

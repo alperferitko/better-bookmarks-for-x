@@ -197,8 +197,12 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
   const originalSetHeader = proto.setRequestHeader;
   if (typeof originalSetHeader === 'function') {
     proto.setRequestHeader = function (this: XMLHttpRequest, name: string, value: string) {
-      const request = building.get(this);
-      if (request) request.headers[name.toLowerCase()] = value;
+      try {
+        const request = building.get(this);
+        if (request) request.headers[name.toLowerCase()] = value;
+      } catch {
+        // Learning must never affect the page.
+      }
       return originalSetHeader.call(this, name, value);
     };
   }
@@ -212,24 +216,28 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
     }
     const info = tracked.get(this);
     if (info) {
-      const requestBody = typeof body === 'string' ? body : null;
-      if (info.operation === 'CreateBookmark') safePost({ source: 'bbx-interceptor', kind: 'saving', requestBody });
-      this.addEventListener('load', () => {
-        try {
-          if (this.responseType !== '' && this.responseType !== 'text') return;
-          safePost({
-            source: 'bbx-interceptor',
-            kind: 'capture',
-            operation: info.operation,
-            status: this.status,
-            url: info.url,
-            requestBody,
-            responseText: this.responseText,
-          });
-        } catch {
-          // Reading the response must never affect the page.
-        }
-      });
+      try {
+        const requestBody = typeof body === 'string' ? body : null;
+        if (info.operation === 'CreateBookmark') safePost({ source: 'bbx-interceptor', kind: 'saving', requestBody });
+        this.addEventListener('load', () => {
+          try {
+            if (this.responseType !== '' && this.responseType !== 'text') return;
+            safePost({
+              source: 'bbx-interceptor',
+              kind: 'capture',
+              operation: info.operation,
+              status: this.status,
+              url: info.url,
+              requestBody,
+              responseText: this.responseText,
+            });
+          } catch {
+            // Reading the response must never affect the page.
+          }
+        });
+      } catch {
+        // Copying must never affect the page: the request is sent all the same.
+      }
     }
     return originalSend.call(this, body);
   };
@@ -298,8 +306,12 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
   // --- route changes ---------------------------------------------------------
 
   const reportRoute = () => {
-    safePost({ source: 'bbx-interceptor', kind: 'route', path: win.location.pathname });
-    readInitialData();
+    try {
+      safePost({ source: 'bbx-interceptor', kind: 'route', path: win.location.pathname });
+      readInitialData();
+    } catch {
+      // The page's navigation goes on as it would without the extension.
+    }
   };
   for (const method of ['pushState', 'replaceState'] as const) {
     const original = win.history[method];
@@ -344,16 +356,20 @@ export function installInterceptor(win: Window & typeof globalThis, post: Post):
   };
 
   win.addEventListener('message', (event: MessageEvent) => {
-    const data = event?.data as InterceptorCommand | ViewerRequest | undefined;
-    if (!data || data.source !== 'bbx-command') return;
-    if (event.source !== undefined && event.source !== win) return;
-    if (data.kind === 'viewer') {
-      readInitialData();
-      return reportViewer(true);
+    try {
+      const data = event?.data as InterceptorCommand | ViewerRequest | undefined;
+      if (!data || data.source !== 'bbx-command') return;
+      if (event.source !== undefined && event.source !== win) return;
+      if (data.kind === 'viewer') {
+        readInitialData();
+        return reportViewer(true);
+      }
+      if (typeof data.id !== 'string' || !Object.hasOwn(OLD_ACTIONS, data.kind)) return;
+      act(data.kind, String(data.tweetId))
+        .catch(() => false)
+        .then((ok) => safePost({ source: 'bbx-interceptor', kind: 'result', id: data.id, ok }));
+    } catch {
+      // A command that cannot be read is dropped; the page's own messages are unaffected.
     }
-    if (typeof data.id !== 'string' || !Object.hasOwn(OLD_ACTIONS, data.kind)) return;
-    act(data.kind, String(data.tweetId))
-      .catch(() => false)
-      .then((ok) => safePost({ source: 'bbx-interceptor', kind: 'result', id: data.id, ok }));
   });
 }

@@ -169,5 +169,18 @@
   "ui.wideOffer": "X-ren menuaren ezkerrean toki librea dago. Menua ertzera eraman nahi duzu, zure laster-markek toki gehiago izan dezaten? X-ren botoi guztiek funtzionatzen dute lehen bezala.",
   "ui.wideOn": "Eraman",
   "ui.saveSettings": "Gorde eta itxi",
-  "ui.savedAsYouGo": "Aldaketa bakoitza egin bezain laster gordetzen da."
+  "ui.savedAsYouGo": "Aldaketa bakoitza egin bezain laster gordetzen da.",
+  "safe.title": "X-ek bere orria aldatu du",
+  "safe.body": "Better Bookmarks eguneratze baten zain dago eta alde batera egin du, beraz X ohi bezala dabil. Zure kategoriak eta gordetako argitalpenak seguru daude nabigatzaile honetan.",
+  "safe.openArchive": "Ireki nire artxiboa",
+  "safe.report": "Eman arazo baten berri",
+  "safe.dismiss": "Baztertu",
+  "ui.openArchive": "Ireki artxiboaren orria",
+  "ui.openArchiveNote": "Zure kategoriak eta argitalpenak orri propio batean. x.com itxita dagoenean ere badabil.",
+  "archive.title": "Artxiboa",
+  "archive.note": "Nabigatzaile honetatik irakurtzen da, x.com gabe. Argitalpenak x.com-en irekitzen dira.",
+  "archive.account": "X kontua",
+  "archive.accountId": "{id} kontua",
+  "archive.empty": "Nabigatzaile honetan ez dago artxiborik oraindik. Ireki zure laster-markak x.com-en behin, bat hasteko.",
+  "archive.openX": "Ireki laster-markak X-en"
 }

@@ -1,16 +1,20 @@
 import { render } from 'preact';
 import { App, type Mode } from '@/components/App';
 import { createNativeButtons } from '@/components/native';
+import { SafeNotice } from '@/components/SafeNotice';
 import { styles } from '@/components/styles';
-import { currentAccount } from '@/lib/client';
+import { currentAccount, openArchive } from '@/lib/client';
+import { feedbackUrl } from '@/lib/links';
 import { loadLocale } from '@/lib/locale';
 import { isBookmarksPath } from '@/lib/rpc';
 import { bookmarksTabSelected, inAppRoute, isPostPath, nextHistoryState } from '@/lib/ui/model';
+import { checkPage, NO_CAPTURES, problemsOf, watchHealth, type CaptureHealth } from '@/lib/ui/health';
 import { afterHydration, askForViewer, isNewClient, keepConnected, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, sidebarOf, viewerFrom, viewParent } from '@/lib/ui/page';
 import { createImport, type ImportOutcome } from '@/lib/x/import';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
 
 const HOST_ID = 'bbx-host';
+const SAFE_ID = 'bbx-safe';
 const LOCK_ID = 'bbx-scroll-lock';
 const WIDE_ID = 'bbx-wide';
 const WIDE_MARK = 'data-bbx-wide';
@@ -56,8 +60,16 @@ export default defineContentScript({
     let wide = false;
     const native = createNativeButtons(styles);
 
-    /** The signed-in handle as the page itself gave it, when the page side passed it on (see bridge.content.ts). */
-    const shared = globalThis as { __bbxViewer?: string };
+    /** The signed-in handle as the page itself gave it, and what came of X's bookmark list, both from bridge.content.ts. */
+    const shared = globalThis as { __bbxViewer?: string; __bbxHealth?: CaptureHealth };
+
+    /** Stops looking at whether the bookmarks page can be understood (see lib/ui/health.ts). */
+    let stopHealth: (() => void) | null = null;
+    /** X's page could not be understood: nothing is added to it but the one notice. */
+    let safeMode = false;
+    /** The user closed the notice; it stays closed in this tab. */
+    let safeDismissed = false;
+    let safeHost: HTMLElement | null = null;
     /** Who is signed in, read from X's own menu: a shared category is signed with it. */
     const owner = () => ownerOf(document, shared.__bbxViewer);
 
@@ -338,7 +350,93 @@ export default defineContentScript({
     /** X's list, once X has drawn the bookmarks page into it; null while X is still drawing (see pageSettled). */
     const drawnColumn = () => (pageSettled() ? listColumn() : null);
 
+    const hideNotice = () => {
+      if (!safeHost) return;
+      render(null, safeHost.shadowRoot!);
+      safeHost.remove();
+      safeHost = null;
+    };
+
+    /**
+     * The one thing the extension puts on a page it could not understand: a small
+     * notice in its own shadow root, directly under <body>, where X leaves foreign nodes alone.
+     */
+    const showNotice = () => {
+      if (safeDismissed || (safeHost && safeHost.isConnected)) return;
+      hideNotice();
+      const mine = document.createElement('div');
+      safeHost = mine;
+      mine.id = SAFE_ID;
+      mine.style.cssText = `position:fixed;bottom:20px;inset-inline-end:20px;z-index:${layer(true)};`;
+      const root = mine.attachShadow({ mode: 'open' });
+      const style = document.createElement('style');
+      style.textContent = styles;
+      root.append(style);
+      document.body.append(mine);
+      const language = document.documentElement.lang || 'en';
+      let theme: ReturnType<typeof pageTheme> = 'dark';
+      try {
+        theme = pageTheme();
+      } catch {
+        // X's colours could not be read; the dark one is X's most common.
+      }
+      void loadLocale(language).then(() => {
+        if (safeHost !== mine) return;
+        render(
+          <SafeNotice
+            theme={theme}
+            onArchive={openArchive}
+            reportUrl={feedbackUrl(browser.runtime.getManifest().version, language)}
+            onDismiss={() => {
+              safeDismissed = true;
+              hideNotice();
+            }}
+          />,
+          root,
+        );
+      });
+    };
+
+    const endHealth = () => {
+      stopHealth?.();
+      stopHealth = null;
+      safeMode = false;
+      hideNotice();
+    };
+
+    /** Starts looking at whether the bookmarks page can be understood, once per visit to it. */
+    const startHealth = () => {
+      if (stopHealth) return;
+      stopHealth = watchHealth({
+        check: () => checkPage(document, shared.__bbxHealth ?? NO_CAPTURES),
+        onBroken: (found) => {
+          console.warn('[bbx] the bookmarks page could not be understood; stepping aside until it can.', problemsOf(found));
+          safeMode = true;
+          waiting?.disconnect();
+          waiting = null;
+          unmount();
+          if (isBookmarksPath(path)) showNotice();
+        },
+        // Understood after all (X was only slow): the view comes back.
+        onOk: () => {
+          if (!safeMode) return;
+          safeMode = false;
+          hideNotice();
+          sync();
+        },
+      });
+    };
+
     const sync = () => {
+      try {
+        syncPage();
+      } catch (error) {
+        // Whatever went wrong, X's page goes on as it would without the extension.
+        console.warn('[bbx] could not place the view', error);
+      }
+    };
+
+    const syncPage = () => {
       // X's back arrow on a post, and its composer once sent or closed, go to Home when X did not open
       // the page itself. The user came from their bookmarks, so that is where they go back to.
       if (openedFrom && !isPostPath(path) && !isComposePath(path)) {
@@ -355,8 +453,12 @@ export default defineContentScript({
       if (!isBookmarksPath(path)) {
         // A post or the composer opened from the bookmarks: keep the view as it is until the user comes back.
         if (host && (isPostPath(path) || isComposePath(path))) return setHidden(true);
+        endHealth();
         return unmount();
       }
+      startHealth();
+      // X's page could not be understood: the notice stays, and nothing else goes in.
+      if (safeMode) return showNotice();
       const column = drawnColumn();
       // On the History page the view belongs to the Bookmarks tab, not to Likes. X may still be
       // switching tabs (going back to Bookmarks marks the tab a moment later), so it is watched for.

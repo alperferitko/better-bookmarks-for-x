@@ -169,5 +169,18 @@
   "ui.wideOffer": "Po lewej stronie menu X jest wolne miejsce. Przesunąć menu do krawędzi, aby zakładki miały więcej miejsca? Wszystkie przyciski X nadal działają.",
   "ui.wideOn": "Przesuń",
   "ui.saveSettings": "Zapisz i zamknij",
-  "ui.savedAsYouGo": "Każda zmiana jest zapisywana od razu."
+  "ui.savedAsYouGo": "Każda zmiana jest zapisywana od razu.",
+  "safe.title": "X zmienił swoją stronę",
+  "safe.body": "Better Bookmarks czeka na aktualizację i usunął się na bok, więc X działa jak zwykle. Twoje kategorie i zapisane posty są bezpieczne w tej przeglądarce.",
+  "safe.openArchive": "Otwórz moje archiwum",
+  "safe.report": "Zgłoś problem",
+  "safe.dismiss": "Zamknij",
+  "ui.openArchive": "Otwórz stronę archiwum",
+  "ui.openArchiveNote": "Twoje kategorie i posty na osobnej stronie. Działa nawet wtedy, gdy x.com jest zamknięty.",
+  "archive.title": "Archiwum",
+  "archive.note": "Odczytywane z tej przeglądarki, bez x.com. Posty otwierają się w x.com.",
+  "archive.account": "Konto X",
+  "archive.accountId": "Konto {id}",
+  "archive.empty": "W tej przeglądarce nie ma jeszcze archiwum. Otwórz raz swoje zakładki w x.com, aby je założyć.",
+  "archive.openX": "Otwórz zakładki w X"
 }

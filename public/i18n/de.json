@@ -169,5 +169,18 @@
   "ui.wideOffer": "Links neben dem Menü von X ist Platz frei. Das Menü an den Rand verschieben, damit deine Lesezeichen mehr Raum haben? Alle X-Schaltflächen funktionieren weiter.",
   "ui.wideOn": "Verschieben",
   "ui.saveSettings": "Speichern und schließen",
-  "ui.savedAsYouGo": "Jede Änderung wird sofort gespeichert."
+  "ui.savedAsYouGo": "Jede Änderung wird sofort gespeichert.",
+  "safe.title": "X hat seine Seite geändert",
+  "safe.body": "Better Bookmarks wartet auf ein Update und hält sich zurück, damit X wie gewohnt funktioniert. Deine Kategorien und gespeicherten Posts sind in diesem Browser sicher.",
+  "safe.openArchive": "Mein Archiv öffnen",
+  "safe.report": "Problem melden",
+  "safe.dismiss": "Schließen",
+  "ui.openArchive": "Archivseite öffnen",
+  "ui.openArchiveNote": "Deine Kategorien und Posts auf einer eigenen Seite. Sie funktioniert auch, wenn x.com geschlossen ist.",
+  "archive.title": "Archiv",
+  "archive.note": "Wird aus diesem Browser gelesen, ohne x.com. Posts öffnen sich auf x.com.",
+  "archive.account": "X-Konto",
+  "archive.accountId": "Konto {id}",
+  "archive.empty": "In diesem Browser gibt es noch kein Archiv. Öffne einmal deine Lesezeichen auf x.com, um eines anzulegen.",
+  "archive.openX": "Lesezeichen auf X öffnen"
 }

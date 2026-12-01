@@ -2,6 +2,7 @@ import { accountFromCookie } from '@/lib/account-id';
 import { createBridge } from '@/lib/capture-bridge';
 import { CAPTURE_TYPE, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isBookmarksPath } from '@/lib/rpc';
 import { keepShare, payloadFromHash } from '@/lib/share';
+import type { CaptureHealth } from '@/lib/ui/health';
 import { bookmarkButtonToAdd, viewerFrom } from '@/lib/ui/page';
 import { parseMutation } from '@/lib/x/parse';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
@@ -27,12 +28,32 @@ export default defineContentScript({
         return Promise.reject(error);
       }
     };
+    type Scope = {
+      __bbxQuick?: (id: string) => void;
+      __bbxQuickClose?: () => void;
+      __bbxQuickPending?: string;
+      __bbxQuickAnchor?: { left: number; top: number; right: number; bottom: number; at: number };
+      /** The signed-in handle, read by ui.content.tsx (both scripts share this world). */
+      __bbxViewer?: string;
+      /** The bookmark-list answers read on this page, and those that could not be; read by ui.content.tsx. */
+      __bbxHealth?: CaptureHealth;
+    };
+    const scope = globalThis as Scope;
     const idle = (work: () => void) => {
       if (typeof requestIdleCallback === 'function') requestIdleCallback(() => work(), { timeout: 5000 });
       else setTimeout(work, 1000);
     };
     const bridge = createBridge({
-      send: (event) => void tell({ type: CAPTURE_TYPE, event, account: accountFromCookie(document.cookie) }).catch(() => {}),
+      send: (event) => {
+        // What came of X's bookmark list on this page, for the view's health check (see lib/ui/health.ts).
+        // A refused answer (a rate limit, say) says nothing about X's format, so only a 200 counts as failed.
+        if (event.kind === 'health') {
+          const health = (scope.__bbxHealth ??= { ok: 0, failed: 0 });
+          if (event.ok) health.ok += 1;
+          else if (event.status === 200) health.failed += 1;
+        }
+        void tell({ type: CAPTURE_TYPE, event, account: accountFromCookie(document.cookie) }).catch(() => {});
+      },
       idle,
     });
 
@@ -47,15 +68,6 @@ export default defineContentScript({
 
     // The small "add to a category" window. It opens as soon as X sends the bookmark,
     // next to the button that was pressed, and goes away again if X refuses.
-    type Scope = {
-      __bbxQuick?: (id: string) => void;
-      __bbxQuickClose?: () => void;
-      __bbxQuickPending?: string;
-      __bbxQuickAnchor?: { left: number; top: number; right: number; bottom: number; at: number };
-      /** The signed-in handle, read by ui.content.tsx (both scripts share this world). */
-      __bbxViewer?: string;
-    };
-    const scope = globalThis as Scope;
     let offered: string | null = null;
     const loadQuick = () => (scope.__bbxQuick ? Promise.resolve() : tell({ type: INJECT_QUICK_TYPE }).then(() => {}, () => {}));
     const offer = (tweetId: string) => {
@@ -73,11 +85,15 @@ export default defineContentScript({
 
     // A press on X's bookmark button that adds a bookmark: remember where it is, and have the window's script ready.
     const pressed = (target: EventTarget | null) => {
-      const button = bookmarkButtonToAdd(target);
-      if (!button) return;
-      const { left, top, right, bottom } = button.getBoundingClientRect();
-      scope.__bbxQuickAnchor = { left, top, right, bottom, at: Date.now() };
-      void loadQuick();
+      try {
+        const button = bookmarkButtonToAdd(target);
+        if (!button) return;
+        const { left, top, right, bottom } = button.getBoundingClientRect();
+        scope.__bbxQuickAnchor = { left, top, right, bottom, at: Date.now() };
+        void loadQuick();
+      } catch {
+        // X's press goes on as it would without the extension.
+      }
     };
     window.addEventListener('pointerdown', (event) => pressed(event.target), { capture: true, passive: true });
     // The keyboard presses it too.
@@ -89,7 +105,7 @@ export default defineContentScript({
       { capture: true, passive: true },
     );
 
-    window.addEventListener('message', (event) => {
+    const onMessage = (event: MessageEvent) => {
       if (event.source !== window || event.origin !== window.location.origin) return;
       // Who is signed in, which only the page side can read on the new client. Kept for the grid, which loads later.
       const viewer = viewerFrom(event.data);
@@ -114,6 +130,14 @@ export default defineContentScript({
           scope.__bbxQuickClose?.();
         }
         if (offered === tweetId) offered = null;
+      }
+    };
+    window.addEventListener('message', (event) => {
+      try {
+        onMessage(event);
+      } catch (error) {
+        // A message this script could not read is skipped; X's page is not affected.
+        console.warn('[bbx] could not read a message from the page', error);
       }
     });
 

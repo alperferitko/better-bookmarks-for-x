@@ -169,5 +169,18 @@
   "ui.wideOffer": "Il y a de la place libre à gauche du menu de X. Déplacer le menu vers le bord pour donner plus d’espace à vos favoris ? Tous les boutons de X continuent de fonctionner.",
   "ui.wideOn": "Déplacer",
   "ui.saveSettings": "Enregistrer et fermer",
-  "ui.savedAsYouGo": "Chaque modification est enregistrée immédiatement."
+  "ui.savedAsYouGo": "Chaque modification est enregistrée immédiatement.",
+  "safe.title": "X a modifié sa page",
+  "safe.body": "Better Bookmarks attend une mise à jour et s’est mis en retrait, donc X fonctionne comme d’habitude. Vos catégories et vos posts enregistrés sont en sécurité dans ce navigateur.",
+  "safe.openArchive": "Ouvrir mon archive",
+  "safe.report": "Signaler un problème",
+  "safe.dismiss": "Fermer",
+  "ui.openArchive": "Ouvrir la page d’archive",
+  "ui.openArchiveNote": "Vos catégories et vos posts sur une page à part. Elle fonctionne même quand x.com est fermé.",
+  "archive.title": "Archive",
+  "archive.note": "Lu depuis ce navigateur, sans x.com. Les posts s’ouvrent sur x.com.",
+  "archive.account": "Compte X",
+  "archive.accountId": "Compte {id}",
+  "archive.empty": "Il n’y a pas encore d’archive dans ce navigateur. Ouvrez vos favoris sur x.com une fois pour en créer une.",
+  "archive.openX": "Ouvrir les favoris sur X"
 }

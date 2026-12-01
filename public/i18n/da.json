@@ -169,5 +169,18 @@
   "ui.wideOffer": "Der er tom plads til venstre for X’s menu. Vil du flytte menuen ud til kanten, så dine bogmærker får mere plads? Alle X-knapper virker stadig.",
   "ui.wideOn": "Flyt den",
   "ui.saveSettings": "Gem og luk",
-  "ui.savedAsYouGo": "Hver ændring gemmes med det samme."
+  "ui.savedAsYouGo": "Hver ændring gemmes med det samme.",
+  "safe.title": "X har ændret sin side",
+  "safe.body": "Better Bookmarks venter på en opdatering og har trukket sig til side, så X virker som normalt. Dine kategorier og gemte opslag er i sikkerhed i denne browser.",
+  "safe.openArchive": "Åbn mit arkiv",
+  "safe.report": "Rapportér et problem",
+  "safe.dismiss": "Luk",
+  "ui.openArchive": "Åbn arkivsiden",
+  "ui.openArchiveNote": "Dine kategorier og opslag på en side for sig. Den virker, selv når x.com er lukket.",
+  "archive.title": "Arkiv",
+  "archive.note": "Læses fra denne browser uden x.com. Opslag åbnes på x.com.",
+  "archive.account": "X-konto",
+  "archive.accountId": "Konto {id}",
+  "archive.empty": "Der er endnu intet arkiv i denne browser. Åbn dine bogmærker på x.com én gang for at starte et.",
+  "archive.openX": "Åbn bogmærker på X"
 }

@@ -17,8 +17,8 @@ export type PostHandlers = {
   onCategory: (id: string, categoryId: string, on: boolean) => void;
   /** Creates a category and files this bookmark under it. */
   onCreateCategory: (id: string, name: string) => void;
-  /** Removes the bookmark from the archive altogether. */
-  onRemove: (id: string) => void;
+  /** Removes the bookmark from the archive altogether (and from X). Left out where X is not at hand, as on the archive page. */
+  onRemove?: (id: string) => void;
 };
 
 type ActionsProps = PostHandlers & {
@@ -110,21 +110,23 @@ export function PostActions({ bookmark, categories, withRemove = true, onPin, on
                   <span class="item-label">{t('ui.removeFrom', { name: category.name })}</span>
                 </button>
               ))}
-              <button
-                class="item danger"
-                type="button"
-                role="menuitem"
-                onClick={() => {
-                  close();
-                  onRemove(bookmark.id);
-                }}
-              >
-                <TrashIcon />
-                <span class="item-label">
-                  {t('ui.removeEverywhere')}
-                  <small>{t('ui.removeEverywhereNote')}</small>
-                </span>
-              </button>
+              {onRemove && (
+                <button
+                  class="item danger"
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    close();
+                    onRemove(bookmark.id);
+                  }}
+                >
+                  <TrashIcon />
+                  <span class="item-label">
+                    {t('ui.removeEverywhere')}
+                    <small>{t('ui.removeEverywhereNote')}</small>
+                  </span>
+                </button>
+              )}
             </>
           )}
         </Popover>

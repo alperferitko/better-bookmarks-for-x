@@ -4,7 +4,7 @@ import { api } from '@/lib/api';
 import { handleCapture } from '@/lib/capture';
 import { BOOKMARKS_URL, findXTab, isOnBookmarks } from '@/lib/open-bookmarks';
 import { subscribe } from '@/lib/repo';
-import { CAPTURE_TYPE, CHANGED_TYPE, createRpcHandler, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isTrustedSender, TAG_TYPE } from '@/lib/rpc';
+import { CAPTURE_TYPE, CHANGED_TYPE, createRpcHandler, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isTrustedSender, OPEN_ARCHIVE_TYPE, TAG_TYPE } from '@/lib/rpc';
 import type { CaptureEvent } from '@/lib/types';
 import { forgetShortLinks } from '@/lib/shared';
 import { feedbackUrl, REPO_URL } from '@/lib/links';
@@ -14,16 +14,21 @@ const message = (key: string): string => (browser.i18n.getMessage as (key: strin
 
 const X_TABS = ['*://x.com/*', '*://twitter.com/*'];
 
+/** The archive page: the user's categories and posts, read from the extension's own storage, without x.com. */
+const openArchive = () => browser.tabs.create({ url: (browser.runtime.getURL as (path: string) => string)('/archive.html') });
+
 export default defineBackground(() => {
   void forgetShortLinks().catch(() => {});
   // Right-clicking the toolbar icon: a way to tell the developer something, and the source code.
   browser.runtime.onInstalled.addListener(() => {
     void browser.contextMenus.removeAll().then(() => {
+      browser.contextMenus.create({ id: 'archive', title: message('menu_archive'), contexts: ['action'] });
       browser.contextMenus.create({ id: 'feedback', title: message('menu_feedback'), contexts: ['action'] });
       browser.contextMenus.create({ id: 'source', title: message('menu_source'), contexts: ['action'] });
     });
   });
   browser.contextMenus.onClicked.addListener((info) => {
+    if (info.menuItemId === 'archive') void openArchive();
     if (info.menuItemId === 'feedback') void browser.tabs.create({ url: feedbackUrl(browser.runtime.getManifest().version, browser.i18n.getUILanguage()) });
     if (info.menuItemId === 'source') void browser.tabs.create({ url: REPO_URL });
   });
@@ -73,6 +78,11 @@ export default defineBackground(() => {
       tag((message as { account?: unknown }).account);
       return;
     }
+    // From the view on x.com, or from the notice shown when X's page could not be understood.
+    if (type === OPEN_ARCHIVE_TYPE) {
+      void openArchive();
+      return;
+    }
     // The grid is only loaded into a tab once the user opens their bookmarks.
     if (type === INJECT_UI_TYPE && sender.tab?.id !== undefined) {
       void browser.scripting
@@ -95,8 +105,13 @@ export default defineBackground(() => {
     }
   });
 
-  // Tell every open X tab when the archive or the settings change so the view stays current.
+  // Tell every open X tab, and the archive page if it is open, when the archive or the settings change so the view stays current.
   const announce = (tables: string[]) => {
+    try {
+      void browser.runtime.sendMessage({ type: CHANGED_TYPE, tables }).catch(() => {});
+    } catch {
+      // No extension page is open.
+    }
     void browser.tabs.query({ url: X_TABS }).then((tabs) => {
       for (const tab of tabs) {
         if (tab.id !== undefined) browser.tabs.sendMessage(tab.id, { type: CHANGED_TYPE, tables }).catch(() => {});

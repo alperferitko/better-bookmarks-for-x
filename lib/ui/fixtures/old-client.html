@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- X's old web client, reduced to what this extension relies on: data-testid marks, the
+     centre and right columns, and posts with their row of buttons. Made up by hand; no real data. -->
+<html lang="en">
+  <body>
+    <div id="react-root">
+      <header role="banner">
+        <div>
+          <div style="position: fixed">
+            <nav aria-label="Primary"><a data-testid="AppTabBar_Profile_Link" href="/someone">Profile</a></nav>
+            <button data-testid="SideNav_AccountSwitcher_Button">Some One@someone</button>
+          </div>
+        </div>
+      </header>
+      <main role="main">
+        <div data-testid="primaryColumn">
+          <h2>Bookmarks</h2>
+          <section aria-labelledby="timeline">
+            <article data-testid="tweet">
+              <a href="/author/status/9000000000000000001"><time datetime="2026-11-01T00:00:00.000Z"></time></a>
+              <div data-testid="tweetText" lang="en">A made-up post</div>
+              <div role="group">
+                <button data-testid="reply"></button>
+                <button data-testid="like"></button>
+                <button data-testid="removeBookmark"></button>
+              </div>
+            </article>
+            <article data-testid="tweet">
+              <a href="/author/status/9000000000000000002"><time datetime="2026-11-02T00:00:00.000Z"></time></a>
+              <div data-testid="tweetText" lang="en">Another made-up post</div>
+              <div role="group">
+                <button data-testid="reply"></button>
+                <button data-testid="like"></button>
+                <button data-testid="removeBookmark"></button>
+              </div>
+            </article>
+          </section>
+        </div>
+        <div data-testid="sidebarColumn"></div>
+      </main>
+    </div>
+  </body>
+</html>

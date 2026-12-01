@@ -169,5 +169,18 @@
   "ui.wideOffer": "Hay espacio libre a la izquierda del menú de X. ¿Quieres mover el menú al borde para dar más espacio a tus marcadores? Todos los botones de X siguen funcionando.",
   "ui.wideOn": "Moverlo",
   "ui.saveSettings": "Guardar y cerrar",
-  "ui.savedAsYouGo": "Cada cambio se guarda al instante."
+  "ui.savedAsYouGo": "Cada cambio se guarda al instante.",
+  "safe.title": "X ha cambiado su página",
+  "safe.body": "Better Bookmarks está esperando una actualización y se ha apartado, así que X funciona como siempre. Tus categorías y publicaciones guardadas están a salvo en este navegador.",
+  "safe.openArchive": "Abrir mi archivo",
+  "safe.report": "Informar de un problema",
+  "safe.dismiss": "Descartar",
+  "ui.openArchive": "Abrir la página del archivo",
+  "ui.openArchiveNote": "Tus categorías y publicaciones en una página propia. Funciona incluso con x.com cerrado.",
+  "archive.title": "Archivo",
+  "archive.note": "Se lee desde este navegador, sin x.com. Las publicaciones se abren en x.com.",
+  "archive.account": "Cuenta de X",
+  "archive.accountId": "Cuenta {id}",
+  "archive.empty": "Todavía no hay ningún archivo en este navegador. Abre tus marcadores en x.com una vez para empezar uno.",
+  "archive.openX": "Abrir marcadores en X"
 }

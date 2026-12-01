@@ -169,5 +169,18 @@
   "ui.wideOffer": "Este spațiu liber în stânga meniului X. Muți meniul la margine ca marcajele tale să aibă mai mult loc? Toate butoanele X continuă să funcționeze.",
   "ui.wideOn": "Mută",
   "ui.saveSettings": "Salvează și închide",
-  "ui.savedAsYouGo": "Fiecare modificare este salvată imediat."
+  "ui.savedAsYouGo": "Fiecare modificare este salvată imediat.",
+  "safe.title": "X și-a schimbat pagina",
+  "safe.body": "Better Bookmarks așteaptă o actualizare și s-a dat la o parte, așa că X funcționează ca de obicei. Categoriile și postările tale salvate sunt în siguranță în acest browser.",
+  "safe.openArchive": "Deschide arhiva mea",
+  "safe.report": "Raportează o problemă",
+  "safe.dismiss": "Închide",
+  "ui.openArchive": "Deschide pagina arhivei",
+  "ui.openArchiveNote": "Categoriile și postările tale pe o pagină proprie. Funcționează chiar și când x.com este închis.",
+  "archive.title": "Arhivă",
+  "archive.note": "Citită din acest browser, fără x.com. Postările se deschid pe x.com.",
+  "archive.account": "Cont X",
+  "archive.accountId": "Contul {id}",
+  "archive.empty": "Încă nu există nicio arhivă în acest browser. Deschide o dată marcajele pe x.com ca să începi una.",
+  "archive.openX": "Deschide marcajele pe X"
 }

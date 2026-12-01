@@ -10,6 +10,11 @@ export default defineContentScript({
   world: 'MAIN',
   runAt: 'document_start',
   main() {
-    installInterceptor(window, (message) => window.postMessage(message, window.location.origin));
+    // Whatever goes wrong in here stays in here: X's page loads and works as it would without the extension.
+    try {
+      installInterceptor(window, (message) => window.postMessage(message, window.location.origin));
+    } catch (error) {
+      console.warn('[bbx] could not watch the requests on this page', error);
+    }
   },
 });

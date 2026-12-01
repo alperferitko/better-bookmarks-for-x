@@ -169,5 +169,18 @@
   "ui.wideOffer": "Tá spás folamh ar chlé de roghchlár X. Bog an roghchlár go dtí an imeall le níos mó spáis a thabhairt do do leabharmharcanna? Leanann gach cnaipe X de bheith ag obair.",
   "ui.wideOn": "Bog é",
   "ui.saveSettings": "Sábháil agus dún",
-  "ui.savedAsYouGo": "Sábháiltear gach athrú ar an toirt."
+  "ui.savedAsYouGo": "Sábháiltear gach athrú ar an toirt.",
+  "safe.title": "Tá a leathanach athraithe ag X",
+  "safe.body": "Tá Better Bookmarks ag fanacht le nuashonrú agus tá sé imithe as an mbealach, mar sin oibríonn X mar is gnách. Tá do chatagóirí agus do phoist shábháilte slán sa bhrabhsálaí seo.",
+  "safe.openArchive": "Oscail mo chartlann",
+  "safe.report": "Tuairiscigh fadhb",
+  "safe.dismiss": "Cuir uait",
+  "ui.openArchive": "Oscail leathanach na cartlainne",
+  "ui.openArchiveNote": "Do chatagóirí agus do phoist ar leathanach dá gcuid féin. Oibríonn sé fiú nuair a bhíonn x.com dúnta.",
+  "archive.title": "Cartlann",
+  "archive.note": "Léitear ón mbrabhsálaí seo é, gan x.com. Osclaíonn na poist ar x.com.",
+  "archive.account": "Cuntas X",
+  "archive.accountId": "Cuntas {id}",
+  "archive.empty": "Níl cartlann sa bhrabhsálaí seo go fóill. Oscail do leabharmharcanna ar x.com uair amháin chun ceann a thosú.",
+  "archive.openX": "Oscail leabharmharcanna ar X"
 }
