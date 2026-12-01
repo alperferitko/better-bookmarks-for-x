@@ -6,7 +6,7 @@ import { currentAccount } from '@/lib/client';
 import { loadLocale } from '@/lib/locale';
 import { isBookmarksPath } from '@/lib/rpc';
 import { bookmarksTabSelected, inAppRoute, isPostPath, nextHistoryState } from '@/lib/ui/model';
-import { askForViewer, isNewClient, keepConnected, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, sidebarOf, viewerFrom, viewParent } from '@/lib/ui/page';
+import { afterHydration, askForViewer, isNewClient, keepConnected, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, sidebarOf, viewerFrom, viewParent } from '@/lib/ui/page';
 import { createImport, type ImportOutcome } from '@/lib/x/import';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
 
@@ -14,6 +14,7 @@ const HOST_ID = 'bbx-host';
 const LOCK_ID = 'bbx-scroll-lock';
 const WIDE_ID = 'bbx-wide';
 const WIDE_MARK = 'data-bbx-wide';
+const UNCLIP_MARK = 'data-bbx-unclip';
 /** Less empty room than this beside X's menu is not worth moving it for. */
 const WIDE_MIN = 16;
 /**
@@ -144,6 +145,7 @@ export default defineContentScript({
       const shift = menu ? Math.round(menuAt(menu).left) : 0;
       if (!menu || shift < WIDE_MIN) {
         document.getElementById(WIDE_ID)?.remove();
+        for (const el of document.querySelectorAll(`[${UNCLIP_MARK}]`)) el.removeAttribute(UNCLIP_MARK);
         if (menu) {
           menu.removeAttribute(WIDE_MARK);
           delete menu.dataset.bbxShift;
@@ -159,8 +161,15 @@ export default defineContentScript({
         style.id = WIDE_ID;
         document.head.append(style);
       }
+      // The new client's page box clips what sticks out of it sideways, and the
+      // moved menu would vanish: the boxes around it let it show while it is moved.
+      for (const el of document.querySelectorAll(`[${UNCLIP_MARK}]`)) el.removeAttribute(UNCLIP_MARK);
+      for (let box = menu.parentElement; box && box !== document.body; box = box.parentElement) {
+        const { overflowX } = getComputedStyle(box);
+        if (overflowX === 'clip' || overflowX === 'hidden') box.setAttribute(UNCLIP_MARK, '');
+      }
       // In a style sheet rather than on the element, where X's own updates could undo it.
-      style.textContent = `[${WIDE_MARK}]{transform:translateX(-${shift}px)!important}`;
+      style.textContent = `[${WIDE_MARK}]{transform:translateX(-${shift}px)!important}[${UNCLIP_MARK}]{overflow-x:visible!important}`;
       return Math.round(natural.right - shift);
     };
 
@@ -277,6 +286,16 @@ export default defineContentScript({
       place();
       resize = new ResizeObserver(place);
       resize.observe(document.documentElement);
+      // On a full load of the new client the view can be placed before X's styles and
+      // menu column are in, while <main> still starts at the menu's place. The list
+      // moving does not resize the window, so watch the list's own box and its
+      // parent's, and place once more when X has finished drawing.
+      const list = listColumn();
+      if (list) {
+        resize.observe(list);
+        if (list.parentElement) resize.observe(list.parentElement);
+      }
+      if (isNewClient()) void afterHydration().then(() => host === mine && place());
       // X may redraw the part of the page the host is in (React finishing the
       // page it drew on the server, or a new <main>). Put it back straight away
       // rather than at the next route change or click. While the user is on a
