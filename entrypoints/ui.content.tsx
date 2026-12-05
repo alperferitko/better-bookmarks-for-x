@@ -109,6 +109,38 @@ export default defineContentScript({
       document.head.append(style);
     };
 
+    /**
+     * X plays the videos in its own list by itself, and its list goes on under
+     * the full view, where nobody can see or stop them: one still playing there
+     * is only heard. While the view covers the page, X's videos under it are
+     * paused as soon as they start. A video in front of the view, such as one in
+     * X's own media dialog, plays as usual.
+     */
+    const coveredByView = (video: HTMLVideoElement) => {
+      if (!host) return false;
+      const rect = video.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return true;
+      const x = Math.min(Math.max(rect.left + rect.width / 2, 0), window.innerWidth - 1);
+      const y = Math.min(Math.max(rect.top + rect.height / 2, 0), window.innerHeight - 1);
+      const top = document.elementFromPoint(x, y);
+      return !top || top === host;
+    };
+    const pauseCovered = (event: Event) => {
+      const video = event.target;
+      if (video instanceof HTMLVideoElement && coveredByView(video)) video.pause();
+    };
+    let silenced = false;
+    const silencePage = (on: boolean) => {
+      if (on === silenced) return;
+      silenced = on;
+      if (!on) return document.removeEventListener('play', pauseCovered, true);
+      // Media events do not bubble, but they pass through the document on the way down.
+      document.addEventListener('play', pauseCovered, true);
+      for (const video of document.querySelectorAll('video')) {
+        if (!video.paused && coveredByView(video)) video.pause();
+      }
+    };
+
     /** Where X's menu starts and ends without our move. */
     const menuAt = (menu: HTMLElement) => {
       const rect = menu.getBoundingClientRect();
@@ -180,7 +212,7 @@ export default defineContentScript({
       host.style.visibility = hidden ? 'hidden' : 'visible';
       host.style.pointerEvents = hidden ? 'none' : 'auto';
       // While hidden the size is left alone, so the view keeps its scroll position.
-      if (hidden) return;
+      if (hidden) return silencePage(false);
       const list = listColumn();
       const column = list?.getBoundingClientRect();
       if (!list || !column) return;
@@ -190,7 +222,11 @@ export default defineContentScript({
       if (mode === 'full') {
         // Cover X's list and right column, from the list's left edge (or the moved menu's end) to the window's.
         set(`top:0;bottom:0;right:0;left:${Math.min(menuEnd ?? Infinity, Math.round(column.left))}px;z-index:${layer()};`);
-      } else if (mode === 'panel') {
+        silencePage(true);
+        return;
+      }
+      silencePage(false);
+      if (mode === 'panel') {
         // X's own list stays; only its right column is replaced by our panel.
         const sidebar = sidebarOf(list)?.getBoundingClientRect();
         const left = sidebar && sidebar.width > 0 ? Math.round(sidebar.left) : Math.max(Math.round(column.right), window.innerWidth - PANEL_WIDTH);
@@ -235,6 +271,7 @@ export default defineContentScript({
       native.stop();
       importer.stop();
       lockPageScroll(false);
+      silencePage(false);
       widen(false);
       hidden = false;
       if (host) {

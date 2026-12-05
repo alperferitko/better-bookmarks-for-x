@@ -36,28 +36,44 @@ function useAudio(): Audio {
   return audio;
 }
 
+/** How far ahead of the screen a video starts loading its start. */
+const NEAR_MARGIN = '900px 0px';
+
 /**
- * True once the element has been on screen. A video that has been seen is
- * buffered ahead (preload), so pressing play starts it at once; one that was
- * never scrolled to downloads nothing.
+ * How close the element has come to the screen; it never goes back.
+ * - far: never near the screen, nothing is downloaded.
+ * - near: about a screen away. Only the start of the file is loaded (preload
+ *   metadata): its index, which is about 1 KB per second of video, so several
+ *   MB for a long one, and nothing can play before it is in.
+ * - seen: on screen, buffered ahead (preload auto), so hovering or pressing
+ *   play starts it at once.
  */
-function useSeen(ref: { current: Element | null }): boolean {
-  const [seen, setSeen] = useState(false);
+function useNearness(ref: { current: Element | null }): 'far' | 'near' | 'seen' {
+  const [state, setState] = useState<'far' | 'near' | 'seen'>('far');
   useEffect(() => {
     const el = ref.current;
-    if (!el || seen || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
+    if (!el || state === 'seen' || typeof IntersectionObserver === 'undefined') return;
+    // The view scrolls inside its own box, which clips what lies outside it:
+    // the margin has to be measured from that box, not from the window.
+    let root: Element | null = el.parentElement;
+    while (root && !/(auto|scroll)/.test(getComputedStyle(root).overflowY)) root = root.parentElement;
+    const watch = (options: IntersectionObserverInit, next: 'near' | 'seen') => {
+      const observer = new IntersectionObserver((entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
-        setSeen(true);
         observer.disconnect();
-      },
-      { threshold: 0.5 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [seen]);
-  return seen;
+        setState((now) => (now === 'seen' ? now : next));
+      }, options);
+      observer.observe(el);
+      return observer;
+    };
+    const near = state === 'far' ? watch({ root, rootMargin: NEAR_MARGIN }, 'near') : null;
+    const seen = watch({ root, threshold: 0.5 }, 'seen');
+    return () => {
+      near?.disconnect();
+      seen.disconnect();
+    };
+  }, [state]);
+  return state;
 }
 
 /** Only one video plays at a time, like on X. */
@@ -67,8 +83,9 @@ function pauseOthers(current: HTMLVideoElement) {
 }
 
 /**
- * A video with X-style controls. Nothing is downloaded until the pointer rests
- * on it (a silent preview) or the user presses play (sound and controls).
+ * A video with X-style controls. It plays silently while the pointer rests on
+ * it (a preview), and with sound and controls once the user presses play.
+ * Loading starts as it comes near the screen (see useNearness).
  */
 export function VideoPlayer({ media }: { media: Media }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -78,7 +95,9 @@ export function VideoPlayer({ media }: { media: Media }) {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState((media.durationMs ?? 0) / 1000);
-  const seen = useSeen(ref);
+  const nearness = useNearness(ref);
+  /** Playing was asked for but the picture has not moved yet: a long video can take a moment. */
+  const [loading, setLoading] = useState(false);
   /** On the full screen the sharper copy plays; it keeps playing after, as it is already loaded. */
   const [sharp, setSharp] = useState(false);
   /** Where to carry on once the sharper copy has loaded. */
@@ -149,16 +168,25 @@ export function VideoPlayer({ media }: { media: Media }) {
         ref={ref}
         src={sharp && media.videoUrlHd ? media.videoUrlHd : media.videoUrl}
         poster={media.previewUrl}
-        preload={seen ? 'auto' : 'none'}
+        preload={nearness === 'seen' ? 'auto' : nearness === 'near' ? 'metadata' : 'none'}
         playsInline
         muted={silent}
         onClick={engage}
         onPlay={(e) => {
           setPlaying(true);
+          setLoading(e.currentTarget.readyState < HTMLMediaElement.HAVE_FUTURE_DATA);
           pauseOthers(e.currentTarget);
         }}
-        onPause={() => setPlaying(false)}
-        onEnded={() => setPlaying(false)}
+        onPlaying={() => setLoading(false)}
+        onWaiting={() => setLoading(true)}
+        onPause={() => {
+          setPlaying(false);
+          setLoading(false);
+        }}
+        onEnded={() => {
+          setPlaying(false);
+          setLoading(false);
+        }}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
         onLoadedMetadata={(e) => {
           const video = e.currentTarget;
@@ -175,6 +203,7 @@ export function VideoPlayer({ media }: { media: Media }) {
           <PlayIcon />
         </button>
       )}
+      {mode !== 'idle' && loading && <span class="spinner video-wait" aria-hidden="true" />}
       {mode !== 'engaged' && media.durationMs !== undefined && (
         <span class="duration">{formatDuration(mode === 'preview' ? Math.max(0, duration - time) * 1000 : media.durationMs) || '0:00'}</span>
       )}

@@ -129,6 +129,8 @@ svg { flex: none; }
   width: 64px; height: 64px; border-radius: 999px; background: var(--accent); border: 4px solid #fff; color: #fff; }
 .bigplay svg { width: 30px; height: 30px; transform: translateX(1px); }
 .bigplay:hover { filter: brightness(0.9); }
+.video .video-wait { position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-width: 3px;
+  border-color: rgba(255, 255, 255, 0.3); border-top-color: #fff; pointer-events: none; }
 .controls { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px 8px 4px; color: #fff;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.77)); opacity: 0; }
 .video:hover .controls, .video:focus-within .controls, .video[data-playing="false"] .controls { opacity: 1; }
