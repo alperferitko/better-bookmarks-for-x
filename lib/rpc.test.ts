@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createRpcHandler, isBookmarksPath, RPC_TYPE } from './rpc';
+import { createRpcHandler, isBookmarksPath, isLikesPath, RPC_TYPE } from './rpc';
 
 const OWN_ID = 'own-extension-id';
 const fromX = { id: OWN_ID, tab: { id: 1 }, url: 'https://x.com/i/bookmarks' };
@@ -57,5 +57,14 @@ describe('isBookmarksPath', () => {
     expect(isBookmarksPath('/home')).toBe(false);
     expect(isBookmarksPath('/i/bookmarksx')).toBe(false);
     expect(isBookmarksPath('/someone/status/1')).toBe(false);
+  });
+});
+
+describe('isLikesPath', () => {
+  it('is the Likes tab of the History page only', () => {
+    expect(isLikesPath('/i/history/likes')).toBe(true);
+    expect(isLikesPath('/i/history/likes/')).toBe(true);
+    expect(isLikesPath('/i/history')).toBe(false);
+    expect(isLikesPath('/someone/likes')).toBe(false);
   });
 });

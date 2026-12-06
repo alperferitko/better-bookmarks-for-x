@@ -1,5 +1,6 @@
 import type { CaptureEvent, Tweet } from './types';
 import type { InterceptorMessage } from './x/interceptor';
+import { graphqlRequest, isFirstPage } from './x/endpoints';
 import { findTweet, focalTweetIdOf, folderIdFromUrl, parseFolders, parseMutation, parseThread, parseTweets, parseTweetsDeep, safeJson } from './x/parse';
 
 const SEEN_LIMIT = 300;
@@ -70,7 +71,10 @@ export function createBridge({ send, idle }: Options) {
     if (tweets.length === 0) return;
     remember(tweets);
     const folderId = message.operation === 'BookmarkFolderTimeline' ? folderIdFromUrl(message.url) : null;
-    send(folderId ? { kind: 'bookmarks', tweets, folderId } : { kind: 'bookmarks', tweets });
+    if (folderId) return send({ kind: 'bookmarks', tweets, folderId });
+    // Search results are not in the order the bookmarks were made.
+    if (graphqlRequest(message.url)?.name === 'BookmarkSearchTimeline') return send({ kind: 'bookmarks', tweets });
+    send({ kind: 'bookmarks', tweets, first: isFirstPage(message.url) });
   };
 
   return {

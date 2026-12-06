@@ -69,6 +69,15 @@ describe('Card', () => {
     expect(onOpen).toHaveBeenCalledWith('https://x.com/someone/status/1');
   });
 
+  it('lets a liked post that is not a bookmark be liked and reposted, without filing it', () => {
+    const onLike = vi.fn();
+    const root = mount(bookmark({ categoryIds: ['c1'], stats: { replies: 1, reposts: 2, likes: 3, bookmarks: 0, views: null, liked: true } }), { filing: false, onLike });
+    expect(root.querySelector('.tags')).toBeNull();
+    expect(root.querySelector('.actions')).toBeNull();
+    click(root.querySelector('.stat.act[aria-pressed="true"]'));
+    expect(onLike).toHaveBeenCalledWith('1', false);
+  });
+
   it('shows the author and renders the text as text, never as markup', () => {
     const root = mount(bookmark());
     expect(root.querySelector('.who')!.textContent).toContain('Some One');

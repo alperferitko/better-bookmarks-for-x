@@ -4,13 +4,13 @@ import type { BbxApi } from '@/lib/api';
 import { call, startTagging } from '@/lib/client';
 import { formatNumber, type MessageKey, t } from '@/lib/i18n';
 import type { Provider, Settings } from '@/lib/settings';
-import type { ImportOutcome } from '@/lib/x/import';
+import type { CatchUp, ImportOutcome } from '@/lib/x/import';
 import { CloseIcon } from './icons';
 
 export type SetupStep = 'intro' | 'ai' | 'run' | 'privacy';
 
 /** Scrolls X's own list to its end; supplied by the page script. */
-export type Importer = { run: () => Promise<ImportOutcome>; stop: () => void };
+export type Importer = { run: (catchUp?: CatchUp) => Promise<ImportOutcome>; stop: () => void };
 
 type Props = {
   step: SetupStep;

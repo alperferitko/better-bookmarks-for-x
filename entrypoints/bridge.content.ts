@@ -1,9 +1,10 @@
 import { accountFromCookie } from '@/lib/account-id';
 import { createBridge } from '@/lib/capture-bridge';
-import { CAPTURE_TYPE, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isBookmarksPath } from '@/lib/rpc';
+import { CAPTURE_TYPE, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isBookmarksPath, isLikesPath } from '@/lib/rpc';
 import { keepShare, payloadFromHash } from '@/lib/share';
 import { bookmarkButtonToAdd, viewerFrom } from '@/lib/ui/page';
-import { parseMutation } from '@/lib/x/parse';
+import { createLikesFeed, likesPage, type LikesFeed } from '@/lib/x/likes';
+import { parseMutation, parseTweets, safeJson } from '@/lib/x/parse';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
 
 // Runs on every X page, so it stays small and passive: it listens for what
@@ -38,7 +39,7 @@ export default defineContentScript({
 
     let uiRequested = false;
     const maybeLoadUi = (path: string) => {
-      if (uiRequested || !isBookmarksPath(path)) return;
+      if (uiRequested || (!isBookmarksPath(path) && !isLikesPath(path))) return;
       uiRequested = true;
       void tell({ type: INJECT_UI_TYPE }).catch(() => {
         uiRequested = false;
@@ -54,8 +55,11 @@ export default defineContentScript({
       __bbxQuickAnchor?: { left: number; top: number; right: number; bottom: number; at: number };
       /** The signed-in handle, read by ui.content.tsx (both scripts share this world). */
       __bbxViewer?: string;
+      /** The likes X has sent on this page, shown by ui.content.tsx, which may start after the first of them. */
+      __bbxLikes?: LikesFeed;
     };
     const scope = globalThis as Scope;
+    const likes = (scope.__bbxLikes ??= createLikesFeed());
     let offered: string | null = null;
     const loadQuick = () => (scope.__bbxQuick ? Promise.resolve() : tell({ type: INJECT_QUICK_TYPE }).then(() => {}, () => {}));
     const offer = (tweetId: string) => {
@@ -104,6 +108,8 @@ export default defineContentScript({
       }
       if (data.kind !== 'capture') return;
       bridge.handle(data);
+      const page = data.status === 200 ? likesPage(data.url) : null;
+      if (page) likes.add(parseTweets(safeJson(data.responseText)), page.first);
       if (data.operation === 'CreateBookmark') {
         const tweetId = parseMutation(data.requestBody)?.tweetId;
         if (!tweetId) return;

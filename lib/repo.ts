@@ -87,9 +87,62 @@ class OrderBook {
 
 // --- bookmarks ------------------------------------------------------------
 
+/**
+ * When the posts of one page of X's bookmark list that the archive does not
+ * have yet were saved, judged by where X lists them: X's list is newest first
+ * and complete, so a new post goes right between the posts around it there.
+ *
+ * - Above the first known post of the first page: newer than everything, on top.
+ *   These are bookmarks made elsewhere, such as on the phone.
+ * - Between two known posts: between their times.
+ * - Under a known post with none below it on the page: just under it.
+ * - A page with no known post at all: on top for the first page, else (an
+ *   import reaching further back) under everything.
+ *
+ * `page` is in X's order; `known` gives the save time of the posts the archive has.
+ */
+export function listSavedAt(
+  page: string[],
+  known: (id: string) => number | undefined,
+  first: boolean,
+  bounds: { newest: number; oldest: number; now: number },
+): Map<string, number> {
+  const result = new Map<string, number>();
+  let top = Math.max(bounds.now, bounds.newest + 1);
+  let bottom = bounds.oldest;
+  let i = 0;
+  while (i < page.length) {
+    if (known(page[i]!) !== undefined) {
+      i += 1;
+      continue;
+    }
+    // A run of new posts, with the known posts just above and just below it.
+    let end = i;
+    while (end < page.length && known(page[end]!) === undefined) end += 1;
+    const run = page.slice(i, end);
+    const above = i > 0 ? known(page[i - 1]!) : undefined;
+    const below = end < page.length ? known(page[end]!) : undefined;
+    const k = run.length;
+    run.forEach((id, n) => {
+      let at: number;
+      if (above !== undefined && below !== undefined && above > below) at = above - ((above - below) * (n + 1)) / (k + 1);
+      else if (above !== undefined) at = above - (n + 1) / (k + 1);
+      else if (first) at = top + (k - n);
+      else if (below !== undefined) at = below + (k - n) / (k + 1);
+      else at = bottom - (n + 1);
+      result.set(id, at);
+    });
+    if (above === undefined && first) top += k + 1;
+    if (above === undefined && below === undefined && !first) bottom -= k;
+    i = end;
+  }
+  return result;
+}
+
 export async function upsertBookmarks(
   tweets: Tweet[],
-  opts: { position: 'top' | 'bottom'; categoryId?: string; revive?: boolean },
+  /** `list`: a page of X's bookmark list, placed by listSavedAt; `first` for its first page. */
+  opts: { position: 'top' | 'bottom' | 'list'; first?: boolean; categoryId?: string; revive?: boolean },
 ): Promise<{ added: string[] }> {
   const added: string[] = [];
   if (tweets.length === 0) return { added };
@@ -104,6 +157,41 @@ export async function upsertBookmarks(
     const orders = new OrderBook(all);
     let newest = all.reduce((max, b) => Math.max(max, b.savedAt), 0);
     let oldest = all.reduce((min, b) => Math.min(min, b.savedAt), Date.now() + 1);
+
+    // X's first page is the newest part of the list, in order. A post it lists above another that
+    // the archive has as newer was put too low (an older version put bookmarks made on the phone
+    // at the very end): it is moved up to where X has it.
+    if (opts.position === 'list' && opts.first) {
+      let floor = -Infinity;
+      for (const tweet of [...tweets].reverse()) {
+        const current = existing.get(tweet.id);
+        if (!current || removed.has(tweet.id)) continue;
+        if (current.savedAt <= floor) {
+          const moved = { ...current, savedAt: floor + 1 };
+          existing.set(tweet.id, moved);
+          await db.bookmarks.update(tweet.id, { savedAt: moved.savedAt });
+          newest = Math.max(newest, moved.savedAt);
+        }
+        floor = existing.get(tweet.id)!.savedAt;
+      }
+    }
+    const listed =
+      opts.position === 'list'
+        ? listSavedAt(
+            tweets.filter((t) => !removed.has(t.id)).map((t) => t.id),
+            (id) => existing.get(id)?.savedAt,
+            opts.first ?? false,
+            { newest, oldest, now: Date.now() },
+          )
+        : null;
+    /** Posts of a list page that go above everything there was. */
+    const onTop = (id: string) => listed !== null && (listed.get(id) ?? 0) > newest;
+    // Places in a category's own order: top ones are handed out last-to-first, so the first tweet ends up on top.
+    const orderOf = new Map<string, number>();
+    if (listed) {
+      for (const tweet of [...tweets].reverse()) if (listed.has(tweet.id) && onTop(tweet.id)) orderOf.set(tweet.id, orders.top());
+      for (const tweet of tweets) if (listed.has(tweet.id) && !onTop(tweet.id)) orderOf.set(tweet.id, orders.bottom());
+    }
 
     // "top" batches are written last-to-first so the first tweet ends up on top.
     const batch = opts.position === 'top' ? [...tweets].reverse() : tweets;
@@ -125,7 +213,7 @@ export async function upsertBookmarks(
       }
 
       const categoryIds = opts.categoryId === undefined ? [] : [opts.categoryId];
-      const savedAt = opts.position === 'top' ? Math.max(Date.now(), newest + 1) : oldest - 1;
+      const savedAt = listed?.get(tweet.id) ?? (opts.position === 'top' ? Math.max(Date.now(), newest + 1) : oldest - 1);
       newest = Math.max(newest, savedAt);
       oldest = Math.min(oldest, savedAt);
       const bookmark: Bookmark = {
@@ -137,7 +225,7 @@ export async function upsertBookmarks(
         tags: [],
         manualTags: [],
         pinned: false,
-        order: opts.position === 'top' ? orders.top() : orders.bottom(),
+        order: orderOf.get(tweet.id) ?? (opts.position === 'top' ? orders.top() : orders.bottom()),
         tagStatus: 'pending',
         removedOnX: false,
         incomplete: false,

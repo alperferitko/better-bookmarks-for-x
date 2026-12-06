@@ -8,11 +8,12 @@ import { encodeShare, MAX_SHARED, SHARE_VIEW, type SavedShare, shareId, shareLin
 import { likeOnX, repostOnX, unbookmarkOnX } from '@/lib/x/command';
 import { Card, type PostHandlers } from './Card';
 import { Coach, TOUR } from './Coach';
-import { BookmarkIcon, CloseIcon, EditIcon, FolderIcon, GearIcon, ImageIcon, LinkIcon, Logo, MoreIcon, ShareIcon, TrashIcon } from './icons';
+import { BookmarkIcon, CloseIcon, EditIcon, FolderIcon, GearIcon, ImageIcon, LikeIcon, LinkIcon, Logo, MoreIcon, ShareIcon, TrashIcon } from './icons';
 import { initAudio } from './Media';
 import { CategoryIcon, Popover } from './Popover';
 import { Settings } from './Settings';
 import { type Importer, Setup, type SetupStep } from './Setup';
+import { type LikesLink, LikesView } from './Likes';
 import { type OpenShare, SharedView } from './Shared';
 
 type Data = {
@@ -55,7 +56,15 @@ type Props = {
   onWide: (wide: boolean) => void;
   /** Whether there is enough empty room left of X's menu for that to be worth offering. */
   canWiden: () => boolean;
+  /**
+   * X's History page has a Likes tab beside its Bookmarks tab, which the view
+   * covers: the view offers it, and shows the likes in its own grid too.
+   */
+  likes?: LikesLink;
 };
+
+/** At most this many pages of X's list are read to catch up with bookmarks made elsewhere. */
+const CATCH_UP_PAGES = 10;
 
 /** Sorting is retried by itself after these, but not after a rejected key or a wrong model name. */
 const RETRY_AFTER: unknown[] = [null, 'rate-limit', 'network'];
@@ -116,7 +125,7 @@ function beside(text: string, anchor: Element): { for: string; top: number; righ
   return { for: text, top: Math.round(at.top - box.top + at.height / 2), right: Math.round(box.right - at.left + 14) };
 }
 
-export function App({ theme, onMode, onOpen, onNative, account, language, importer, owner, onWide, canWiden }: Props) {
+export function App({ theme, onMode, onOpen, onNative, account, language, importer, owner, onWide, canWiden, likes }: Props) {
   const [view, setView] = useState<View>('all');
   const [tag, setTag] = useState<string | null>(null);
   const [data, setData] = useState<Data | null>(null);
@@ -141,6 +150,9 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const [limit, setLimit] = useState(PAGE);
   const more = useRef<HTMLDivElement>(null);
   const request = useRef(0);
+  /** The page is on X's Likes tab: the likes are shown instead of the bookmarks. */
+  const [likesShown, setLikesShown] = useState(() => likes?.showing.get() ?? false);
+  useEffect(() => likes?.showing.subscribe(() => setLikesShown(likes.showing.get())), [likes]);
 
   const load = useCallback(async () => {
     const mine = ++request.current;
@@ -179,6 +191,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   }, [load]);
 
   const openShare = useCallback((next: OpenShare) => {
+    if (likes?.showing.get()) likes.back();
     setShare(next);
     setView(SHARE_VIEW + next.id);
     setTag(null);
@@ -206,7 +219,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   useEffect(() => {
     setLimit(PAGE);
     if (shell.current) shell.current.scrollTop = 0;
-  }, [view, tag]);
+  }, [view, tag, likesShown]);
   const total = data?.bookmarks.length ?? 0;
   useEffect(() => {
     const mark = more.current;
@@ -256,6 +269,18 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
 
   const run = useCallback((action: Promise<unknown>) => void action.catch(() => setFailed(true)), []);
 
+  /** Liking and reposting in the likes: done on X, then shown on the list, and in the archive when the post is a bookmark too. */
+  const likeHandlers = useMemo(
+    () =>
+      likes && {
+        onLike: (id: string, on: boolean) =>
+          run(likeOnX(id, on).then((ok) => (ok ? (likes.feed.react(id, 'liked', on), call('setLiked', id, on)) : setNotice(t('ui.likeFailed'))))),
+        onRepost: (id: string, on: boolean) =>
+          run(repostOnX(id, on).then((ok) => (ok ? (likes.feed.react(id, 'reposted', on), call('setReposted', id, on)) : setNotice(t('ui.repostFailed'))))),
+      },
+    [likes, run],
+  );
+
   const handlers = useMemo<PostHandlers>(
     () => ({
       onPin: (id, value) => run(call('setPinned', id, value)),
@@ -278,12 +303,24 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
 
   // The list layout is X's own page; a category or a tag can only be shown by us.
   const sharing = share !== null && view === SHARE_VIEW + share.id;
-  const mode: Mode = !data ? 'full' : data.settings.classicView && !sharing ? 'fab' : data.settings.columns === 1 && view === 'all' && tag === null ? 'panel' : 'full';
+  const mode: Mode = !data ? 'full' : data.settings.classicView && !sharing ? 'fab' : data.settings.columns === 1 && (likesShown || (view === 'all' && tag === null)) ? 'panel' : 'full';
   useEffect(() => onMode(mode), [mode, onMode]);
   useEffect(() => {
-    onNative(data && mode === 'panel' ? { bookmarks: data.byId, categories: data.categories, theme, handlers } : null);
-  }, [data, mode, theme, handlers, onNative]);
+    onNative(data && mode === 'panel' && !likesShown ? { bookmarks: data.byId, categories: data.categories, theme, handlers } : null);
+  }, [data, mode, theme, handlers, onNative, likesShown]);
   useEffect(() => () => onNative(null), [onNative]);
+  // Bookmarks made elsewhere (on the phone) since the last visit: X's first page brings the newest ones in
+  // by itself; the rest are fetched by scrolling X's list, under the view, down to the first post the
+  // archive already has. Once per visit, only once setup is done and while the view covers X's list.
+  const caughtUp = useRef(false);
+  const catchUpReady = data !== null && account !== null && data.settings.setupDone.includes(account) && mode === 'full' && !likesShown && !sharing && setup === null;
+  useEffect(() => {
+    if (!catchUpReady || caughtUp.current || !data) return;
+    caughtUp.current = true;
+    const known = new Set(data.byId.keys());
+    void importer.run({ known: (id) => known.has(id), maxPages: CATCH_UP_PAGES }).catch(() => {});
+  }, [catchUpReady]);
+
   const wide = data?.settings.wideView ?? false;
   useEffect(() => onWide(wide), [wide, onWide]);
 
@@ -378,6 +415,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   const rest = bookmarks.filter((b) => !b.pinned).slice(0, Math.max(0, limit - pinned.length));
 
   const select = (next: View) => {
+    if (likesShown) likes?.back();
     setView(next);
     setTag(null);
   };
@@ -455,14 +493,14 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
             <GearIcon />
           </button>
         </div>
-        <button class="nav" type="button" aria-current={view === 'all'} onClick={() => select('all')}>
+        <button class="nav" type="button" aria-current={!likesShown && view === 'all'} onClick={() => select('all')}>
           <span class="cat-icon glyph" aria-hidden="true">
             <BookmarkIcon />
           </span>
           <span class="name">{t('ui.all')}</span>
           <span class="count">{counts.all}</span>
         </button>
-        <button class="nav" type="button" aria-current={view === 'inbox'} onClick={() => select('inbox')}>
+        <button class="nav" type="button" aria-current={!likesShown && view === 'inbox'} onClick={() => select('inbox')}>
           <span class="cat-icon glyph" aria-hidden="true">
             <FolderIcon />
           </span>
@@ -525,7 +563,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
             </form>
           ) : (
             <div class="row" key={category.id}>
-              <button class="nav" type="button" aria-current={view === category.id} onClick={() => select(category.id)}>
+              <button class="nav" type="button" aria-current={!likesShown && view === category.id} onClick={() => select(category.id)}>
                 <CategoryIcon icon={category.icon} name={category.name} />
                 <span class="name">{category.name}</span>
                 <span class="count">{counts.byCategory[category.id] ?? 0}</span>
@@ -590,7 +628,7 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
         {data.shared.length > 0 && <h3>{t('share.heading')}</h3>}
         {data.shared.map((saved) => (
           <div class={fresh === saved.id ? 'row flash' : 'row'} key={saved.id} data-share={saved.id}>
-            <button class="nav" type="button" aria-current={view === SHARE_VIEW + saved.id} onClick={() => openShare({ id: saved.id, payload: saved.payload, category: saved })}>
+            <button class="nav" type="button" aria-current={!likesShown && view === SHARE_VIEW + saved.id} onClick={() => openShare({ id: saved.id, payload: saved.payload, category: saved })}>
               <CategoryIcon icon={saved.icon} name={saved.name} />
               <span class="name">
                 {saved.name}
@@ -678,6 +716,16 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
             onOpen={onOpen}
             onFail={() => setFailed(true)}
           />
+        ) : likesShown && likes && likeHandlers ? (
+          <LikesView
+            feed={likes.feed}
+            columns={settings.columns}
+            categories={categories}
+            onOpen={onOpen}
+            onMore={likes.more}
+            onBack={likes.back}
+            {...likeHandlers}
+          />
         ) : (
         <main class="feed">
           <header class="bar">
@@ -698,6 +746,12 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
             {bookmarks.length > 0 && (
               <button class="mini" type="button" aria-label={t('ui.copyLinks')} title={t('ui.copyLinks')} onClick={copyLinks}>
                 <LinkIcon />
+              </button>
+            )}
+            {likes?.available && (
+              <button class="tab-link" type="button" onClick={likes.open}>
+                <LikeIcon />
+                {t('ui.likes')}
               </button>
             )}
           </header>

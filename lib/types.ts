@@ -86,7 +86,11 @@ export type Columns = 1 | 2 | 3;
 
 /** What the x.com side reports to the background, already parsed. */
 export type CaptureEvent =
-  | { kind: 'bookmarks'; tweets: Tweet[]; folderId?: string }
+  /**
+   * One page of X's bookmarks. `first` is there for a page of the whole list in X's order (true for
+   * its first, newest page); a folder or search results leave it out and are put under everything.
+   */
+  | { kind: 'bookmarks'; tweets: Tweet[]; folderId?: string; first?: boolean }
   | { kind: 'created'; tweetId: string; tweet: Tweet | null; folderId?: string }
   | { kind: 'deleted'; tweetId: string }
   | { kind: 'folders'; folders: XFolder[] }

@@ -300,6 +300,10 @@ svg { flex: none; }
 .bar .mini, .modal-close { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; }
 .bar .mini:hover, .modal-close:hover { background: var(--hover); }
 .modal-close { z-index: 1; background: var(--bg); }
+.bar .tab-link { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--text); font-size: 14px; font-weight: 700; }
+.bar .tab-link:hover { background: var(--hover); }
+.bar .tab-link svg { width: 16px; height: 16px; }
 .modal-close { position: absolute; top: 16px; inset-inline-end: 16px; }
 .facts, .privacy ul { margin: 0 0 16px; padding-inline-start: 20px; }
 .facts li, .privacy li { margin-bottom: 6px; }

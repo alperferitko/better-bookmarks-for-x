@@ -37,11 +37,11 @@ async function categoryForFolder(folderId: string | undefined): Promise<string |
 }
 
 /** Saves tweets and reports the ones whose content is new, so they can be tagged. */
-async function save(tweets: Tweet[], position: 'top' | 'bottom', folderId: string | undefined, revive = false): Promise<string[]> {
+async function save(tweets: Tweet[], position: 'top' | 'bottom' | 'list', folderId: string | undefined, revive = false, first = false): Promise<string[]> {
   const ids = tweets.map((t) => t.id);
   const wereIncomplete = (await db.bookmarks.bulkGet(ids)).filter((b) => b?.incomplete).map((b) => b!.id);
   const categoryId = await categoryForFolder(folderId);
-  const { added } = await upsertBookmarks(tweets, { position, revive, ...(categoryId === undefined ? {} : { categoryId }) });
+  const { added } = await upsertBookmarks(tweets, { position, first, revive, ...(categoryId === undefined ? {} : { categoryId }) });
   await applyPending(ids);
   return [...added, ...wereIncomplete];
 }
@@ -50,7 +50,9 @@ async function save(tweets: Tweet[], position: 'top' | 'bottom', folderId: strin
 export async function handleCapture(event: CaptureEvent): Promise<{ added: string[] }> {
   switch (event.kind) {
     case 'bookmarks':
-      return { added: await save(event.tweets, 'bottom', event.folderId) };
+      // Placed where X lists them: a bookmark made on the phone shows up on top, not at the end.
+      if (event.first === undefined) return { added: await save(event.tweets, 'bottom', event.folderId) };
+      return { added: await save(event.tweets, 'list', event.folderId, false, event.first) };
 
     case 'created':
       // The user just bookmarked it on X: that also undoes an earlier delete here.

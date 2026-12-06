@@ -27,7 +27,7 @@ function fakeList(script: (ImportPage | null)[]) {
   return { deps, log };
 }
 
-const page = (over: Partial<ImportPage> = {}): ImportPage => ({ status: 200, empty: false, ...over });
+const page = (over: Partial<ImportPage> = {}): ImportPage => ({ status: 200, empty: false, ids: [], ...over });
 
 describe('import', () => {
   it('scrolls until X sends a page without bookmarks', async () => {
@@ -48,6 +48,19 @@ describe('import', () => {
   it('carries on after one slow answer', async () => {
     const { deps, log } = fakeList([page(), null, page(), page({ empty: true })]);
     expect(await createImport(deps).run()).toBe('done');
+    expect(log.pages).toEqual([1, 2]);
+  });
+
+  it('catching up, stops at the first page with a post it already has', async () => {
+    const { deps, log } = fakeList([page({ ids: ['9', '8'] }), page({ ids: ['7', '3'] }), page({ ids: ['2'] })]);
+    const known = new Set(['3', '2']);
+    expect(await createImport(deps).run({ known: (id) => known.has(id), maxPages: 10 })).toBe('done');
+    expect(log.pages).toEqual([1, 2]);
+  });
+
+  it('catching up, stops after a few pages at most', async () => {
+    const { deps, log } = fakeList([page({ ids: ['9'] }), page({ ids: ['8'] }), page({ ids: ['7'] })]);
+    expect(await createImport(deps).run({ known: () => false, maxPages: 2 })).toBe('done');
     expect(log.pages).toEqual([1, 2]);
   });
 

@@ -6,7 +6,14 @@
  */
 
 /** One page of X's bookmark list, as far as the import cares. */
-export type ImportPage = { status: number; empty: boolean };
+export type ImportPage = { status: number; empty: boolean; /** The posts on the page, in X's order. */ ids: string[] };
+
+/**
+ * A shorter run, to catch up with bookmarks made elsewhere (on the phone):
+ * it ends at the first page with a post that `known` already has, or after
+ * `maxPages` pages.
+ */
+export type CatchUp = { known: (id: string) => boolean; maxPages: number };
 
 /** done: the end of the list. paused: X asked us to slow down. stopped: the user, or leaving the page. */
 export type ImportOutcome = 'done' | 'paused' | 'stopped';
@@ -32,7 +39,7 @@ export function createImport({ scroll, listen, wait, onPages }: ImportDeps) {
   let wake: (() => void) | null = null;
 
   return {
-    async run(): Promise<ImportOutcome> {
+    async run(catchUp?: CatchUp): Promise<ImportOutcome> {
       stopped = false;
       const queue: ImportPage[] = [];
       const stopListening = listen((page) => {
@@ -59,6 +66,7 @@ export function createImport({ scroll, listen, wait, onPages }: ImportDeps) {
           if (page.empty) return 'done';
           quiet = 0;
           onPages?.(++pages);
+          if (catchUp && (page.ids.some(catchUp.known) || pages >= catchUp.maxPages)) return 'done';
           await wait(PAGE_GAP_MS);
         }
         return 'stopped';

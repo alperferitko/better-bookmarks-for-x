@@ -4,11 +4,13 @@ import { createNativeButtons } from '@/components/native';
 import { styles } from '@/components/styles';
 import { currentAccount } from '@/lib/client';
 import { loadLocale } from '@/lib/locale';
-import { isBookmarksPath } from '@/lib/rpc';
+import { isBookmarksPath, isLikesPath } from '@/lib/rpc';
 import { bookmarksTabSelected, inAppRoute, isPostPath, nextHistoryState } from '@/lib/ui/model';
 import { afterHydration, askForViewer, isNewClient, keepConnected, leftMenu, listColumn, ownerOf, pageSettled, pageTheme, sidebarOf, viewerFrom, viewParent } from '@/lib/ui/page';
-import { createImport, type ImportOutcome } from '@/lib/x/import';
+import { type CatchUp, createImport, type ImportOutcome } from '@/lib/x/import';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
+import { createLikesFeed, type LikesFeed } from '@/lib/x/likes';
+import { parseTweets, safeJson } from '@/lib/x/parse';
 
 const HOST_ID = 'bbx-host';
 const LOCK_ID = 'bbx-scroll-lock';
@@ -25,9 +27,15 @@ const WIDE_MIN = 16;
  */
 const layer = (button = false) => (isNewClient() ? 25 : button ? 4 : 2);
 const WAIT_FOR_PAGE_MS = 15_000;
+/** How long X may take to mark the tab of an address the view moved to. */
+const TAB_SETTLE_MS = 1500;
 const PANEL_WIDTH = 350;
 /** X's pages for writing a post, a reply or a quote. */
 const isComposePath = (path: string) => path.startsWith('/intent/') || path.startsWith('/compose/');
+/** The posts on one of X's list pages, in order. */
+const tweetIds = (responseText: string) => parseTweets(safeJson(responseText)).map((t) => t.id);
+/** The pages the view covers: the bookmarks, and the likes beside them on the History page. */
+const isViewPath = (path: string) => isBookmarksPath(path) || isLikesPath(path);
 
 // The bookmark view. Loaded into a tab only when the user opens their bookmarks
 // on X (see bridge.content.ts), then shown and hidden as they move around.
@@ -57,7 +65,25 @@ export default defineContentScript({
     const native = createNativeButtons(styles);
 
     /** The signed-in handle as the page itself gave it, when the page side passed it on (see bridge.content.ts). */
-    const shared = globalThis as { __bbxViewer?: string };
+    const shared = globalThis as { __bbxViewer?: string; __bbxLikes?: LikesFeed };
+    /** Filled by bridge.content.ts, which runs from the start of the page and so also sees X's first page of likes. */
+    const likesFeed = (shared.__bbxLikes ??= createLikesFeed());
+    /** The bookmarks page the Likes tab was opened from, to go back to. */
+    let bookmarksPath = '/i/history';
+    /** Whether the view shows the likes, for the view to follow. */
+    const likesListeners = new Set<() => void>();
+    const showingLikes = {
+      get: () => isLikesPath(path),
+      subscribe: (listener: () => void) => {
+        likesListeners.add(listener);
+        return () => likesListeners.delete(listener);
+      },
+    };
+    const routeChanged = () => {
+      // The import scrolls X's bookmark list; under the likes it would only load likes.
+      if (isLikesPath(path)) importer.stop();
+      for (const listener of likesListeners) listener();
+    };
     /** Who is signed in, read from X's own menu: a shared category is signed with it. */
     const owner = () => ownerOf(document, shared.__bbxViewer);
 
@@ -65,7 +91,7 @@ export default defineContentScript({
     let job: ReturnType<typeof createImport> | null = null;
     const toEnd = () => window.scrollTo(0, document.documentElement.scrollHeight);
     const importer = {
-      run(): Promise<ImportOutcome> {
+      run(catchUp?: CatchUp): Promise<ImportOutcome> {
         job?.stop();
         const mine = createImport({
           scroll: (nudge) => {
@@ -80,7 +106,7 @@ export default defineContentScript({
               const data = event.data as InterceptorMessage | undefined;
               if (!data || data.source !== 'bbx-interceptor' || data.kind !== 'capture') return;
               if (data.operation !== 'Bookmarks' && data.operation !== 'BookmarkFolderTimeline') return;
-              onPage({ status: data.status, empty: !data.responseText.includes('"tweet_results"') });
+              onPage({ status: data.status, empty: !data.responseText.includes('"tweet_results"'), ids: tweetIds(data.responseText) });
             };
             window.addEventListener('message', onMessage);
             return () => window.removeEventListener('message', onMessage);
@@ -88,7 +114,7 @@ export default defineContentScript({
           wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
         });
         job = mine;
-        return mine.run().then((outcome) => {
+        return mine.run(catchUp).then((outcome) => {
           if (job === mine) job = null;
           // After a pause the list stays where it is, ready to carry on.
           if (outcome !== 'paused') window.scrollTo(0, 0);
@@ -290,15 +316,39 @@ export default defineContentScript({
       if (!route) return;
       // A page X has no known in-page route for: X loads it in full, and the bookmarks load again on the way back.
       if (route.reload) return window.location.assign(route.path);
-      const target = route.path;
-      // A post, a quoted post or X's composer: the bookmarks come back after it.
-      if (isBookmarksPath(path)) openedFrom = path;
+      // A post, a quoted post or X's composer: the bookmarks (or the likes) come back after it.
+      if (isViewPath(path)) openedFrom = path;
+      go(route.path);
+    };
+
+    /** The Likes tab beside the Bookmarks tab on the new client's History page, which the view covers. */
+    const likesTab = () =>
+      (listColumn() ?? document).querySelector<HTMLAnchorElement>('a[role="tab"][href$="/i/history/likes"]');
+    /** Changes the address the way X's own links do, without reloading the page. */
+    /** When go() last changed the address: X marks its tabs a moment after its address. */
+    let wentAt = 0;
+    const go = (target: string) => {
+      wentAt = Date.now();
+      setTimeout(sync, TAB_SETTLE_MS);
       // Shaped like the new client's own entries, so its router takes this as a step forward like a click on a link.
       const state = nextHistoryState(window.history.state, (Math.random() + 1).toString(36).substring(7));
       window.history.pushState(state, '', target);
       window.dispatchEvent(new PopStateEvent('popstate', { state }));
       path = target;
+      routeChanged();
       sync();
+    };
+    /** Through X's own tab when it is there, so X's router takes it as a click on that tab. */
+    const openLikes = () => {
+      const tab = likesTab();
+      if (tab) tab.click();
+      else go('/i/history/likes');
+    };
+    const openBookmarks = () => go(bookmarksPath);
+    /** X loads more likes as its own list, under the view, reaches its end. */
+    const moreLikes = () => {
+      window.scrollTo(0, Math.max(0, document.documentElement.scrollHeight - 2000));
+      setTimeout(toEnd, 200);
     };
 
     const mount = (column: Element) => {
@@ -366,6 +416,14 @@ export default defineContentScript({
               place();
             }}
             canWiden={canWiden}
+            likes={{
+              feed: likesFeed,
+              showing: showingLikes,
+              available: Boolean(likesTab()) || isLikesPath(path),
+              open: openLikes,
+              back: openBookmarks,
+              more: moreLikes,
+            }}
           />,
           root,
         );
@@ -389,15 +447,17 @@ export default defineContentScript({
           path = back;
         }
       }
-      if (!isBookmarksPath(path)) {
+      if (isBookmarksPath(path)) bookmarksPath = path;
+      if (!isViewPath(path)) {
         // A post or the composer opened from the bookmarks: keep the view as it is until the user comes back.
         if (host && (isPostPath(path) || isComposePath(path))) return setHidden(true);
         return unmount();
       }
       const column = drawnColumn();
-      // On the History page the view belongs to the Bookmarks tab, not to Likes. X may still be
+      // On the History page's address for bookmarks, the view belongs to the Bookmarks tab. X may still be
       // switching tabs (going back to Bookmarks marks the tab a moment later), so it is watched for.
-      if (column && !bookmarksTabSelected(column)) {
+      // The Likes tab has its own address, where the view shows the likes.
+      if (column && isBookmarksPath(path) && !bookmarksTabSelected(column) && Date.now() - wentAt > TAB_SETTLE_MS) {
         unmount();
         return waitForPage();
       }
@@ -432,10 +492,10 @@ export default defineContentScript({
       if (waiting) return;
       waiting = new MutationObserver(() => {
         const found = drawnColumn();
-        if (!found || !bookmarksTabSelected(found)) return;
+        if (!found || (isBookmarksPath(path) && !bookmarksTabSelected(found))) return;
         waiting?.disconnect();
         waiting = null;
-        if (isBookmarksPath(path)) sync();
+        if (isViewPath(path)) sync();
       });
       waiting.observe(document.documentElement, { childList: true, subtree: true });
       const observer = waiting;
@@ -454,6 +514,7 @@ export default defineContentScript({
       const data = event.data as InterceptorMessage | undefined;
       if (!data || data.source !== 'bbx-interceptor' || data.kind !== 'route') return;
       path = data.path;
+      routeChanged();
       sync();
     });
     // The page side tells who is signed in once, possibly before this script
@@ -465,7 +526,7 @@ export default defineContentScript({
     document.addEventListener(
       'click',
       () => {
-        if (isBookmarksPath(path)) setTimeout(sync, 200);
+        if (isViewPath(path)) setTimeout(sync, 200);
       },
       { capture: true, passive: true },
     );

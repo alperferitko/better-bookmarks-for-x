@@ -36,6 +36,11 @@ export function isBookmarksPath(path: string): boolean {
   return clean === '/i/bookmarks' || clean.startsWith('/i/bookmarks/') || clean === '/i/history';
 }
 
+/** The Likes tab of the History page, which the view shows in its own grid too. */
+export function isLikesPath(path: string): boolean {
+  return path.replace(/\/+$/, '') === '/i/history/likes';
+}
+
 /**
  * Builds the background's message handler. Returns `undefined` for messages
  * that are not RPC calls so other listeners can take them.

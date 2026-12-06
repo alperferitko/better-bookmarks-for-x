@@ -39,6 +39,7 @@ const OPERATIONS: Record<string, XOperation> = {
   SearchTimeline: 'Timeline',
   ListLatestTweetsTimeline: 'Timeline',
   Likes: 'Timeline',
+  likesQuery: 'Timeline',
   // The new client's post page and profile.
   TweetResultByRestId: 'Timeline',
   UserOriginalsTimeline: 'Timeline',
@@ -76,6 +77,21 @@ export function graphqlRequest(url: string): GraphqlRequest | null {
   // The old client's calls are same-origin, so they stay relative and work on x.com and twitter.com alike.
   const base = match[1] ? '/i/api/graphql/' : `${parsed.origin}/graphql/`;
   return { base, queryId: match[2]!, name: match[3]! };
+}
+
+/**
+ * Whether one of X's list requests asks for the first page: it carries no
+ * cursor. Its first page is the newest part of the list.
+ */
+export function isFirstPage(url: string): boolean {
+  let cursor: unknown;
+  try {
+    const variables = new URL(url, 'https://x.com').searchParams.get('variables');
+    cursor = variables ? (JSON.parse(variables) as { cursor?: unknown } | null)?.cursor : undefined;
+  } catch {
+    cursor = undefined;
+  }
+  return typeof cursor !== 'string' || cursor === '';
 }
 
 export function classifyRequest(url: string): XOperation | null {

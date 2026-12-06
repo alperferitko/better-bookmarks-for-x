@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { handleCapture } from './capture';
 import { db } from './db';
-import { createCategory, deleteBookmark, listBookmarks, listCategories, addToCategory, removeFromCategory, upsertBookmarks } from './repo';
+import { createCategory, deleteBookmark, listBookmarks, listSavedAt, listCategories, addToCategory, removeFromCategory, upsertBookmarks } from './repo';
 import { getSettings, setSettings } from './settings';
 import type { Tweet } from './types';
 
@@ -159,5 +159,56 @@ describe('handleCapture', () => {
   it('does not count a rate limit as broken capturing', async () => {
     await handleCapture({ kind: 'health', operation: 'Bookmarks', ok: false, status: 429 });
     expect((await getSettings()).lastCaptureError).toBeNull();
+  });
+});
+
+describe('bookmarks made elsewhere', () => {
+  const allIds = async () => (await listBookmarks()).map((b) => b.id);
+
+  it('puts new posts of the first page above the known ones, in X’s order', async () => {
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('c'), tweet('d')], first: true });
+    // On the phone: b, then a (a is the newest). X's first page now starts with them.
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('a'), tweet('b'), tweet('c'), tweet('d')], first: true });
+    expect(await allIds()).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('moves up posts an older version put at the end, once X’s first page shows them on top', async () => {
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('c'), tweet('d')], first: true });
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('a'), tweet('b')] }); // the old way: under everything
+    expect(await allIds()).toEqual(['c', 'd', 'a', 'b']);
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('a'), tweet('b'), tweet('c'), tweet('d')], first: true });
+    expect(await allIds()).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('puts a new post between the known posts around it', async () => {
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('a'), tweet('c')], first: true });
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('a'), tweet('b'), tweet('c')], first: true });
+    expect(await allIds()).toEqual(['a', 'b', 'c']);
+  });
+
+  it('puts the later pages of an import under everything, as before', async () => {
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('a'), tweet('b')], first: true });
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('c'), tweet('d')], first: false });
+    expect(await allIds()).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('puts the rest of a page under the known post above them', async () => {
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('a'), tweet('b')], first: true });
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('z')], first: false });
+    // Page 2 of the list again, now reaching past b: c and d are just under b, above z.
+    await handleCapture({ kind: 'bookmarks', tweets: [tweet('b'), tweet('c'), tweet('d')], first: false });
+    expect(await allIds()).toEqual(['a', 'b', 'c', 'd', 'z']);
+  });
+});
+
+describe('listSavedAt', () => {
+  const bounds = { newest: 100, oldest: 10, now: 50 };
+  it('keeps every new post strictly between its neighbours', () => {
+    const known = new Map([['k1', 90], ['k2', 80]]);
+    const at = listSavedAt(['n1', 'k1', 'n2', 'n3', 'k2', 'n4'], (id) => known.get(id), true, bounds);
+    expect(at.get('n1')!).toBeGreaterThan(100);
+    expect([90, at.get('n2')!, at.get('n3')!, 80]).toEqual([...[90, at.get('n2')!, at.get('n3')!, 80]].sort((x, y) => y - x));
+    expect(at.get('n4')!).toBeLessThan(80);
+    expect(at.get('n4')!).toBeGreaterThan(79);
   });
 });
