@@ -19,6 +19,7 @@ export default defineContentScript({
     const scope = globalThis as {
       __bbxQuick?: (tweetId: string) => void;
       __bbxQuickClose?: () => void;
+      __bbxQuickWarm?: () => void;
       __bbxQuickPending?: string;
       __bbxQuickAnchor?: { left: number; top: number; right: number; bottom: number; at: number };
     };
@@ -44,6 +45,15 @@ export default defineContentScript({
       // Low on the screen it grows upwards from the button, otherwise downwards.
       const vertical = (anchor.top + anchor.bottom) / 2 > height / 2 ? `bottom:${Math.max(GAP, height - anchor.bottom - 48)}px;` : `top:${Math.max(GAP, anchor.top - 48)}px;`;
       return `left:${Math.round(left)}px;${vertical}`;
+    };
+
+    // Asked for on the press, before X has even sent its request: a background that went
+    // to sleep wakes up and opens the archive meanwhile, so the window's own request is quick.
+    let warmedAt = 0;
+    scope.__bbxQuickWarm = () => {
+      if (Date.now() - warmedAt < 5000) return;
+      warmedAt = Date.now();
+      void call('quickState', '').catch(() => {});
     };
 
     scope.__bbxQuickClose = () => {

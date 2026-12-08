@@ -2,10 +2,16 @@ import { accountFromCookie } from '@/lib/account-id';
 import { createBridge } from '@/lib/capture-bridge';
 import { CAPTURE_TYPE, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isBookmarksPath, isLikesPath } from '@/lib/rpc';
 import { keepShare, payloadFromHash } from '@/lib/share';
+import { tweetIdOf } from '@/lib/ui/model';
 import { bookmarkButtonToAdd, viewerFrom } from '@/lib/ui/page';
 import { createLikesFeed, likesPage, type LikesFeed } from '@/lib/x/likes';
 import { parseMutation, parseTweets, safeJson } from '@/lib/x/parse';
 import type { InterceptorMessage } from '@/lib/x/interceptor';
+
+/** The new client's bookmark toggle, turned on. */
+const NEW_TOGGLE_ON = '[data-engagement-action="bookmark"] > button[aria-pressed="true"], button[data-engagement-action="bookmark"][aria-pressed="true"]';
+/** How long a post's window is not opened again by the request that follows the press. */
+const REOFFER_MS = 5000;
 
 // Runs on every X page, so it stays small and passive: it listens for what
 // the interceptor copies and asks for the grid only on the bookmarks page.
@@ -51,6 +57,8 @@ export default defineContentScript({
     type Scope = {
       __bbxQuick?: (id: string) => void;
       __bbxQuickClose?: () => void;
+      /** Wakes the extension's background, so the window's categories come at once. */
+      __bbxQuickWarm?: () => void;
       __bbxQuickPending?: string;
       __bbxQuickAnchor?: { left: number; top: number; right: number; bottom: number; at: number };
       /** The signed-in handle, read by ui.content.tsx (both scripts share this world). */
@@ -61,10 +69,13 @@ export default defineContentScript({
     const scope = globalThis as Scope;
     const likes = (scope.__bbxLikes ??= createLikesFeed());
     let offered: string | null = null;
+    /** The last post a window was opened for, and when: its own request, arriving after, does not open it again. */
+    let lastOffer = { id: '', at: 0 };
     const loadQuick = () => (scope.__bbxQuick ? Promise.resolve() : tell({ type: INJECT_QUICK_TYPE }).then(() => {}, () => {}));
     const offer = (tweetId: string) => {
-      if (offered === tweetId) return;
+      if (offered === tweetId || (lastOffer.id === tweetId && Date.now() - lastOffer.at < REOFFER_MS)) return;
       offered = tweetId;
+      lastOffer = { id: tweetId, at: Date.now() };
       // Left where the window's script finds it, in case that script is still starting.
       scope.__bbxQuickPending = tweetId;
       void loadQuick().then(() => {
@@ -81,8 +92,28 @@ export default defineContentScript({
       if (!button) return;
       const { left, top, right, bottom } = button.getBoundingClientRect();
       scope.__bbxQuickAnchor = { left, top, right, bottom, at: Date.now() };
-      void loadQuick();
+      void loadQuick().then(() => scope.__bbxQuickWarm?.());
     };
+    window.addEventListener(
+      'click',
+      (event) => {
+        // The new client turns its toggle on at once but may send its request
+        // later: the window opens as soon as the toggle is on. If X then
+        // refuses the request, the window goes away again (see below).
+        const button = bookmarkButtonToAdd(event.target);
+        if (!button || button.getAttribute('aria-pressed') !== 'false') return;
+        const article = button.closest('article');
+        const tweetId = article ? tweetIdOf(article) : null;
+        if (!article || !tweetId) return;
+        // X may draw a new toggle rather than change this one; it is looked for in the post.
+        const turnedOn = () => article.isConnected && article.querySelector(NEW_TOGGLE_ON) !== null;
+        requestAnimationFrame(() => {
+          if (turnedOn()) offer(tweetId);
+          else setTimeout(() => turnedOn() && offer(tweetId), 150);
+        });
+      },
+      { capture: true, passive: true },
+    );
     window.addEventListener('pointerdown', (event) => pressed(event.target), { capture: true, passive: true });
     // The keyboard presses it too.
     window.addEventListener(
