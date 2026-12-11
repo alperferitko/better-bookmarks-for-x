@@ -124,15 +124,21 @@ export default defineContentScript({
       stop: () => job?.stop(),
     };
 
-    /** While the view covers the page it has its own scrollbar, so the page's is taken away. */
+    /**
+     * While the view covers the page it has its own scrollbar, so the page's are taken away:
+     * both of them. With X's menu moved (see widen), X's page box no longer clips what it keeps
+     * outside it sideways, and what X slides about there would bring up a sideways scrollbar.
+     */
     const lockPageScroll = (on: boolean) => {
       const existing = document.getElementById(LOCK_ID);
       if (on === Boolean(existing)) return;
       if (!on) return existing?.remove();
       const style = document.createElement('style');
       style.id = LOCK_ID;
-      style.textContent = 'html{overflow-y:hidden!important}';
+      style.textContent = 'html{overflow:hidden!important}';
       document.head.append(style);
+      // A page already moved sideways would stay moved, with no scrollbar left to move it back.
+      if (window.scrollX !== 0) window.scrollTo(0, window.scrollY);
     };
 
     /**
