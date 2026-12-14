@@ -13,6 +13,19 @@ export function subscribe(listener: Listener): () => void {
 
 function changed(...tables: TableName[]): void {
   for (const listener of listeners) listener(tables);
+  if (tables.includes('categories')) filed();
+}
+
+const filingListeners = new Set<() => void>();
+
+/** Runs `listener` when categories change or a post is filed differently: what sync cares about. */
+export function onFiling(listener: () => void): () => void {
+  filingListeners.add(listener);
+  return () => filingListeners.delete(listener);
+}
+
+function filed(): void {
+  for (const listener of filingListeners) listener();
 }
 
 /** Tells every open view that something it shows has changed. */
@@ -146,6 +159,10 @@ export async function upsertBookmarks(
 ): Promise<{ added: string[] }> {
   const added: string[] = [];
   if (tweets.length === 0) return { added };
+  /** Something a view shows other than counts changed. */
+  let touched = false;
+  /** A post went into a category. */
+  let refiled = false;
 
   await db.transaction('rw', db.bookmarks, db.removed, async () => {
     // Bookmarks the user deleted here stay deleted, unless they bookmark them again on X.
@@ -171,6 +188,7 @@ export async function upsertBookmarks(
           existing.set(tweet.id, moved);
           await db.bookmarks.update(tweet.id, { savedAt: moved.savedAt });
           newest = Math.max(newest, moved.savedAt);
+          touched = true;
         }
         floor = existing.get(tweet.id)!.savedAt;
       }
@@ -204,10 +222,17 @@ export async function upsertBookmarks(
           if (!current.categoryIds.includes(opts.categoryId)) {
             next.categoryIds = [...current.categoryIds, opts.categoryId];
             next.order = orders.top();
+            refiled = true;
           }
           next.categorySource = 'manual';
         }
         existing.set(tweet.id, next);
+        // Seeing a post again usually brings nothing new: then nothing is written and no view reloads.
+        // New counts alone are written, but are not worth reloading every open view for.
+        const { stats: _was, ...before } = current;
+        const { stats: _now, ...after } = next;
+        if (JSON.stringify(before) !== JSON.stringify(after)) touched = true;
+        else if (JSON.stringify(current.stats) === JSON.stringify(next.stats)) continue;
         await db.bookmarks.put(next);
         continue;
       }
@@ -233,11 +258,13 @@ export async function upsertBookmarks(
       existing.set(tweet.id, bookmark);
       await db.bookmarks.put(bookmark);
       added.push(tweet.id);
+      if (categoryIds.length > 0) refiled = true;
     }
   });
 
   if (opts.position === 'top') added.reverse();
-  changed('bookmarks');
+  if (touched || added.length > 0) changed('bookmarks');
+  if (refiled) filed();
   return { added };
 }
 
@@ -262,7 +289,12 @@ async function patch(id: string, changes: Partial<Bookmark>): Promise<void> {
   if ((await db.bookmarks.update(id, changes)) > 0) changed('bookmarks');
 }
 
-export const setThread = (tweetId: string, thread: Tweet[]) => patch(tweetId, { thread });
+/** Keeps the follow-up posts seen when the user opened a post; opening it again with nothing new writes nothing. */
+export async function setThread(tweetId: string, thread: Tweet[]): Promise<void> {
+  const bookmark = await db.bookmarks.get(tweetId);
+  if (!bookmark || JSON.stringify(bookmark.thread) === JSON.stringify(thread)) return;
+  await patch(tweetId, { thread });
+}
 export const markRemovedOnX = (tweetId: string) => patch(tweetId, { removedOnX: true });
 export const setPinned = (id: string, pinned: boolean) => patch(id, { pinned });
 
@@ -335,7 +367,10 @@ export async function addToCategory(ids: string[], categoryId: string, source: '
     });
     wrote = true;
   }
-  if (wrote) changed('bookmarks');
+  if (wrote) {
+    changed('bookmarks');
+    filed();
+  }
   if (wrote && source === 'manual') await bumpCategory(categoryId);
 }
 
@@ -381,7 +416,10 @@ export async function removeFromCategory(ids: string[], categoryId: string): Pro
     await db.bookmarks.update(id, { categoryIds, ...(categoryIds.length === 0 ? { categorySource: null } : {}) });
     wrote = true;
   }
-  if (wrote) changed('bookmarks');
+  if (wrote) {
+    changed('bookmarks');
+    filed();
+  }
   // A category whose last post was taken out closes.
   if (wrote) await dropIfEmpty([categoryId]);
 }

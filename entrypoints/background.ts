@@ -3,20 +3,23 @@ import { createTagger } from '@/lib/ai/tagger';
 import { api } from '@/lib/api';
 import { handleCapture } from '@/lib/capture';
 import { BOOKMARKS_URL, findXTab, isOnBookmarks } from '@/lib/open-bookmarks';
-import { subscribe } from '@/lib/repo';
+import { onFiling, subscribe } from '@/lib/repo';
 import { CAPTURE_TYPE, CHANGED_TYPE, createRpcHandler, INJECT_QUICK_TYPE, INJECT_UI_TYPE, isTrustedSender, TAG_TYPE } from '@/lib/rpc';
 import type { CaptureEvent } from '@/lib/types';
 import { forgetShortLinks } from '@/lib/shared';
 import { syncCategories } from '@/lib/sync/run';
 import { accountOfKey } from '@/lib/sync/state';
 import { feedbackUrl, REPO_URL } from '@/lib/links';
+import { reloadIfRebuilt } from '@/lib/dev-reload';
 
 /** A text from _locales; the generated types only know the built-in ones. */
 const message = (key: string): string => (browser.i18n.getMessage as (key: string) => string)(key);
 
 const X_TABS = ['*://x.com/*', '*://twitter.com/*'];
 /** Changes come in bursts (filing several posts, a page of captures); sync waits for the burst to end. */
-const SYNC_WAIT_MS = 2000;
+const SYNC_WAIT_MS = 3000;
+/** How long writes are gathered before the open tabs are told about them. */
+const ANNOUNCE_MS = 250;
 
 export default defineBackground(() => {
   void forgetShortLinks().catch(() => {});
@@ -46,6 +49,11 @@ export default defineBackground(() => {
     if (tab?.windowId !== undefined) await browser.windows.update(tab.windowId, { focused: true });
   });
 
+  // A development copy picks up a newer build in its folder by itself (see lib/dev-reload.ts).
+  const checkBuild = () => void reloadIfRebuilt().catch(() => {});
+  checkBuild();
+  browser.tabs.onActivated.addListener(checkBuild);
+
   const rpc = createRpcHandler(api, browser.runtime.id, withAccount);
   const tagger = createTagger(withAccount);
   const tag = (account: unknown) => {
@@ -70,11 +78,11 @@ export default defineBackground(() => {
   const syncAll = () => void knownAccounts().then((accounts) => accounts.forEach(syncSoon));
   browser.runtime.onStartup.addListener(syncAll);
   browser.runtime.onInstalled.addListener(syncAll);
-  subscribe((tables) => {
-    if (tables.includes('bookmarks') || tables.includes('categories')) syncSoon(servedAccount());
-  });
+  // Only a change to the categories or to where posts are filed has anything to sync.
+  onFiling(() => syncSoon(servedAccount()));
 
   browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    checkBuild();
     const call = rpc(message, sender);
     if (call) {
       call.then(sendResponse);
@@ -126,12 +134,23 @@ export default defineBackground(() => {
   });
 
   // Tell every open X tab when the archive or the settings change so the view stays current.
+  // Writes come in bursts (a page of captures, a batch of AI answers, one post at a time):
+  // the tabs hear once per burst, not once per write.
+  let pending = new Set<string>();
+  let announceTimer: ReturnType<typeof setTimeout> | undefined;
   const announce = (tables: string[]) => {
-    void browser.tabs.query({ url: X_TABS }).then((tabs) => {
-      for (const tab of tabs) {
-        if (tab.id !== undefined) browser.tabs.sendMessage(tab.id, { type: CHANGED_TYPE, tables }).catch(() => {});
-      }
-    });
+    for (const table of tables) pending.add(table);
+    if (announceTimer !== undefined) return;
+    announceTimer = setTimeout(() => {
+      announceTimer = undefined;
+      const changed = [...pending];
+      pending = new Set();
+      void browser.tabs.query({ url: X_TABS }).then((tabs) => {
+        for (const tab of tabs) {
+          if (tab.id !== undefined) browser.tabs.sendMessage(tab.id, { type: CHANGED_TYPE, tables: changed }).catch(() => {});
+        }
+      });
+    }, ANNOUNCE_MS);
   };
   subscribe(announce);
   browser.storage.onChanged.addListener((changes, area) => {

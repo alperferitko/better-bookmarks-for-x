@@ -83,11 +83,11 @@ describe('bookmark lists', () => {
 });
 
 describe('browsing', () => {
-  it('does no work for a timeline until the browser is idle', () => {
+  it('does no work for a timeline unless a post in it is bookmarked', () => {
     const { bridge, sent, idleQueue } = setup();
     bridge.handle(capture('Timeline', { url: gql('HomeTimeline'), responseText: JSON.stringify(home) }));
     expect(sent).toEqual([]);
-    expect(idleQueue).toHaveLength(1);
+    expect(idleQueue).toHaveLength(0);
   });
 
   it('never forwards timeline tweets on its own', () => {
@@ -255,21 +255,21 @@ describe('robustness', () => {
     expect(sent).toEqual([]);
   });
 
-  it('keeps only a bounded number of seen tweets', () => {
+  it('keeps only a bounded number of timelines', () => {
     const { bridge, of, runIdle } = setup();
     bridge.handle(capture('Timeline', { url: gql('HomeTimeline'), responseText: JSON.stringify(home) }));
     runIdle();
     const filler = (n: number) =>
       JSON.stringify({
         data: {
-          list: Array.from({ length: 100 }, (_, i) => {
+          list: Array.from({ length: 2 }, (_, i) => {
             const base = JSON.parse(JSON.stringify(bookmarks.data.bookmark_timeline_v2.timeline.instructions[0]!.entries[0]!.content.itemContent!.tweet_results));
             base.result.rest_id = `7${n}${String(i).padStart(4, '0')}`;
             return { tweet_results: base };
           }),
         },
       });
-    for (let n = 0; n < 8; n++) {
+    for (let n = 0; n < 41; n++) {
       bridge.handle(capture('Timeline', { url: gql('HomeTimeline'), responseText: filler(n) }));
       runIdle();
     }

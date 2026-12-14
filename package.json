@@ -14,7 +14,8 @@
     "icons": "node scripts/make-icons.mjs",
     "postinstall": "wxt prepare",
     "i18n:check": "node scripts/check-i18n.mjs",
-    "store": "node scripts/store.mjs"
+    "store": "node scripts/store.mjs",
+    "pull-build": "git pull --ff-only && pnpm install --frozen-lockfile && wxt build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.12.0",

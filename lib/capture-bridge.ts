@@ -4,6 +4,8 @@ import { graphqlRequest, isFirstPage } from './x/endpoints';
 import { findTweet, focalTweetIdOf, folderIdFromUrl, parseFolders, parseMutation, parseThread, parseTweets, parseTweetsDeep, safeJson } from './x/parse';
 
 const SEEN_LIMIT = 300;
+/** Timeline responses kept unread: the last few screens of scrolling. */
+const UNREAD_LIMIT = 40;
 
 type Options = {
   send: (event: CaptureEvent) => void;
@@ -14,9 +16,8 @@ type Options = {
 /**
  * Turns the raw responses the interceptor copies into capture events.
  *
- * Browsing must stay free: a timeline response is only remembered here and
- * read later, when the browser is idle, so that a tweet's content is at hand
- * if the user bookmarks it. Nothing from a timeline is ever sent anywhere
+ * Browsing must stay free: a timeline response is only kept here, and read
+ * only if the user bookmarks one of its posts, so that its content is at hand. Nothing from a timeline is ever sent anywhere
  * unless the user bookmarks that tweet.
  */
 export function createBridge({ send, idle }: Options) {
@@ -46,11 +47,15 @@ export function createBridge({ send, idle }: Options) {
 
   const readTimeline = (url: string, text: string) => {
     unread.add(text);
+    while (unread.size > UNREAD_LIMIT) unread.delete(unread.values().next().value!);
+    // A timeline is only looked into if the user bookmarks one of its posts (see lookup):
+    // scrolling Home or a profile costs nothing more than keeping the text. An opened post
+    // is read now, for the posts that follow it in its thread.
+    if (!url.includes('/TweetDetail')) return;
     idle(() => {
       if (!unread.delete(text)) return;
       const json = safeJson(text);
       remember(parseTweetsDeep(json));
-      if (!url.includes('/TweetDetail')) return;
       // The old client names the opened post in the address; the new one may not, but its response still shows it.
       const focalId = focalTweetId(url) ?? focalTweetIdOf(json);
       if (!focalId) return;

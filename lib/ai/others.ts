@@ -5,11 +5,20 @@ import { AiError, type Classifier, readResults, SYSTEM, userMessage } from './pr
 
 type Reply = { status: number; json: unknown; text: string };
 
-async function post(url: string, headers: Record<string, string>, body: unknown): Promise<Reply> {
+/** How long to wait before asking once more when the service could not be reached. */
+const RETRY_MS = 2000;
+
+async function post(url: string, headers: Record<string, string>, body: unknown, retry = RETRY_MS): Promise<Reply> {
   let response: Response;
   try {
     response = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
   } catch (error) {
+    // A service can turn the browser away for a moment (a failed CORS check, a dropped
+    // connection); one more try a little later usually gets through.
+    if (retry > 0) {
+      await new Promise((resolve) => setTimeout(resolve, retry));
+      return post(url, headers, body, 0);
+    }
     throw new AiError('network', error instanceof Error ? error.message : undefined);
   }
   const text = await response.text().catch(() => '');

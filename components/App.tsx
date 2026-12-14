@@ -71,6 +71,8 @@ const RETRY_AFTER: unknown[] = [null, 'rate-limit', 'network'];
 const RETRY_MS = 45_000;
 /** Posts are drawn a screenful at a time, so a large archive costs no more than a small one. */
 const PAGE = 60;
+/** Writes are gathered this long before the view reloads, so a burst of them costs one reload. */
+const RELOAD_MS = 200;
 
 /** Counts up to a number one step at a time, so progress that arrives in batches still reads as steady work. */
 function useCountUp(target: number): number {
@@ -180,13 +182,26 @@ export function App({ theme, onMode, onOpen, onNative, account, language, import
   useEffect(() => {
     void load();
     let timer: ReturnType<typeof setTimeout> | undefined;
+    /** A change came while this tab was in the background: it reloads once, when the user comes back. */
+    let stale = false;
     const stop = onChanged(() => {
       clearTimeout(timer);
-      timer = setTimeout(() => void load(), 60); // one reload for a burst of writes
+      if (document.hidden) {
+        stale = true;
+        return;
+      }
+      timer = setTimeout(() => void load(), RELOAD_MS); // one reload for a burst of writes
     });
+    const onVisible = () => {
+      if (document.hidden || !stale) return;
+      stale = false;
+      void load();
+    };
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       clearTimeout(timer);
       stop();
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, [load]);
 
