@@ -102,7 +102,7 @@ Organizing the user's X (Twitter) bookmarks inside x.com's own bookmarks page: c
 
 **Permission justifications:**
 
-- **storage:** Keeps the user's settings, and the IDs of the X accounts used so each account's bookmarks are kept apart. Nothing is synced or uploaded.
+- **storage:** Keeps the user's settings, and the IDs of the X accounts used so each account's bookmarks are kept apart. A small copy of the user's categories (names, emoji, order and the IDs of the posts in each) is kept in Chrome's own sync storage so the categories are the same in the user's other Chrome browsers; the user can turn this off. Nothing is uploaded to any server of the developer.
 - **unlimitedStorage:** The archive of bookmarks (post text, author, media addresses) lives in the extension's IndexedDB on the user's device. Archives of several thousand bookmarks with categories and tags can go beyond the default quota.
 - **scripting:** Injects the bookmarks interface and the small filing window into x.com only when the user opens their bookmarks or bookmarks a post, instead of loading them on every page.
 - **contextMenus:** Adds "Send feedback" and "Source code" to the right-click menu of the toolbar icon.

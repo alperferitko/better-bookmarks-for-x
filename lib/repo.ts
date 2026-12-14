@@ -468,13 +468,15 @@ export async function setCategoryIcon(id: string, icon: string | null): Promise<
 }
 
 export async function deleteCategory(id: string): Promise<void> {
-  await db.transaction('rw', db.bookmarks, db.categories, async () => {
+  await db.transaction('rw', db.bookmarks, db.categories, db.deletedCategories, async () => {
     const members = await db.bookmarks.where('categoryIds').equals(id).toArray();
     for (const bookmark of members) {
       const categoryIds = bookmark.categoryIds.filter((c) => c !== id);
       await db.bookmarks.update(bookmark.id, { categoryIds, ...(categoryIds.length === 0 ? { categorySource: null } : {}) });
     }
     await db.categories.delete(id);
+    // Unlike one that closed because it was empty, a deleted category is deleted on the user's other computers too.
+    await db.deletedCategories.put({ id, at: Date.now() });
   });
   changed('bookmarks', 'categories');
 }

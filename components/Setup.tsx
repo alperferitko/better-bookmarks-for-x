@@ -28,7 +28,7 @@ type Props = {
 
 const ERRORS: Record<string, MessageKey> = { auth: 'setup.errAuth', 'rate-limit': 'setup.errRate', network: 'setup.errNetwork', other: 'setup.errOther' };
 const EFFORT_LABELS: Record<Settings['effort'], MessageKey> = { low: 'setup.effortLow', medium: 'setup.effortMedium', high: 'setup.effortHigh' };
-const PRIVACY: MessageKey[] = ['setup.privacy1', 'setup.privacy2', 'setup.privacy3', 'setup.privacy4'];
+const PRIVACY: MessageKey[] = ['setup.privacy1', 'setup.privacy2', 'setup.privacy3', 'setup.privacy4', 'setup.privacy5'];
 
 function Privacy() {
   return (

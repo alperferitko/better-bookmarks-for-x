@@ -17,6 +17,15 @@ async function databaseFor(account: string): Promise<string> {
 }
 
 let queue: Promise<unknown> = Promise.resolve();
+let served: string | null = null;
+
+/** The account whose archive is in use right now, or was last. */
+export const servedAccount = (): string | null => served;
+
+/** The accounts that have an archive in this browser. */
+export async function knownAccounts(): Promise<string[]> {
+  return Object.keys(((await browser.storage.local.get(ACCOUNTS_KEY))[ACCOUNTS_KEY] as Record<string, string> | undefined) ?? {});
+}
 
 /**
  * Runs `work` against the archive of one X account. Each account has its own
@@ -28,6 +37,7 @@ export function withAccount<T>(account: unknown, work: () => Promise<T>): Promis
   if (!isAccountId(account)) return Promise.reject(new Error('No X account'));
   const run = queue.then(async () => {
     useDatabase(await databaseFor(account));
+    served = account;
     return work();
   });
   queue = run.catch(() => {});

@@ -24,6 +24,8 @@ export type Settings = {
   wideView: boolean;
   /** The user was asked once whether to do that. */
   wideOffered: boolean;
+  /** Categories and filing are copied to the other computers signed in to the same Chrome (Google account). */
+  syncCategories: boolean;
   /** The sound level and mute state the user last chose on a video. */
   volume: number;
   muted: boolean;
@@ -53,6 +55,7 @@ export const DEFAULT_SETTINGS: Settings = {
   tourDone: false,
   wideView: false,
   wideOffered: false,
+  syncCategories: true,
   volume: 1,
   muted: false,
   dismissedSuggestions: [],

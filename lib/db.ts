@@ -15,6 +15,8 @@ class BbxDatabase extends Dexie {
   shared!: Table<SavedShare, string>;
   /** The content of posts in shared categories, as X's public service gave it. Not the user's bookmarks. */
   sharedPosts!: Table<Tweet, string>;
+  /** Categories the user deleted, and when, so other computers signed in to the same Chrome delete them too. */
+  deletedCategories!: Table<{ id: string; at: number }, string>;
 
   constructor(name: string) {
     super(name);
@@ -36,6 +38,7 @@ class BbxDatabase extends Dexie {
           }),
       );
     this.version(4).stores({ shared: 'id', sharedPosts: 'id' });
+    this.version(5).stores({ deletedCategories: 'id' });
   }
 }
 

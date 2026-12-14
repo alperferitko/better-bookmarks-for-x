@@ -1,6 +1,6 @@
 # Privacy Policy — Better Bookmarks for X
 
-Last updated: 26 November 2026
+Last updated: 14 December 2026
 
 Better Bookmarks for X is a browser extension that adds categories, pinning and
 columns to the bookmarks page of x.com. This page says, in plain words, what
@@ -8,7 +8,7 @@ happens to your data.
 
 ## The short version
 
-- **Everything stays in your browser.** There is no server for your bookmarks.
+- **Your bookmarks stay in your browser.** There is no server for your bookmarks.
   The developer receives no bookmarks, no account details, no usage
   statistics and no error reports, and has no server of any kind.
 - **No login details are ever asked for.** The extension never asks for, reads
@@ -38,6 +38,17 @@ scrolls X's own list for you so that X sends all of those pages.
 
 Removing the extension deletes all of it. You can also clear it from your
 browser's settings for extensions at any time.
+
+**Your categories on your other computers.** So that a post you file on one
+computer is filed on the others too, the extension keeps a small copy of your
+categories in Chrome's own sync storage: the category names, their emoji and
+order, and the IDs of the posts in each. Chrome copies it to the other Chrome
+browsers signed in to the same Google account, as it does with your extension
+settings; it is held in your Google account under Google's terms, and if you
+are not signed in to Chrome it stays on this computer. Post contents, pictures
+you chose as icons, your settings and your AI key are never in it. You can turn
+this off in the extension's settings ("Keep categories the same on my other
+computers").
 
 **Backups.** If you save a backup from the settings, the extension hands you a
 file with your archive, categories, pins, tags and saved shared lists. It is an
@@ -113,7 +124,8 @@ code.
   page and to read the bookmark pages X sends to your browser.
 - **Access to cdn.syndication.twimg.com**: X's public service for embedded
   posts, used only to show the posts of a category someone shared with you.
-- **Storage**: to keep the archive and settings described above on your device.
+- **Storage**: to keep the archive and settings described above on your device,
+  and the copy of your categories in Chrome sync.
 - **Scripting**: to load the interface only when you open your bookmarks,
   instead of on every page.
 - **Context menus**: to add "Send feedback" and "Source code" to the
